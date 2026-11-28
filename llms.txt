@@ -1,6 +1,6 @@
 # Clover Case
 
-> Clover Case: Noodle Puzzle is a free iPhone packing puzzle game in the style of Kanoodle. Players rotate, flip and fit chunky ball (bead) polyomino pieces into a board. It is an independent game, not affiliated with Educational Insights.
+> Clover Case: Knoodle Puzzle is a free iPhone packing puzzle game in the style of Kanoodle ("knoodle"). Players rotate, flip and fit chunky ball (bead) polyomino pieces into a board. It is an independent game, not affiliated with Educational Insights.
 
 - App Store: https://apps.apple.com/app/id6792343237
 - 160 handcrafted levels in four difficulties (easy to expert)
@@ -13,5 +13,8 @@
 ## Pages
 
 - [Home and FAQ](https://atakankartli.github.io/clover-case-site/)
+- [Is there a Kanoodle app for iPhone?](https://atakankartli.github.io/clover-case-site/blog/kanoodle-app-for-iphone.html)
+- [How to solve Kanoodle puzzles: 8 strategies](https://atakankartli.github.io/clover-case-site/blog/how-to-solve-kanoodle-puzzles.html)
+- [Games like Kanoodle](https://atakankartli.github.io/clover-case-site/blog/games-like-kanoodle.html)
 - [Devlog: how Clover Case was built](https://atakankartli.github.io/clover-case-site/blog/building-a-kanoodle-style-puzzle-game.html)
 - [Privacy policy](https://atakankartli.github.io/clover-case-site/privacy.html)
