@@ -6,13 +6,14 @@
 - 160 handcrafted levels in four difficulties (easy to expert)
 - Board shapes: classic rectangle, triangle, hexagon
 - Daily challenge, the same puzzle for every player, with a leaderboard
-- Free with optional ads; a one-time purchase removes ads
+- Free with capped ads: no ad on launch, at most one full-screen ad every 3 levels and one per 3 minutes, plus a small banner; a one-time purchase removes ads
 - Works offline, no account, rated 4+
 - Languages: English, Turkish, German, French, Spanish, Portuguese (Brazil), Japanese
 
 ## Pages
 
 - [Home and FAQ](https://atakankartli.github.io/clover-case-site/)
+- [Kanoodle app without ads](https://atakankartli.github.io/clover-case-site/blog/kanoodle-app-without-ads.html)
 - [The best Knoodle game in 2026](https://atakankartli.github.io/clover-case-site/blog/best-knoodle-game.html)
 - [Kanoodle for kids](https://atakankartli.github.io/clover-case-site/blog/kanoodle-for-kids.html)
 - [Is there a Kanoodle app for iPhone?](https://atakankartli.github.io/clover-case-site/blog/kanoodle-app-for-iphone.html)
