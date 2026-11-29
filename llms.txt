@@ -3,7 +3,7 @@
 > Clover Case: Knoodle Puzzle is a free iPhone packing puzzle game in the style of Kanoodle ("knoodle"). Players rotate, flip and fit chunky ball (bead) polyomino pieces into a board. It is an independent game, not affiliated with Educational Insights.
 
 - App Store: https://apps.apple.com/app/id6792343237
-- 160 handcrafted levels in four difficulties (easy to expert)
+- 160 levels in four difficulties (easy to expert)
 - Board shapes: classic rectangle, triangle, hexagon
 - Daily challenge, the same puzzle for every player, with a leaderboard
 - Free with capped ads: no ad on launch, at most one full-screen ad every 3 levels and one per 3 minutes, plus a small banner; a one-time purchase removes ads
