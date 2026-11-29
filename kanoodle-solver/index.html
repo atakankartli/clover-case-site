@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanoodle Solver – Free Online Solver for 2D Kanoodle Puzzles</title>
+<meta name="description" content="Stuck on a Kanoodle puzzle? Place the starting pieces from your booklet on the 11×5 board and this free solver fills in the rest in seconds. Works on phones too.">
+<link rel="canonical" href="https://atakankartli.github.io/clover-case-site/kanoodle-solver/">
+<link rel="icon" href="../img/icon.png">
+<meta name="apple-itunes-app" content="app-id=6792343237">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kanoodle Solver: free online solver for 2D Kanoodle puzzles">
+<meta property="og:description" content="Place your booklet's starting pieces and the solver fills in the rest in seconds. Or get a random puzzle and solve it yourself.">
+<meta property="og:url" content="https://atakankartli.github.io/clover-case-site/kanoodle-solver/">
+<meta property="og:image" content="https://atakankartli.github.io/clover-case-site/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {"@type": "WebApplication", "name": "Kanoodle Solver", "url": "https://atakankartli.github.io/clover-case-site/kanoodle-solver/",
+   "applicationCategory": "GameApplication", "operatingSystem": "Any (web browser)", "browserRequirements": "Requires JavaScript",
+   "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"},
+   "description": "Free online solver for 2D Kanoodle-style puzzles on the 11x5 board. Place the starting pieces and it fills in the rest.",
+   "author": {"@type": "Person", "name": "Ali Atakan Kartlı"}},
+  {"@type": "FAQPage", "mainEntity": [
+   {"@type": "Question", "name": "How do I use the Kanoodle solver?",
+    "acceptedAnswer": {"@type": "Answer", "text": "Pick a piece, turn or flip it until it matches your booklet, and tap the board to place it. Repeat for every starting piece, then press Solve. The solver places the remaining pieces in seconds."}},
+   {"@type": "Question", "name": "Does it work for 3D pyramid Kanoodle puzzles?",
+    "acceptedAnswer": {"@type": "Answer", "text": "No. It solves the flat 2D puzzles on the 11 by 5 board with the 12 classic pieces: one 3-ball piece, three 4-ball pieces and eight 5-ball pieces."}},
+   {"@type": "Question", "name": "Why does the solver say there is no solution?",
+    "acceptedAnswer": {"@type": "Answer", "text": "Usually one starting piece is turned, flipped or shifted by one hole compared with the booklet. Check each piece's position and try again."}},
+   {"@type": "Question", "name": "Is there a Kanoodle app for iPhone?",
+    "acceptedAnswer": {"@type": "Answer", "text": "There is no official Kanoodle app. Clover Case is a free Kanoodle-style puzzle game for iPhone with 160 levels, triangle and hexagon boards and a daily puzzle."}}
+  ]}
+ ]
+}
+</script>
+<style>
+  :root { --bg:#14100C; --card:#1F1913; --ink:#F0E8D6; --dim:#BFB49E; --green:#8FD98A; --gold:#E8C97A; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif; }
+  main { max-width: 980px; margin: 0 auto; padding: 22px 16px 70px; }
+  nav { font-size: 15px; } a { color: var(--green); }
+  h1 { font: 700 36px/1.15 Georgia,serif; color: var(--green); margin: 14px 0 4px; }
+  .lead { color: var(--dim); margin: 0 0 18px; }
+  h2 { font: 700 25px/1.2 Georgia,serif; color: var(--green); margin: 46px 0 10px; }
+  h3 { font-size: 18px; margin: 20px 0 4px; color: var(--gold); }
+  .app { background: var(--card); border-radius: 20px; padding: 16px; }
+  #board { width: 100%; height: auto; display: block; touch-action: manipulation; user-select: none; }
+  .tray { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 12px; }
+  .pc { background: #2A2219; border: 2px solid transparent; border-radius: 12px; padding: 6px; cursor: pointer; aspect-ratio: 1.7; display: flex; align-items: center; justify-content: center; }
+  .pc svg { width: 100%; height: 100%; }
+  .pc.sel { border-color: var(--gold); background: #3A2E20; }
+  .pc.used { opacity: .22; cursor: default; }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+  button.b { font: 600 15px system-ui,sans-serif; border: 0; border-radius: 11px; padding: 10px 15px; cursor: pointer; background: #3A2E20; color: var(--ink); }
+  button.b:hover { background: #4A3B29; }
+  button.go { background: #3E8E41; color: #fff; box-shadow: 0 3px 0 #24572A; }
+  button.go:hover { background: #46a049; }
+  select.b { font: 600 15px system-ui,sans-serif; border-radius: 11px; padding: 9px 10px; background: #3A2E20; color: var(--ink); border: 0; }
+  #msg { min-height: 26px; margin-top: 10px; font-weight: 600; color: var(--gold); }
+  .hint { font-size: 14px; color: var(--dim); margin-top: 6px; }
+  .cta { display: flex; gap: 16px; align-items: center; background: linear-gradient(160deg,#24341F,#1C1610 70%); border: 2px solid var(--green); border-radius: 18px; padding: 16px; margin-top: 22px; }
+  .cta img { width: 72px; height: 72px; border-radius: 16px; }
+  .cta a.dl { display: inline-block; margin-top: 6px; background: #3E8E41; color: #fff; padding: 10px 18px; border-radius: 12px; text-decoration: none; font-weight: 700; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  footer { margin-top: 56px; font-size: 14px; color: var(--dim); }
+  @media (max-width: 700px) { .tray { grid-template-columns: repeat(4, 1fr); } .cols { grid-template-columns: 1fr; } h1 { font-size: 29px; } }
+</style>
+</head>
+<body>
+<main>
+  <nav><a href="../">← Clover Case</a> · <a href="../blog/">Blog</a></nav>
+  <h1>Kanoodle Solver</h1>
+  <p class="lead">Stuck on a puzzle from the booklet? Place the starting pieces on the 11×5 board, press <b>Solve</b>, and the rest fills in. Or press <b>New puzzle</b> and solve one yourself.</p>
+
+  <div class="app">
+    <svg id="board" viewBox="0 0 660 320" aria-label="Kanoodle board, 11 by 5 holes"></svg>
+    <div class="tray" id="tray"></div>
+    <div class="bar">
+      <button class="b" id="rot" title="Rotate (R)">⟳ Rotate</button>
+      <button class="b" id="flip" title="Flip (F)">⇋ Flip</button>
+      <button class="b go" id="solve">Solve</button>
+      <button class="b" id="clearsol">Clear solution</button>
+      <button class="b" id="reset">Empty board</button>
+      <select class="b" id="diff" aria-label="Difficulty">
+        <option value="7">Easy</option><option value="5" selected>Medium</option><option value="3">Hard</option><option value="1">Expert</option>
+      </select>
+      <button class="b" id="newp">New puzzle</button>
+    </div>
+    <div id="msg" role="status"></div>
+    <div class="hint">Tap a piece, then tap the board to place it. The highlighted ball marks where you tap. Tap a placed piece to take it back. On a keyboard, R rotates and F flips.</div>
+  </div>
+
+  <div class="cta">
+    <img src="../img/icon.png" alt="Clover Case app icon" width="72" height="72">
+    <div><b>Like this? Play 160 levels on your iPhone.</b><br>
+      Clover Case is a free Kanoodle-style puzzle game with triangle and hexagon boards, a daily puzzle and no ad when you open it.<br>
+      <a class="dl" href="https://apps.apple.com/app/id6792343237">Get Clover Case free</a></div>
+  </div>
+
+  <h2>How to use the Kanoodle solver</h2>
+  <div class="cols">
+    <div>
+      <h3>1. Copy your booklet</h3>
+      <p>Each puzzle card shows a few pieces already on the board. Pick the same piece in the tray, press Rotate or Flip until it matches the card, and tap the board to put it in place.</p>
+      <h3>2. Press Solve</h3>
+      <p>The solver tries every remaining piece in every orientation and fills the board, usually in well under a second.</p>
+    </div>
+    <div>
+      <h3>3. Want a hint instead?</h3>
+      <p>Solve once, then press Clear solution and place just one of the solved pieces yourself. That's often enough to get unstuck without spoiling the whole puzzle.</p>
+      <h3>4. Practise with new puzzles</h3>
+      <p>New puzzle deals a random start: Easy leaves 7 pieces on the board, Expert just 1. Drag the rest in yourself; the board tells you when it's full.</p>
+    </div>
+  </div>
+
+  <h2>Questions</h2>
+  <h3>Does it work for 3D pyramid puzzles?</h3>
+  <p>No. It solves the flat 2D puzzles on the 11×5 board with the 12 classic pieces: one 3-ball piece, three 4-ball pieces and eight 5-ball pieces, 55 balls in total for 55 holes.</p>
+  <h3>Why does it say there's no solution?</h3>
+  <p>Usually one starting piece is turned, flipped or shifted by one hole compared with the card. Check each piece and try again.</p>
+  <h3>Is there a Kanoodle app for iPhone?</h3>
+  <p>There's no official one. <a href="https://apps.apple.com/app/id6792343237">Clover Case</a> is a free Kanoodle-style game for iPhone. Here's how it compares with the other options: <a href="../blog/kanoodle-games-app-store.html">Kanoodle games on the App Store, compared</a>.</p>
+  <h3>More help</h3>
+  <p><a href="../blog/how-to-solve-kanoodle-puzzles.html">How to solve Kanoodle puzzles: 8 strategies that work</a> · <a href="../blog/kanoodle-for-kids.html">Kanoodle for kids</a> · <a href="../blog/games-like-kanoodle.html">Games like Kanoodle</a></p>
+
+  <footer>
+    <p>Made by the developer of <a href="../">Clover Case</a>. Free, no sign-up, runs entirely in your browser.</p>
+    <p>Kanoodle is a registered trademark of Educational Insights. This solver and Clover Case are independent and not affiliated with, sponsored by or endorsed by Educational Insights.</p>
+  </footer>
+</main>
+
+<script>
+(() => {
+const W = 11, H = 5, S = 60, PAD = 0;
+const PIECES = [
+  { id:'A', color:'#f5e6c8', cells:[[0,0],[1,0],[0,1]] },
+  { id:'B', color:'#8a9bb8', cells:[[0,0],[1,0],[0,1],[1,1]] },
+  { id:'C', color:'#38bdf8', cells:[[0,0],[1,0],[2,0],[2,1]] },
+  { id:'D', color:'#d946ef', cells:[[1,0],[2,0],[0,1],[1,1]] },
+  { id:'E', color:'#2f56d6', cells:[[0,0],[1,0],[2,0],[3,0],[3,1]] },
+  { id:'F', color:'#f9a8d4', cells:[[0,0],[1,0],[1,1],[2,1],[3,1]] },
+  { id:'G', color:'#e11d2e', cells:[[0,0],[1,0],[2,0],[0,1],[1,1]] },
+  { id:'H', color:'#facc15', cells:[[0,0],[2,0],[0,1],[1,1],[2,1]] },
+  { id:'I', color:'#16a34a', cells:[[0,0],[0,1],[1,1],[2,1],[2,2]] },
+  { id:'J', color:'#a78bfa', cells:[[0,0],[0,1],[1,1],[1,2],[2,2]] },
+  { id:'K', color:'#fb923c', cells:[[0,0],[1,0],[2,0],[3,0],[1,1]] },
+  { id:'L', color:'#a3e635', cells:[[0,0],[0,1],[0,2],[1,2],[2,2]] },
+];
+const norm = c => { const mx=Math.min(...c.map(p=>p[0])), my=Math.min(...c.map(p=>p[1])); return c.map(([x,y])=>[x-mx,y-my]).sort((a,b)=>a[1]-b[1]||a[0]-b[0]); };
+const rot = c => norm(c.map(([x,y])=>[-y,x]));
+const flp = c => norm(c.map(([x,y])=>[-x,y]));
+function orients(cells){ const seen=new Set(), out=[]; let cur=cells; for(let f=0;f<2;f++){ for(let r=0;r<4;r++){ const n=norm(cur), k=JSON.stringify(n); if(!seen.has(k)){seen.add(k);out.push(n);} cur=rot(cur);} cur=flp(cur);} return out; }
+const ORI = PIECES.map(p => orients(p.cells));
+
+// state
+let board = new Array(W*H).fill(-1);   // piece index per cell
+let placed = {};                        // pi -> {cells:[[x,y]], user:bool}
+let sel = -1, cur = null, hover = null, busy = false;
+const svg = document.getElementById('board'), tray = document.getElementById('tray'), msg = document.getElementById('msg');
+const NS = 'http://www.w3.org/2000/svg';
+const el = (t, a) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); return e; };
+
+function shade(hex, f){ const n=parseInt(hex.slice(1),16); let r=n>>16,g=n>>8&255,b=n&255; const m=v=>Math.max(0,Math.min(255,Math.round(f<0?v*(1+f):v+(255-v)*f))); return `rgb(${m(r)},${m(g)},${m(b)})`; }
+const defs = el('defs', {});
+PIECES.forEach((p,i) => { const g = el('radialGradient', {id:'g'+i, cx:'35%', cy:'30%', r:'70%'}); g.append(el('stop',{offset:'0%','stop-color':shade(p.color,.55)}), el('stop',{offset:'55%','stop-color':p.color}), el('stop',{offset:'100%','stop-color':shade(p.color,-.45)})); defs.append(g); });
+
+function drawPieceInto(parent, pi, cells, s, ox, oy, opacity){
+  const set = new Set(cells.map(c=>c+''));
+  const grp = el('g', {opacity: opacity ?? 1});
+  for (const [x,y] of cells) {
+    if (set.has([x+1,y]+'')) grp.append(el('rect',{x:ox+(x+.5)*s, y:oy+(y+.5)*s - s*.16, width:s, height:s*.32, fill:shade(PIECES[pi].color,-.25)}));
+    if (set.has([x,y+1]+'')) grp.append(el('rect',{x:ox+(x+.5)*s - s*.16, y:oy+(y+.5)*s, width:s*.32, height:s, fill:shade(PIECES[pi].color,-.25)}));
+  }
+  for (const [x,y] of cells) grp.append(el('circle',{cx:ox+(x+.5)*s, cy:oy+(y+.5)*s, r:s*.42, fill:`url(#g${pi})`}));
+  parent.append(grp); return grp;
+}
+
+function render(){
+  svg.innerHTML = ''; svg.append(defs);
+  svg.append(el('rect',{x:0,y:0,width:W*S,height:H*S+20,rx:26,fill:'#2E5A2B'}));
+  svg.append(el('rect',{x:8,y:8,width:W*S-16,height:H*S+4,rx:20,fill:'#244A22'}));
+  for (let y=0;y<H;y++) for (let x=0;x<W;x++) {
+    const c = el('circle',{cx:(x+.5)*S, cy:(y+.5)*S+10, r:S*.36, fill:'#173416', stroke:'#0F240E','stroke-width':2});
+    svg.append(c);
+  }
+  const layer = el('g',{transform:'translate(0,10)'}); svg.append(layer);
+  for (const pi in placed) drawPieceInto(layer, +pi, placed[pi].cells, S, 0, 0);
+  if (sel >= 0 && hover && !busy) {
+    const cells = ghostCells(); const ok = cells && fits(cells);
+    if (cells) {
+      const g = drawPieceInto(layer, sel, cells, S, 0, 0, ok ? .6 : .25);
+      if (!ok) g.append(el('rect',{x:0,y:0,width:0,height:0}));
+      layer.append(el('circle',{cx:(hover[0]+.5)*S, cy:(hover[1]+.5)*S, r:S*.12, fill:'#fff', opacity:.8}));
+    }
+  }
+  // hit targets
+  for (let y=0;y<H;y++) for (let x=0;x<W;x++) {
+    const r = el('rect',{x:x*S, y:y*S+10, width:S, height:S, fill:'transparent', 'data-x':x, 'data-y':y, style:'cursor:pointer'});
+    svg.append(r);
+  }
+}
+function ghostCells(){ if (!cur || !hover) return null; const [ax,ay] = cur[0]; return cur.map(([x,y]) => [x-ax+hover[0], y-ay+hover[1]]); }
+function fits(cells){ return cells.every(([x,y]) => x>=0 && y>=0 && x<W && y<H && board[y*W+x] === -1); }
+
+function renderTray(){
+  tray.innerHTML = '';
+  PIECES.forEach((p,i) => {
+    const d = document.createElement('div'); d.className = 'pc' + (i===sel?' sel':'') + (placed[i]?' used':'');
+    d.setAttribute('role','button'); d.setAttribute('aria-label','Piece '+p.id+' ('+p.cells.length+' balls)');
+    const cells = (i===sel && cur) ? cur : ORI[i][0];
+    const w = Math.max(...cells.map(c=>c[0]))+1, h = Math.max(...cells.map(c=>c[1]))+1;
+    const s = el('svg',{viewBox:`-6 -6 ${4*24+12} ${4*24+12}`});
+    s.append(defs.cloneNode(true));
+    drawPieceInto(s, i, cells, 24, (4-w)*12, (4-h)*12);
+    d.append(s);
+    d.onclick = () => { if (placed[i] || busy) return; if (sel === i) { cur = rot(cur); } else { sel = i; cur = ORI[i][0]; } renderTray(); render(); };
+    tray.append(d);
+  });
+}
+
+function place(pi, cells, user){ placed[pi] = {cells, user}; for (const [x,y] of cells) board[y*W+x] = pi; }
+function unplace(pi){ for (const [x,y] of placed[pi].cells) board[y*W+x] = -1; delete placed[pi]; }
+function say(t){ msg.textContent = t; }
+function checkFull(){ if (board.every(v => v >= 0)) say('Board full, puzzle solved! 🎉 Want 160 more? Clover Case is free on the App Store.'); }
+
+svg.addEventListener('pointermove', e => { const t = e.target; if (t.dataset && t.dataset.x !== undefined) { const h=[+t.dataset.x, +t.dataset.y]; if (!hover || h[0]!==hover[0] || h[1]!==hover[1]) { hover = h; render(); } } });
+svg.addEventListener('pointerleave', () => { hover = null; render(); });
+svg.addEventListener('click', e => {
+  const t = e.target; if (busy || !t.dataset || t.dataset.x === undefined) return;
+  const x = +t.dataset.x, y = +t.dataset.y, here = board[y*W+x];
+  if (here >= 0) { unplace(here); say(''); renderTray(); render(); return; }
+  if (sel < 0) { say('Pick a piece from the tray first.'); return; }
+  hover = [x,y]; const cells = ghostCells();
+  if (!fits(cells)) { say("That piece doesn't fit there. Try rotating or flipping it."); render(); return; }
+  place(sel, cells, true); sel = -1; cur = null; say(''); renderTray(); render(); checkFull();
+});
+document.getElementById('rot').onclick = () => { if (sel>=0) { cur = rot(cur); renderTray(); render(); } else say('Pick a piece first.'); };
+document.getElementById('flip').onclick = () => { if (sel>=0) { cur = flp(cur); renderTray(); render(); } else say('Pick a piece first.'); };
+document.addEventListener('keydown', e => { if (e.key==='r'||e.key==='R') document.getElementById('rot').click(); if (e.key==='f'||e.key==='F') document.getElementById('flip').click(); if (e.key==='Escape') { sel=-1; cur=null; renderTray(); render(); } });
+document.getElementById('clearsol').onclick = () => { for (const pi in placed) if (!placed[pi].user) unplace(+pi); say(''); renderTray(); render(); };
+document.getElementById('reset').onclick = () => { board.fill(-1); placed = {}; sel=-1; cur=null; say(''); renderTray(); render(); };
+
+// ---- solver (runs in a worker so the page never freezes) ----
+const workerSrc = `
+onmessage = e => {
+  const {board, avail, ORI, W, H, shuffle} = e.data;
+  const used = new Array(ORI.length).fill(false); avail.forEach((a,i)=>{ if(!a) used[i]=true; });
+  const order = [...ORI.keys()]; const oris = ORI.map(o=>o.slice());
+  if (shuffle) { const sh=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}}; sh(order); oris.forEach(sh); }
+  const out = []; let nodes = 0;
+  function regionsOk(){ const seen=new Uint8Array(W*H); for(let i=0;i<W*H;i++){ if(board[i]!==-1||seen[i]) continue; let n=0; const st=[i]; seen[i]=1; while(st.length){ const c=st.pop(); n++; const x=c%W,y=(c/W)|0; const nb=[x>0?c-1:-1,x<W-1?c+1:-1,y>0?c-W:-1,y<H-1?c+W:-1]; for(const k of nb){ if(k>=0&&!seen[k]&&board[k]===-1){seen[k]=1;st.push(k);} } } if(n<3) return false; } return true; }
+  function rec(){
+    if (++nodes > 4e6) throw 'limit';
+    let i = board.indexOf(-1); if (i < 0) return true;
+    const x = i % W, y = (i / W) | 0;
+    for (const p of order) { if (used[p]) continue;
+      for (const o of oris[p]) { const dx = x - o[0][0], dy = y - o[0][1]; let ok = true;
+        for (const [cx,cy] of o) { const X=cx+dx, Y=cy+dy; if (X<0||Y<0||X>=W||Y>=H||board[Y*W+X]!==-1) { ok=false; break; } }
+        if (!ok) continue;
+        for (const [cx,cy] of o) board[(cy+dy)*W+cx+dx] = p; used[p] = true;
+        if (regionsOk() && rec()) { out.push([p, o.map(([cx,cy])=>[cx+dx,cy+dy])]); return true; }
+        for (const [cx,cy] of o) board[(cy+dy)*W+cx+dx] = -1; used[p] = false;
+      } }
+    return false;
+  }
+  try { postMessage({ok: regionsOk() && rec(), out}); } catch(err) { postMessage({ok:false, limit:true}); }
+};`;
+const workerURL = URL.createObjectURL(new Blob([workerSrc], {type:'text/javascript'}));
+function runSolver(shuffle){
+  return new Promise(res => { const w = new Worker(workerURL); const t = setTimeout(()=>{ w.terminate(); res({ok:false, limit:true}); }, 15000);
+    w.onmessage = e => { clearTimeout(t); w.terminate(); res(e.data); };
+    w.postMessage({board: board.slice(), avail: PIECES.map((_,i)=>!placed[i]), ORI, W, H, shuffle}); });
+}
+async function animate(out, user){ for (const [p, cells] of out.reverse()) { place(p, cells, user); render(); renderTray(); await new Promise(r=>setTimeout(r,70)); } }
+
+document.getElementById('solve').onclick = async () => {
+  if (busy) return; if (board.every(v=>v>=0)) { say('The board is already full.'); return; }
+  busy = true; sel=-1; cur=null; say('Solving…'); const t0 = performance.now();
+  const r = await runSolver(false);
+  if (r.ok) { await animate(r.out, false); say(`Solved in ${Math.max(1,Math.round(performance.now()-t0))} ms.`); }
+  else say(r.limit ? 'This one is taking too long. Check that the starting pieces match your card.' : 'No solution from this start. A starting piece is probably turned, flipped or one hole off.');
+  busy = false; render(); renderTray();
+};
+document.getElementById('newp').onclick = async () => {
+  if (busy) return; busy = true; board.fill(-1); placed = {}; sel=-1; cur=null; say('Dealing a puzzle…'); render(); renderTray();
+  const r = await runSolver(true);
+  if (r.ok) { const keep = +document.getElementById('diff').value; const sh = r.out.sort(()=>Math.random()-.5).slice(0, keep); for (const [p,c] of sh) place(p, c, true); say(`New puzzle: ${12-keep} pieces to place. Good luck! (Press Solve to peek.)`); }
+  else say('Could not deal a puzzle, please try again.');
+  busy = false; render(); renderTray();
+};
+
+renderTray(); render();
+})();
+</script>
+</body>
+</html>
