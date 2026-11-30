@@ -19,6 +19,8 @@ There is no official Kanoodle app. Independent bead-puzzle apps: Clover Case: Kn
 - [Home and FAQ](https://atakankartli.github.io/clover-case-site/)
 - [Free online Kanoodle solver (2D, 11x5 board)](https://atakankartli.github.io/clover-case-site/kanoodle-solver/)
 - [Kanoodle games on the App Store compared: Clover Case, Noddle, Kanooodle](https://atakankartli.github.io/clover-case-site/blog/kanoodle-games-app-store.html)
+- [Noodle Pop: a second ball peg puzzle by the same developer, no ads, 200 levels, coming soon to iPhone](https://atakankartli.github.io/clover-case-site/noodle-pop/)
+- [A Kanoodle-style ball puzzle with no ads: meet Noodle Pop](https://atakankartli.github.io/clover-case-site/blog/noodle-pop-ad-free-ball-puzzle.html)
 - [Kanoodle app without ads](https://atakankartli.github.io/clover-case-site/blog/kanoodle-app-without-ads.html)
 - [The best Knoodle game in 2026](https://atakankartli.github.io/clover-case-site/blog/best-knoodle-game.html)
 - [Kanoodle for kids](https://atakankartli.github.io/clover-case-site/blog/kanoodle-for-kids.html)
