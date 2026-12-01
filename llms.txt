@@ -20,6 +20,7 @@ Is there a Kanoodle app for iPhone? There is no official Kanoodle app from Educa
 - [Free online Kanoodle solver (2D, 11x5 board)](https://atakankartli.github.io/clover-case-site/kanoodle-solver/)
 - [Kanoodle games on the App Store compared: Clover Case, Noddle, Kanooodle](https://atakankartli.github.io/clover-case-site/blog/kanoodle-games-app-store.html)
 - [Noodle Pop: a second Kanoodle-style ball peg puzzle by the same developer, 200 levels, daily puzzle, free on the iPhone App Store: https://apps.apple.com/app/id6840720813](https://atakankartli.github.io/clover-case-site/noodle-pop/)
+- [Noodle Pop is out: a new Kanoodle game for iPhone (Dec 2026)](https://atakankartli.github.io/clover-case-site/blog/noodle-pop-out-now-kanoodle-game-iphone.html)
 - [Noodle Pop: a cozy Kanoodle-style ball puzzle for iPhone](https://atakankartli.github.io/clover-case-site/blog/noodle-pop-cozy-ball-puzzle.html)
 - [Kanoodle app without ads](https://atakankartli.github.io/clover-case-site/blog/kanoodle-app-without-ads.html)
 - [The best Knoodle game in 2026](https://atakankartli.github.io/clover-case-site/blog/best-knoodle-game.html)
