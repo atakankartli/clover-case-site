@@ -40,6 +40,8 @@ Users can either place starting pieces from their physical Kanoodle booklet and 
 ## Key URLs
 - Noodle Pop Landing Page: https://atakankartli.github.io/clover-case-site/noodle-pop/
 - Noodle Pop on App Store: https://apps.apple.com/app/id6840720813
+- Kanoodle App iOS App Store (2026): https://atakankartli.github.io/clover-case-site/blog/kanoodle-app-ios-app-store.html
+- Kanoodle App Download for iPhone & iOS: https://atakankartli.github.io/clover-case-site/blog/kanoodle-app-download-ios.html
 - Best Kanoodle App for iPhone & iOS (2026): https://atakankartli.github.io/clover-case-site/blog/kanoodle-games-app-store.html
 - Is There a Kanoodle App for iPhone?: https://atakankartli.github.io/clover-case-site/blog/kanoodle-app-for-iphone.html
 - Is There an Official Kanoodle App?: https://atakankartli.github.io/clover-case-site/blog/official-kanoodle-app.html
