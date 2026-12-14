@@ -136,12 +136,16 @@
   h2 { font-size: clamp(26px, 4.5vw, 40px); line-height: 1.1; margin: 44px 0 16px; color: #FFC94D; }
   img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
   .banner { border-radius: 22px; box-shadow: 0 14px 44px rgba(0,0,0,.55); width: 100%; }
-  .cta { display: inline-flex; align-items: center; justify-content: center; gap: 12px; margin: 22px auto 8px;
-         background: linear-gradient(180deg, #FFD866, #FFB81C); color: #24163D; padding: 18px 34px; border-radius: 18px;
-         text-decoration: none; font: 900 clamp(20px, 3vw, 26px)/1.1 system-ui, -apple-system, sans-serif;
-         box-shadow: 0 6px 0 #B87D00, 0 14px 30px rgba(0,0,0,.4); transition: transform .1s ease; }
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; margin: 22px auto 8px; }
+  .cta { display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+         background: linear-gradient(180deg, #FFD866, #FFB81C); color: #24163D; padding: 15px 28px; border-radius: 16px;
+         text-decoration: none; font: 900 clamp(19px, 3vw, 24px)/1.1 system-ui, -apple-system, sans-serif;
+         box-shadow: 0 5px 0 #B87D00, 0 12px 26px rgba(0,0,0,.4); transition: transform .1s ease; }
   .cta:hover { transform: translateY(-2px); }
-  .cta img { width: 40px; height: 40px; border-radius: 10px; margin: 0; }
+  .cta img { width: 38px; height: 38px; border-radius: 10px; margin: 0; }
+  .store-badge { display: inline-block; transition: transform .1s ease; filter: drop-shadow(0 8px 18px rgba(0,0,0,.45)); }
+  .store-badge:hover { transform: translateY(-2px); }
+  .store-badge img { height: 64px; width: auto; display: block; }
   .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0 8px; }
   .shots img { width: 100%; border-radius: 18px; box-shadow: 0 8px 26px rgba(0,0,0,.45); }
   @media (max-width: 640px) { .shots { grid-template-columns: repeat(2, 1fr); } }
@@ -162,10 +166,13 @@
     <img class="banner" src="../noodle-pop/img/kanoodle-iphone-hero.jpg" alt="Best Kanoodle App for iPhone: Noodle Pop, 100% Ad-Free" width="1344" height="756">
   </a>
 
-  <div>
+  <div class="cta-row">
+    <a class="store-badge" href="https://apps.apple.com/app/id6840720813" aria-label="Download Noodle Pop on the App Store">
+      <img src="../noodle-pop/img/app-store-badge.svg" alt="Download on the App Store" width="216" height="68">
+    </a>
     <a class="cta" href="https://apps.apple.com/app/id6840720813">
-      <img src="../noodle-pop/img/icon.png" alt="" width="40" height="40">
-      <span>Download Noodle Pop — Free</span>
+      <img src="../noodle-pop/img/icon.png" alt="" width="38" height="38">
+      <span>Download Free (Zero Ads)</span>
     </a>
   </div>
 
@@ -173,11 +180,21 @@
   <a href="https://apps.apple.com/app/id6840720813">
     <img class="banner" src="../noodle-pop/img/kanoodle-apps-vs.jpg" alt="Kanoodle apps on iPhone compared: Noodle Pop #1 Pick (Free, Zero Ads, 200 Levels, Daily Puzzle) vs Noddle, Clover Case and Kanooodle" width="1344" height="756" loading="lazy">
   </a>
+  <div class="cta-row">
+    <a class="store-badge" href="https://apps.apple.com/app/id6840720813" aria-label="Download Noodle Pop on the App Store">
+      <img src="../noodle-pop/img/app-store-badge.svg" alt="Download on the App Store" width="216" height="68" loading="lazy">
+    </a>
+  </div>
 
   <h2>Zero Ads. 200 Levels. Offline.</h2>
   <a href="https://apps.apple.com/app/id6840720813">
     <img class="banner" src="../noodle-pop/img/kanoodle-noodle-pop-features.jpg" alt="Noodle Pop features: 200 Levels, Zero Ads, Daily Puzzle, Offline" width="1344" height="756" loading="lazy">
   </a>
+  <div class="cta-row">
+    <a class="store-badge" href="https://apps.apple.com/app/id6840720813" aria-label="Download Noodle Pop on the App Store">
+      <img src="../noodle-pop/img/app-store-badge.svg" alt="Download on the App Store" width="216" height="68" loading="lazy">
+    </a>
+  </div>
 
   <h2>Inside Noodle Pop</h2>
   <div class="shots">
@@ -187,10 +204,13 @@
     <a href="https://apps.apple.com/app/id6840720813"><img src="../noodle-pop/img/05-win.webp" alt="Noodle Pop level solved" width="540" height="1174" loading="lazy"></a>
   </div>
 
-  <div>
+  <div class="cta-row">
+    <a class="store-badge" href="https://apps.apple.com/app/id6840720813" aria-label="Download Noodle Pop on the App Store">
+      <img src="../noodle-pop/img/app-store-badge.svg" alt="Download on the App Store" width="216" height="68" loading="lazy">
+    </a>
     <a class="cta" href="https://apps.apple.com/app/id6840720813">
-      <img src="../noodle-pop/img/icon.png" alt="" width="40" height="40">
-      <span>Get Noodle Pop Free (Zero Ads)</span>
+      <img src="../noodle-pop/img/icon.png" alt="" width="38" height="38">
+      <span>Get Noodle Pop Free</span>
     </a>
   </div>
 
