@@ -1,7 +1,39 @@
-/* Real 3D Noodle Pop playable frame (desktop & mobile web friendly) */
-.np-live-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; margin: 18px auto 10px; }
-.np-phone-frame { width: min(100%, 420px); aspect-ratio: 752 / 1344; max-height: 780px; border-radius: 32px; overflow: hidden; border: 5px solid #FFC94D; background: #6B4A3A; box-shadow: 0 22px 60px rgba(0,0,0,.62), 0 0 0 1px rgba(255,255,255,.12); }
-.np-phone-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
-.np-live-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
-.np-live-fs { background: #2D1F4B; border: 2px solid #FFC94D; color: #FFF6EC; text-decoration: none; padding: 10px 18px; border-radius: 999px; font: 800 15px/1 system-ui, -apple-system, sans-serif; }
-.np-live-fs:hover { background: #3D2B63; }
+/* Compact "Try it on Browser" trigger card + Fullscreen vertical-stage modal (Mathalley-style) */
+.np-try-card { margin: 22px auto 12px; padding: 22px 20px; border-radius: 22px; background: linear-gradient(160deg, #322052, #1D1233 75%); border: 2px solid #FFC94D; box-shadow: 0 14px 40px rgba(0,0,0,.48); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 18px; }
+.np-try-card img.np-try-icon { width: 64px; height: 64px; border-radius: 16px; margin: 0; box-shadow: 0 6px 18px rgba(0,0,0,.4); }
+.np-try-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; border: 0; cursor: pointer;
+  background: linear-gradient(180deg, #9BE08C, #47B53D); color: #122611; padding: 18px 34px; border-radius: 18px;
+  font: 900 clamp(20px, 3vw, 26px)/1.05 system-ui, -apple-system, sans-serif;
+  box-shadow: 0 6px 0 #266E20, 0 14px 28px rgba(0,0,0,.42); transition: transform .1s ease; }
+.np-try-btn:hover { transform: translateY(-2px); filter: brightness(1.04); }
+.np-try-btn:active { transform: translateY(3px); }
+
+/* Fullscreen modal overlay */
+.np-modal { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center;
+  background: rgba(12, 8, 18, .88); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+.np-modal.open { display: flex; animation: npModalIn .2s ease; }
+@keyframes npModalIn { from { opacity: 0; } to { opacity: 1; } }
+
+.np-modal-stage { position: relative; height: 100vh; height: 100dvh; width: min(100vw, calc(100dvh * 752 / 1344));
+  background: #231538; box-shadow: 0 0 80px rgba(0,0,0,.85); overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.np-modal-stage iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+.np-modal-splash { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 28px; width: 100%; height: 100%;
+  background: radial-gradient(80% 60% at 50% 42%, #3C2263 0%, #201233 70%, #160B24 100%); }
+.np-modal-splash img { width: min(78%, 310px); height: auto; filter: drop-shadow(0 18px 28px rgba(0,0,0,.55)); }
+.np-modal-play { border: 0; cursor: pointer; background: linear-gradient(180deg, #FF7B47, #E04B1B); color: #FFF8F0;
+  padding: 16px 46px; border-radius: 999px; font: 900 24px/1 system-ui, -apple-system, sans-serif; letter-spacing: .04em;
+  box-shadow: 0 6px 0 #9E2E0B, 0 14px 28px rgba(0,0,0,.5); transition: transform .1s ease; }
+.np-modal-play:hover { transform: scale(1.04); }
+.np-modal-play:active { transform: translateY(3px); }
+
+.np-modal-close { position: fixed; top: 18px; right: 20px; z-index: 10001; width: 44px; height: 44px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.78); background: rgba(15, 10, 24, .75); color: #fff; font: 700 22px/1 system-ui, sans-serif;
+  cursor: pointer; display: grid; place-items: center; transition: transform .12s, background .12s; }
+.np-modal-close:hover { background: rgba(255,255,255,.16); transform: scale(1.06); }
+
+.np-modal-badge { position: fixed; right: 18px; bottom: 18px; z-index: 10001; display: block;
+  filter: drop-shadow(0 8px 20px rgba(0,0,0,.6)); transition: transform .12s; }
+.np-modal-badge:hover { transform: translateY(-2px); }
+.np-modal-badge img { height: 46px; width: auto; display: block; }
+@media (max-width: 640px) { .np-modal-badge { display: none; } }
