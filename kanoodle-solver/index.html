@@ -37,42 +37,54 @@
  ]
 }
 </script>
+<link rel="stylesheet" href="../noodle-pop/site-theme.css?v=3">
+<link rel="stylesheet" href="../noodle-pop/np-daily-embed.css">
 <style>
-  :root { --bg:#14100C; --card:#1F1913; --ink:#F0E8D6; --dim:#BFB49E; --green:#8FD98A; --gold:#E8C97A; }
+  :root { --bg:#FFF8EB; --card:#FFFFFF; --ink:#3B2010; --dim:#6F4F3A; --green:#3E8E41; --gold:#DF4E22; }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.6 "Fredoka",system-ui,-apple-system,'Segoe UI',sans-serif; }
   main { max-width: 980px; margin: 0 auto; padding: 22px 16px 70px; }
-  nav { font-size: 15px; } a { color: var(--green); }
-  h1 { font: 700 36px/1.15 Georgia,serif; color: var(--green); margin: 14px 0 4px; }
-  .lead { color: var(--dim); margin: 0 0 18px; }
-  h2 { font: 700 25px/1.2 Georgia,serif; color: var(--green); margin: 46px 0 10px; }
-  h3 { font-size: 18px; margin: 20px 0 4px; color: var(--gold); }
-  .app { background: var(--card); border-radius: 20px; padding: 16px; }
+  h1 { font: 700 clamp(30px, 4.2vw, 44px)/1.1 "Fredoka",system-ui,sans-serif; color: var(--ink); margin: 14px 0 6px; text-align:center; }
+  .lead { color: var(--dim); margin: 0 auto 18px; text-align:center; max-width:640px; }
+  h2 { font: 700 26px/1.2 "Fredoka",system-ui,sans-serif; color: var(--ink); margin: 44px 0 10px; }
+  h3 { font-size: 18px; margin: 18px 0 4px; color: var(--gold); }
+  .app { background: var(--card); border: 1px solid rgba(59,32,16,.12); box-shadow: 0 14px 36px rgba(59,32,16,.12); border-radius: 24px; padding: 18px; }
   #board { width: 100%; height: auto; display: block; touch-action: manipulation; user-select: none; }
   .tray { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 12px; }
-  .pc { background: #2A2219; border: 2px solid transparent; border-radius: 12px; padding: 6px; cursor: pointer; aspect-ratio: 1.7; display: flex; align-items: center; justify-content: center; }
+  .pc { background: #FFF3DE; border: 2px solid transparent; border-radius: 12px; padding: 6px; cursor: pointer; aspect-ratio: 1.7; display: flex; align-items: center; justify-content: center; }
   .pc svg { width: 100%; height: 100%; }
-  .pc.sel { border-color: var(--gold); background: #3A2E20; }
+  .pc.sel { border-color: var(--gold); background: #FFE6C2; }
   .pc.used { opacity: .22; cursor: default; }
   .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
-  button.b { font: 600 15px system-ui,sans-serif; border: 0; border-radius: 11px; padding: 10px 15px; cursor: pointer; background: #3A2E20; color: var(--ink); }
-  button.b:hover { background: #4A3B29; }
-  button.go { background: #3E8E41; color: #fff; box-shadow: 0 3px 0 #24572A; }
-  button.go:hover { background: #46a049; }
-  select.b { font: 600 15px system-ui,sans-serif; border-radius: 11px; padding: 9px 10px; background: #3A2E20; color: var(--ink); border: 0; }
-  #msg { min-height: 26px; margin-top: 10px; font-weight: 600; color: var(--gold); }
+  button.b { font: 700 15px "Fredoka",system-ui,sans-serif; border: 1px solid rgba(59,32,16,.14); border-radius: 999px; padding: 10px 16px; cursor: pointer; background: #FFF3DE; color: var(--ink); }
+  button.b:hover { background: #FFE6C2; }
+  button.go { background: #DF4E22; color: #FFF8EB; border: 0; box-shadow: 0 3px 0 #A83310; }
+  button.go:hover { background: #F06135; }
+  select.b { font: 700 15px "Fredoka",system-ui,sans-serif; border-radius: 999px; padding: 9px 12px; background: #FFF3DE; color: var(--ink); border: 1px solid rgba(59,32,16,.14); }
+  #msg { min-height: 26px; margin-top: 10px; font-weight: 700; color: var(--gold); }
   .hint { font-size: 14px; color: var(--dim); margin-top: 6px; }
-  .cta { display: flex; gap: 16px; align-items: center; background: linear-gradient(160deg,#24341F,#1C1610 70%); border: 2px solid var(--green); border-radius: 18px; padding: 16px; margin-top: 22px; }
+  .cta { display: flex; gap: 16px; align-items: center; background: #FFFFFF; border: 2px solid #F8D14E; box-shadow: 0 12px 30px rgba(59,32,16,.1); border-radius: 22px; padding: 18px; margin-top: 24px; color: var(--ink); }
   .cta img { width: 72px; height: 72px; border-radius: 16px; }
-  .cta a.dl { display: inline-block; margin-top: 6px; background: #3E8E41; color: #fff; padding: 10px 18px; border-radius: 12px; text-decoration: none; font-weight: 700; }
+  .cta a.dl { display: inline-block; margin-top: 6px; background: #DF4E22; color: #FFF8EB; padding: 10px 18px; border-radius: 999px; text-decoration: none; font-weight: 700; }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
-  footer { margin-top: 56px; font-size: 14px; color: var(--dim); }
+  footer { margin-top: 56px; font-size: 14px; color: var(--dim); text-align:center; }
   @media (max-width: 700px) { .tray { grid-template-columns: repeat(4, 1fr); } .cols { grid-template-columns: 1fr; } h1 { font-size: 29px; } }
 </style>
 </head>
 <body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="topbar-brand" href="../noodle-pop/"><img src="../noodle-pop/img/noodle-pop-logo.webp" alt="Noodle Pop" width="110" height="65"></a>
+    <nav class="topbar-nav">
+      <a href="#play" data-np-open data-base="../noodle-pop/">Play Free</a>
+      <a class="hide-sm" href="./">Online Solver</a>
+      <a class="hide-sm" href="../blog/kanoodle-games-app-store.html">iOS App Store</a>
+      <a class="hide-sm" href="../blog/">Guides</a>
+      <a class="topbar-cta" href="https://apps.apple.com/app/id6840720813">Get the App</a>
+    </nav>
+  </div>
+</header>
 <main>
-  <nav><a href="../noodle-pop/">← Noodle Pop (iPhone App)</a> · <a href="../blog/kanoodle-games-app-store.html">Kanoodle Apps Compared</a> · <a href="../blog/">Blog</a></nav>
   <h1>Kanoodle Solver &amp; Online Board</h1>
   <p class="lead">Stuck on a puzzle from the booklet? Place the starting pieces on the 11×5 board, press <b>Solve</b>, and the rest fills in. Or press <b>New puzzle</b> to play Kanoodle online free.</p>
 
@@ -94,13 +106,13 @@
     <div class="hint">Tap a piece, then tap the board to place it. The highlighted ball marks where you tap. Tap a placed piece to take it back. On a keyboard, R rotates and F flips.</div>
   </div>
 
-  <div class="cta" style="border-color:#FFC94D;background:linear-gradient(160deg,#33204A,#1B1426 70%);flex-wrap:wrap">
+  <div class="cta" style="flex-wrap:wrap">
     <img src="../noodle-pop/img/icon.png" alt="Noodle Pop app icon" width="72" height="72">
     <div style="flex:1;min-width:220px"><b>Best Kanoodle App for iPhone — 100% Ad-Free</b><br>
       <b>Noodle Pop</b> has 200 levels, Zen Mode, a daily Kanoodle puzzle with Game Center leaderboard, and <b>zero ads</b> — works offline.<br>
       <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px">
         <a href="https://apps.apple.com/app/id6840720813" aria-label="Download Noodle Pop on the App Store"><img src="../noodle-pop/img/app-store-badge.svg" alt="Download on the App Store" width="160" height="50" style="width:160px;height:auto;border-radius:0"></a>
-        <a class="dl" style="background:#FFC94D;color:#2A1F3D;margin-top:0" href="https://apps.apple.com/app/id6840720813">Get Noodle Pop Free (Zero Ads)</a>
+        <button class="btn-play" style="padding:11px 22px;font-size:16px" type="button" data-np-open data-base="../noodle-pop/">Play Level 1 &#9654;</button>
       </div>
     </div>
   </div>
@@ -300,5 +312,6 @@ document.getElementById('newp').onclick = async () => {
 renderTray(); render();
 })();
 </script>
+<script src="../noodle-pop/play-modal.js" defer></script>
 </body>
 </html>

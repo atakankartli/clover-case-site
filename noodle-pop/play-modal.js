@@ -46,7 +46,7 @@
     document.body.style.overflow = '';
   }
 
-  btns.forEach(b => b.addEventListener('click', openModal));
+  btns.forEach(b => b.addEventListener('click', e => { e.preventDefault(); openModal(); }));
   closeBtn.addEventListener('click', closeModal);
   modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('open')) closeModal(); });
