@@ -103,6 +103,7 @@
   .shots img { width: 30%; min-width: 180px; border-radius: 16px; flex: none; }
   footer { margin-top: 56px; font-size: 15px; color: #CFC3E6; }
 </style>
+<link rel="stylesheet" href="./np-daily-embed.css">
 </head>
 <body>
 <main>
@@ -128,9 +129,21 @@
     <img src="img/07-menu.webp" alt="Noodle Pop Kanoodle game menu with the tabby cat" width="540" height="1174" loading="lazy">
   </div>
 
-  <h2>Try 1 Free Level Right Now</h2>
-  <div id="np-mini-level" data-base="./"></div>
-  <script src="./mini-level.js" defer></script>
+  <h2>Play Today's Noodle Pop Puzzle</h2>
+  <section class="npd-wrap" id="daily">
+    <span class="npd-date"></span>
+    <div class="npd" id="np-daily" data-img="./img/">
+      <div class="npd-board" aria-label="Noodle Pop puzzle board, 5 by 4 holes"></div>
+      <div class="npd-tray" aria-label="Candy ball puzzle pieces"></div>
+      <p class="npd-msg" aria-live="polite"></p>
+      <div class="npd-tools">
+        <button type="button" data-act="turn">⟳ Turn (R)</button>
+        <button type="button" data-act="flip">⇋ Flip (F)</button>
+        <button type="button" data-act="reset">↺ Start Over</button>
+      </div>
+    </div>
+  </section>
+  <script src="./np-play.js" defer></script>
 
   <h2>How this Kanoodle game plays</h2>
   <p>Each level gives you a set of ball pieces and an empty case. Tap <em>Turn</em> and <em>Flip</em> to change a

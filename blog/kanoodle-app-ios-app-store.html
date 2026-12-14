@@ -89,6 +89,7 @@
   details.seo-faq a { color: #9BE08C; }
   footer { margin-top: 44px; font-size: 13px; font-weight: 500; color: #A697C4; }
 </style>
+<link rel="stylesheet" href="../noodle-pop/np-daily-embed.css">
 </head>
 <body>
 <main>
@@ -110,9 +111,21 @@
     </a>
   </div>
 
-  <h2>Try 1 Free Level Right Now</h2>
-  <div id="np-mini-level" data-base="../noodle-pop/"></div>
-  <script src="../noodle-pop/mini-level.js" defer></script>
+  <h2>Play Today's Noodle Pop Puzzle</h2>
+  <section class="npd-wrap" id="daily">
+    <span class="npd-date"></span>
+    <div class="npd" id="np-daily" data-img="../noodle-pop/img/">
+      <div class="npd-board" aria-label="Noodle Pop puzzle board, 5 by 4 holes"></div>
+      <div class="npd-tray" aria-label="Candy ball puzzle pieces"></div>
+      <p class="npd-msg" aria-live="polite"></p>
+      <div class="npd-tools">
+        <button type="button" data-act="turn">⟳ Turn (R)</button>
+        <button type="button" data-act="flip">⇋ Flip (F)</button>
+        <button type="button" data-act="reset">↺ Start Over</button>
+      </div>
+    </div>
+  </section>
+  <script src="../noodle-pop/np-play.js" defer></script>
 
   <h2>Why Noodle Pop Wins on iOS</h2>
   <a href="https://apps.apple.com/app/id6840720813">
