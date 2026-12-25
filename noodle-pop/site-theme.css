@@ -18,6 +18,16 @@ html, body { margin: 0; padding: 0; background: var(--cream); color: var(--ink);
 a { color: inherit; }
 img { max-width: 100%; height: auto; display: block; }
 
+/* Promo Announcement Banner */
+.promo-bar { position: relative; z-index: 60; background: linear-gradient(90deg, #1E3A2F 0%, #2B1B3D 50%, #7C2217 100%); color: #FFF8EB; font: 600 14px/1.4 "Fredoka", system-ui, -apple-system, 'Segoe UI', sans-serif; border-bottom: 2px solid var(--gold); }
+.promo-bar-in { max-width: 1220px; margin: 0 auto; padding: 9px 44px 9px 16px; display: flex; align-items: center; justify-content: center; text-align: center; }
+.promo-bar-link { color: #FFF8EB; text-decoration: none; display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; }
+.promo-bar-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.promo-bar-cta { color: var(--gold); font-weight: 700; white-space: nowrap; }
+.promo-bar-close { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: rgba(255,255,255,.14); color: #FFF8EB; border: 0; width: 26px; height: 26px; border-radius: 999px; cursor: pointer; font: 700 15px/1 system-ui, sans-serif; display: inline-flex; align-items: center; justify-content: center; transition: background .12s; }
+.promo-bar-close:hover { background: rgba(255,255,255,.28); }
+@media (max-width: 600px) { .promo-bar { font-size: 13px; } .promo-bar-in { padding: 8px 38px 8px 12px; } }
+
 /* Top Navbar */
 .topbar { position: sticky; top: 0; z-index: 50; background: rgba(255, 248, 235, .92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
 .topbar-in { max-width: 1220px; margin: 0 auto; padding: 12px 24px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
