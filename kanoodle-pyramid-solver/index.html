@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanoodle 3D Pyramid Solver (5×5×5) — Interactive 3D &amp; Layer View | kanoodlegame.app</title>
+<meta name="description" content="Free online 3D Kanoodle Pyramid solver (5-layer, 55-ball pyramid). Place flat or 45° diagonal pieces, or paint beads across layers L1–L5, then spin the interactive 3D pyramid solution step-by-step.">
+<meta name="keywords" content="kanoodle pyramid solver, kanoodle 3d solver, 3d kanoodle pyramid solver, iq puzzler pro pyramid solver, kanoodle 3d solution, noodle pop">
+<link rel="canonical" href="https://kanoodlegame.app/kanoodle-pyramid-solver/">
+<link rel="icon" href="../noodle-pop/img/icon.png">
+<link rel="apple-touch-icon" href="../noodle-pop/img/icon.png">
+<meta name="apple-itunes-app" content="app-id=6840720813">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kanoodle 3D Pyramid Solver (5×5×5) — Interactive 3D &amp; Layer View">
+<meta property="og:description" content="Solve any 12-piece 3D Kanoodle Pyramid or IQ Puzzler Pro pyramid challenge in milliseconds. Spin the 3D pyramid, explode layers, and step piece-by-piece.">
+<meta property="og:url" content="https://kanoodlegame.app/kanoodle-pyramid-solver/">
+<meta property="og:image" content="https://kanoodlegame.app/noodle-pop/img/v115-panorama-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Kanoodle 3D Pyramid Solver",
+   "url": "https://kanoodlegame.app/kanoodle-pyramid-solver/",
+   "applicationCategory": "GameApplication",
+   "operatingSystem": "Any (web browser)",
+   "browserRequirements": "Requires JavaScript and WebGL",
+   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+   "description": "Free online 3D Kanoodle Pyramid solver (5x5 base, 5 layers, 55 spheres) supporting horizontal and 45-degree diagonal placements, interactive 3D orbit view, layer explode, and bottom-up build steps.",
+   "author": { "@type": "Person", "name": "Ali Atakan Kartlı" }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "How does the Kanoodle 3D Pyramid solver work?",
+     "acceptedAnswer": { "@type": "Answer", "text": "The 5-layer square cannonball pyramid holds 55 spheres (25 + 16 + 9 + 4 + 1). Pieces can sit horizontally on any layer or tilt 45 degrees diagonally across multiple layers. Enter your starting balls on Layers 1–5 (using Paint Bead or Place Piece with Plane toggle T), then click Solve to view the interactive 3D pyramid and step-by-step bottom-up assembly." }
+    },
+    {
+     "@type": "Question",
+     "name": "Does this solve IQ Puzzler Pro 3D pyramid challenges too?",
+     "acceptedAnswer": { "@type": "Answer", "text": "Yes. Kanoodle Pyramid and IQ Puzzler Pro both use the exact same 12 pieces (one 3-bead, three 4-bead, and eight 5-bead pieces = 55 balls) on a 5x5x5 square pyramid." }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="../noodle-pop/site-theme.css?v=6">
+<link rel="stylesheet" href="../noodle-pop/np-daily-embed.css">
+<link rel="stylesheet" href="../solvers/solver-ui.css">
+<script src="../analytics.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="topbar-brand" href="../"><img src="../noodle-pop/img/noodle-pop-logo.webp" alt="Noodle Pop" width="110" height="65"></a>
+    <nav class="topbar-nav">
+      <a href="#play" data-np-open data-base="../noodle-pop/">Play Free</a>
+      <a class="active" href="../kanoodle-solver/">Solvers</a>
+      <a class="hide-sm" href="../noodle-pop/">Noodle Pop App</a>
+      <a class="hide-sm" href="../blog/kanoodle-games-app-store.html">iOS App Store</a>
+      <a class="hide-sm" href="../blog/">Guides</a>
+      <a class="topbar-cta" href="https://apps.apple.com/app/id6840720813">Get the App</a>
+    </nav>
+  </div>
+</header>
+
+<main class="solver-main">
+  <div class="solver-hero">
+    <div class="hero-pill">5-LAYER CANNONBALL PYRAMID · 55 SPHERES · INTERACTIVE 3D</div>
+    <h1>Kanoodle 3D Pyramid Solver</h1>
+    <p class="lead">Enter starting balls across Layers 1–5 (flat or tilted 45° diagonally), then <b>Solve</b> in milliseconds and spin the 3D pyramid or step bottom-up piece by piece.</p>
+  </div>
+
+  <nav class="solver-tabs" aria-label="Kanoodle solver types">
+    <a class="solver-tab" href="../kanoodle-solver/">2D Classic (11×5)</a>
+    <a class="solver-tab active" href="./">3D Pyramid (5×5×5)</a>
+    <a class="solver-tab" href="../kanoodle-triangle-solver/">Triangle &amp; Extreme</a>
+    <a class="solver-tab" href="../kanoodle-hexagon-solver/">Hexagon &amp; Heart</a>
+  </nav>
+
+  <div class="solver-app">
+    <div class="solver-toolbar">
+      <div class="seg" role="group" aria-label="Input mode">
+        <button type="button" id="modePaint" class="active">Paint Bead (Easy)</button>
+        <button type="button" id="modePlace">Place Piece</button>
+      </div>
+      <div class="seg" id="planeSeg" role="group" aria-label="3D placement plane">
+        <button type="button" data-plane="0" class="active" title="Flat horizontal layer">Flat</button>
+        <button type="button" data-plane="1" title="Tilted 45° along X=Y diagonal">Diag ↗</button>
+        <button type="button" data-plane="2" title="Tilted 45° along X=-Y diagonal">Diag ↖</button>
+      </div>
+    </div>
+
+    <div class="pyr-split">
+      <div>
+        <div class="pyr-layers" id="layersWrap"></div>
+      </div>
+      <div class="pyr-3d-card">
+        <div id="pyr3d" aria-label="Interactive 3D Kanoodle Pyramid"></div>
+        <div class="pyr-3d-ctrl">
+          <label>Explode layers <input type="range" id="explode" min="0" max="100" value="0" style="width:95px;vertical-align:middle"></label>
+          <label>Build step <span id="stepLbl">12/12</span> <input type="range" id="step" min="0" max="12" value="12" style="width:95px;vertical-align:middle"></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="tray" id="tray"></div>
+
+    <div class="bar">
+      <button class="b" id="rot" type="button" title="Rotate (R)">⟳ Rotate</button>
+      <button class="b" id="flip" type="button" title="Flip (F)">⇋ Flip</button>
+      <button class="b" id="planeBtn" type="button" title="Cycle Plane (T)">⬔ Plane (T)</button>
+      <button class="b hint-btn" id="hint" type="button">💡 Bottom-Up Hint</button>
+      <button class="b go" id="solve" type="button">▶ Solve 3D Pyramid</button>
+      <button class="b" id="nextsol" type="button">↻ Next Solution</button>
+      <button class="b" id="check" type="button">✓ Check</button>
+      <button class="b" id="clearsol" type="button">Clear Solution</button>
+      <button class="b" id="reset" type="button">Empty Pyramid</button>
+      <select class="b" id="diff" aria-label="Pyramid puzzle difficulty">
+        <option value="5">Easy (5 given)</option>
+        <option value="3" selected>Medium (3 given)</option>
+        <option value="2">Hard (2 given)</option>
+        <option value="1">Expert (1 given)</option>
+      </select>
+      <button class="b green" id="newp" type="button">New 3D Puzzle</button>
+    </div>
+    <div id="msg" class="solver-msg" role="status"></div>
+    <div class="solver-hint-txt">Tip: In <b>Paint Bead</b> mode, pick a piece color from the tray and tap holes across Layers 1–5 (works seamlessly for diagonal 3D pieces!). Drag the 3D view to rotate, or use <b>Explode layers</b> + <b>Build step</b> to stack your real set.</div>
+  </div>
+
+  <div class="cta">
+    <img class="ico" src="../noodle-pop/img/icon.png" alt="Noodle Pop app icon" width="72" height="72">
+    <div style="flex:1;min-width:220px">
+      <b>Love 3D Bead Puzzles? Try Noodle Pop Free &amp; 100% Ad-Free on iPhone</b><br>
+      290+ glossy 3D levels across 4 shapes (Classic, Heart, Hexagon &amp; Triangle), Tippy Boat physics balance levels, Daily Puzzle with Game Center leaderboard, and zero forced ads.<br>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px">
+        <a href="https://apps.apple.com/app/id6840720813" aria-label="Download Noodle Pop on the App Store"><img src="../noodle-pop/img/app-store-badge.svg" alt="Download on the App Store" width="160" height="50" style="width:160px;height:auto;border-radius:0"></a>
+        <button class="btn-play" style="padding:11px 22px;font-size:16px" type="button" data-np-open data-base="../noodle-pop/">Play Level 1 &#9654;</button>
+      </div>
+    </div>
+  </div>
+
+  <section class="info-box">
+    <h2>How the 3D Kanoodle Pyramid Works</h2>
+    <div class="cols">
+      <div>
+        <h3>5 Layers, 55 Cannonball Holes</h3>
+        <p>Layer 1 (bottom tray) is <b>5×5 = 25 balls</b>, Layer 2 is <b>4×4 = 16</b>, Layer 3 is <b>3×3 = 9</b>, Layer 4 is <b>2×2 = 4</b>, and Layer 5 (apex) is <b>1×1 = 1</b>. Because each upper sphere rests in the pocket between four lower spheres, pieces can sit flat OR stand tilted 45° diagonally across layers.</p>
+      </div>
+      <div>
+        <h3>Bottom-Up Build Steps</h3>
+        <p>Once solved, use the <b>Build step</b> slider on the 3D viewer to reveal the pyramid one piece at a time from Layer 1 upward, or slide <b>Explode layers</b> to inspect inner layers clearly.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="bottom-wrap" style="padding-top:28px">
+    <div class="pill-links">
+      <a href="../kanoodle-solver/">2D Classic Solver (11×5)</a>
+      <a href="../kanoodle-triangle-solver/">Triangle &amp; Extreme Solver</a>
+      <a href="../kanoodle-hexagon-solver/">Hexagon &amp; Heart Solver</a>
+      <a href="../blog/kanoodle-3d-pyramid-app.html">Kanoodle 3D &amp; Pyramid Guide</a>
+      <a href="../noodle-pop/">Noodle Pop iPhone App</a>
+    </div>
+    <footer class="site-foot">
+      <p><a href="../">Home</a> · <a href="../noodle-pop/support.html">Support</a> · <a href="../noodle-pop/privacy.html">Privacy</a> · <a href="https://apps.apple.com/app/id6840720813">App Store</a></p>
+      <p>Kanoodle is a registered trademark of Educational Insights. Noodle Pop and kanoodlegame.app are independent and not affiliated with Educational Insights.</p>
+    </footer>
+  </div>
+</main>
+
+<script src="../noodle-pop/play/three.min.js"></script>
+<script src="../solvers/solver-core.js"></script>
+<script>
+(() => {
+const C = window.KanoodleCore;
+const POOL = C.PIECES;
+const ORI = POOL.map(p => C.orients(p.cells));
+const SIZES = POOL.map(p => p.cells.length);
+const defs = C.makeDefs(POOL);
+
+// Build 55-node 3D FCC pyramid lattice
+const NODES = []; // { idx, X, Y, Z, i, j, z, px, py, pz }
+const POS_MAP = {};
+for (let z = 0; z < 5; z++) {
+  const dim = 5 - z;
+  for (let j = 0; j < dim; j++) {
+    for (let i = 0; i < dim; i++) {
+      const X = 2 * i + z, Y = 2 * j + z, Z = z;
+      const idx = NODES.length;
+      NODES.push({
+        idx, X, Y, Z, i, j, z,
+        px: (i + 0.5 * z - 2),
+        py: (z / Math.SQRT2) - 1.2,
+        pz: (j + 0.5 * z - 2),
+      });
+      POS_MAP[`${X},${Y},${Z}`] = idx;
+    }
+  }
+}
+
+const BASES = [
+  [[2, 0, 0], [0, 2, 0]],   // 0: Flat horizontal
+  [[1, 1, 1], [-1, -1, 1]], // 1: Diagonal /
+  [[-1, 1, 1], [1, -1, 1]], // 2: Diagonal \
+];
+
+// Precompute all valid 3D placements per piece (both as sorted idx array and BigInt mask string)
+const PLACEMENTS = POOL.map((_, pi) => {
+  const seen = new Set(), out = [];
+  for (const o of ORI[pi]) {
+    for (const [u, v] of BASES) {
+      for (const n of NODES) {
+        const [cx0, cy0] = o[0];
+        const coords = [];
+        let ok = true;
+        for (const [cx, cy] of o) {
+          const dx = cx - cx0, dy = cy - cy0;
+          const X = n.X + dx * u[0] + dy * v[0];
+          const Y = n.Y + dx * u[1] + dy * v[1];
+          const Z = n.Z + dx * u[2] + dy * v[2];
+          const idx = POS_MAP[`${X},${Y},${Z}`];
+          if (idx === undefined) { ok = false; break; }
+          coords.push(idx);
+        }
+        if (ok) {
+          coords.sort((a, b) => a - b);
+          const key = coords.join(',');
+          if (!seen.has(key)) {
+            seen.add(key);
+            let m = 0n;
+            for (const c of coords) m |= (1n << BigInt(c));
+            out.push({ cells: coords, mask: m.toString() });
+          }
+        }
+      }
+    }
+  }
+  return out;
+});
+const VALID_MASK_SETS = PLACEMENTS.map(pls => new Set(pls.map(p => p.mask)));
+
+// 3D Bitmask MRV Web Worker
+const pyrWorkerSrc = `
+onmessage = e => {
+  const { fixedMaskStr, fixedPieces, PLACEMENTS, shuffle, countLimit, skipKey } = e.data;
+  const fixedMask = BigInt(fixedMaskStr);
+  const FULL = (1n << 55n) - 1n;
+  const masksByPiece = PLACEMENTS.map((pls, pi) => {
+    const arr = pls.map(p => ({ pi, cells: p.cells, m: BigInt(p.mask) })).filter(x => (x.m & fixedMask) === 0n);
+    if (shuffle) {
+      for (let i = arr.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [arr[i], arr[j]] = [arr[j], arr[i]]; }
+    }
+    return arr;
+  });
+  const cellToPls = Array.from({ length: 55 }, () => []);
+  for (let pi = 0; pi < 12; pi++) {
+    if (fixedPieces[pi]) continue;
+    for (const pl of masksByPiece[pi]) {
+      for (const c of pl.cells) cellToPls[c].push(pl);
+    }
+  }
+  let used = 0;
+  for (let pi = 0; pi < 12; pi++) if (fixedPieces[pi]) used |= (1 << pi);
+
+  let nodes = 0, sols = 0, firstOut = null, foundNew = null;
+  const cur = [];
+  function solKey(arr) { return arr.slice().sort((a,b) => a[0] - b[0]).map(([p, cs]) => p + ':' + cs.join(',')).join('|'); }
+
+  function rec(filled, usedMask) {
+    if (++nodes > 2500000) throw 'limit';
+    if (filled === FULL) {
+      sols++;
+      const snap = cur.slice();
+      if (!firstOut) firstOut = snap;
+      if (skipKey && !foundNew && solKey(snap) !== skipKey) { foundNew = snap; return true; }
+      if (!countLimit && !skipKey) return true;
+      if (countLimit && sols >= countLimit) return true;
+      return false;
+    }
+    let bestCands = null, bestLen = 1e9;
+    for (let c = 0; c < 55; c++) {
+      if ((filled >> BigInt(c)) & 1n) continue;
+      const list = cellToPls[c];
+      const cands = [];
+      for (let k = 0; k < list.length; k++) {
+        const pl = list[k];
+        if (!((usedMask >> pl.pi) & 1) && (pl.m & filled) === 0n) cands.push(pl);
+      }
+      if (cands.length === 0) return false;
+      if (cands.length < bestLen) { bestLen = cands.length; bestCands = cands; if (bestLen === 1) break; }
+    }
+    for (let k = 0; k < bestCands.length; k++) {
+      const pl = bestCands[k];
+      cur.push([pl.pi, pl.cells]);
+      const stop = rec(filled | pl.m, usedMask | (1 << pl.pi));
+      cur.pop();
+      if (stop) return true;
+    }
+    return false;
+  }
+
+  try {
+    rec(fixedMask, used);
+    const chosen = foundNew || firstOut;
+    postMessage({ ok: !!chosen, out: chosen || [], count: sols, capped: countLimit ? sols >= countLimit : false });
+  } catch (err) {
+    postMessage({ ok: sols > 0, out: foundNew || firstOut || [], count: sols, limit: true });
+  }
+};`;
+const pyrWorkerURL = URL.createObjectURL(new Blob([pyrWorkerSrc], { type: 'text/javascript' }));
+
+function runPyrSolver(payload) {
+  return new Promise(res => {
+    const w = new Worker(pyrWorkerURL);
+    const t = setTimeout(() => { w.terminate(); res({ ok: false, limit: true }); }, 15000);
+    w.onmessage = e => { clearTimeout(t); w.terminate(); res(e.data); };
+    w.postMessage(payload);
+  });
+}
+
+// State
+let board = new Array(55).fill(-1);
+let placed = {}; // pi -> { cells: [idx], user: bool }
+let painted = {}; // pi -> [idx]
+let inputMode = 'paint'; // 'paint' | 'place'
+let plane = 0; // 0 flat, 1 diag /, 2 diag \
+let sel = 0, cur = ORI[0][0], hoverIdx = -1, busy = false, lastSolKey = null;
+
+const layersWrap = document.getElementById('layersWrap');
+const tray = document.getElementById('tray');
+const msg = document.getElementById('msg');
+const stepSlider = document.getElementById('step');
+const stepLbl = document.getElementById('stepLbl');
+const explodeSlider = document.getElementById('explode');
+const track = (ev, props) => window.npTrack && window.npTrack(ev, Object.assign({ solver_type: '3d-pyramid' }, props || {}));
+const say = t => { msg.textContent = t; };
+
+// Ghost cells in 3D Place mode
+function ghostIndices(anchorIdx) {
+  if (anchorIdx < 0 || !cur) return null;
+  const n = NODES[anchorIdx], [u, v] = BASES[plane], [cx0, cy0] = cur[0];
+  const out = [];
+  for (const [cx, cy] of cur) {
+    const dx = cx - cx0, dy = cy - cy0;
+    const X = n.X + dx * u[0] + dy * v[0];
+    const Y = n.Y + dx * u[1] + dy * v[1];
+    const Z = n.Z + dx * u[2] + dy * v[2];
+    const idx = POS_MAP[`${X},${Y},${Z}`];
+    if (idx === undefined) return null;
+    out.push(idx);
+  }
+  return out;
+}
+
+function renderLayers() {
+  layersWrap.innerHTML = '';
+  const ghost = (inputMode === 'place' && sel >= 0 && !placed[sel] && hoverIdx >= 0 && !busy) ? ghostIndices(hoverIdx) : null;
+  const ghostSet = new Set(ghost || []);
+  const ghostOk = ghost ? ghost.every(idx => board[idx] === -1) : false;
+
+  for (let z = 0; z < 5; z++) {
+    const dim = 5 - z;
+    const box = document.createElement('div');
+    box.className = 'pyr-layer-box' + (hoverIdx >= 0 && NODES[hoverIdx].z === z ? ' active-l' : '');
+    box.innerHTML = `<div class="pyr-layer-title"><span>Layer ${z + 1}${z === 0 ? ' (Base)' : z === 4 ? ' (Top)' : ''}</span><span>${dim}×${dim}</span></div>`;
+    const S = 34, W = dim * S;
+    const s = C.el('svg', { viewBox: `0 0 ${W} ${W}`, style: `width:100%;max-width:${Math.max(58, dim * 34)}px;height:auto;display:block;margin:0 auto;touch-action:manipulation` });
+    s.append(defs.cloneNode(true));
+    s.append(C.el('rect', { x: 0, y: 0, width: W, height: W, rx: 10, fill: '#244A22' }));
+
+    for (let j = 0; j < dim; j++) {
+      for (let i = 0; i < dim; i++) {
+        const idx = POS_MAP[`${2 * i + z},${2 * j + z},${z}`];
+        const cx = (i + 0.5) * S, cy = (j + 0.5) * S;
+        s.append(C.el('circle', { cx, cy, r: S * 0.36, fill: '#173416', stroke: '#0F240E', 'stroke-width': 1.5 }));
+        const owner = board[idx];
+        if (owner >= 0) {
+          s.append(C.el('circle', { cx, cy, r: S * 0.42, fill: `url(#kg${owner})`, opacity: painted[owner] ? 0.92 : 1 }));
+          s.append(C.el('circle', { cx: cx - S * 0.12, cy: cy - S * 0.12, r: S * 0.1, fill: '#fff', opacity: 0.45 }));
+        } else if (ghostSet.has(idx)) {
+          s.append(C.el('circle', { cx, cy, r: S * 0.42, fill: `url(#kg${sel})`, opacity: ghostOk ? 0.65 : 0.25 }));
+        }
+        const hit = C.el('rect', { x: i * S, y: j * S, width: S, height: S, fill: 'transparent', 'data-idx': idx, style: 'cursor:pointer' });
+        s.append(hit);
+      }
+    }
+    s.addEventListener('pointermove', e => {
+      const idx = e.target && e.target.dataset && e.target.dataset.idx !== undefined ? +e.target.dataset.idx : -1;
+      if (idx !== hoverIdx) { hoverIdx = idx; renderLayers(); }
+    });
+    s.addEventListener('pointerleave', () => { if (hoverIdx !== -1) { hoverIdx = -1; renderLayers(); } });
+    s.addEventListener('click', e => {
+      const idx = e.target && e.target.dataset && e.target.dataset.idx !== undefined ? +e.target.dataset.idx : -1;
+      if (idx >= 0) onCellClick(idx);
+    });
+    box.append(s);
+    layersWrap.append(box);
+  }
+}
+
+function renderTray() {
+  tray.innerHTML = '';
+  POOL.forEach((p, i) => {
+    const isPlaced = !!placed[i];
+    const pCount = (painted[i] || []).length;
+    const d = document.createElement('div');
+    d.className = 'pc' + (i === sel ? ' sel' : '') + (isPlaced ? ' used' : '') + (!isPlaced && pCount ? ' partial' : '');
+    const lbl = document.createElement('span');
+    lbl.className = 'pc-lbl';
+    lbl.textContent = pCount && !isPlaced ? `${p.id} (${pCount}/${p.cells.length})` : p.id;
+    d.append(lbl);
+    const cells = (i === sel && cur && inputMode === 'place') ? cur : ORI[i][0];
+    const w = Math.max(...cells.map(c => c[0])) + 1, h = Math.max(...cells.map(c => c[1])) + 1;
+    const s = C.el('svg', { viewBox: `-6 -6 ${4 * 24 + 12} ${4 * 24 + 12}` });
+    s.append(defs.cloneNode(true));
+    C.drawPieceInto(s, POOL, i, cells, 24, (4 - w) * 12, (4 - h) * 12, 1);
+    d.append(s);
+    d.onclick = () => {
+      if (busy) return;
+      if (isPlaced) { unplace(i); sel = i; cur = ORI[i][0]; renderAll(); return; }
+      if (sel === i && inputMode === 'place') cur = C.rot(cur);
+      else { sel = i; cur = ORI[i][0]; }
+      renderTray(); renderLayers();
+    };
+    tray.append(d);
+  });
+}
+
+function place(pi, cells, user) {
+  delete painted[pi];
+  placed[pi] = { cells, user };
+  for (const idx of cells) board[idx] = pi;
+}
+function unplace(pi) {
+  if (placed[pi]) {
+    for (const idx of placed[pi].cells) board[idx] = -1;
+    delete placed[pi];
+  }
+}
+
+function maskOf(cells) {
+  let m = 0n;
+  for (const idx of cells) m |= (1n << BigInt(idx));
+  return m.toString();
+}
+
+function onCellClick(idx) {
+  if (busy) return;
+  const here = board[idx];
+  if (inputMode === 'paint') {
+    if (here >= 0) {
+      if (painted[here]) {
+        painted[here] = painted[here].filter(c => c !== idx);
+        if (!painted[here].length) delete painted[here];
+        board[idx] = -1;
+        say(''); renderAll(); return;
+      }
+      if (placed[here]) { unplace(here); say(''); renderAll(); return; }
+    }
+    if (sel < 0 || placed[sel]) { say('Pick an unused piece color from the tray first.'); return; }
+    const arr = painted[sel] || (painted[sel] = []);
+    if (arr.length >= SIZES[sel]) { say(`Piece ${POOL[sel].id} already has ${SIZES[sel]} balls. Tap one to remove or pick the next piece.`); return; }
+    arr.push(idx);
+    board[idx] = sel;
+    if (arr.length === SIZES[sel]) {
+      if (VALID_MASK_SETS[sel].has(maskOf(arr))) {
+        place(sel, arr.slice(), true);
+        say(`Piece ${POOL[sel].id} locked in 3D!`);
+        const nxt = POOL.findIndex((_, i) => !placed[i] && !(painted[i] || []).length);
+        if (nxt >= 0) { sel = nxt; cur = ORI[nxt][0]; }
+      } else {
+        say(`Those ${SIZES[sel]} balls don't form a valid 3D placement of piece ${POOL[sel].id} — tap a ball to adjust.`);
+      }
+    } else {
+      say(`Painting ${POOL[sel].id}: ${arr.length}/${SIZES[sel]} balls.`);
+    }
+    renderAll(); checkFull();
+    return;
+  }
+
+  // Place Piece mode
+  if (here >= 0) {
+    if (painted[here]) { painted[here] = painted[here].filter(c => c !== idx); if (!painted[here].length) delete painted[here]; board[idx] = -1; }
+    else unplace(here);
+    say(''); renderAll(); return;
+  }
+  if (sel < 0 || placed[sel]) { say('Pick an unused piece from the tray first.'); return; }
+  const cells = ghostIndices(idx);
+  if (!cells || !cells.every(c => board[c] === -1)) { say("Doesn't fit there — try Rotate (R), Flip (F), or Plane (T)."); return; }
+  place(sel, cells, true);
+  const nxt = POOL.findIndex((_, i) => !placed[i]);
+  sel = nxt >= 0 ? nxt : -1;
+  cur = sel >= 0 ? ORI[sel][0] : null;
+  say(''); renderAll(); checkFull();
+}
+
+function commitPainted() {
+  for (const k in painted) {
+    const pi = +k, cells = painted[pi];
+    if (!cells.length) continue;
+    if (!VALID_MASK_SETS[pi].has(maskOf(cells))) {
+      return `Piece ${POOL[pi].id} has ${cells.length}/${SIZES[pi]} painted balls in an invalid 3D shape.`;
+    }
+  }
+  for (const k of Object.keys(painted)) {
+    const pi = +k, cells = painted[pi].slice();
+    delete painted[pi];
+    placed[pi] = { cells, user: true };
+  }
+  return null;
+}
+
+function checkFull() {
+  if (board.every(v => v >= 0)) say('3D Pyramid complete! Want 290+ ad-free levels on iPhone? Download Noodle Pop.');
+}
+
+// ---- Three.js Interactive 3D Pyramid Viewer ----
+const stage3d = document.getElementById('pyr3d');
+let scene, camera, renderer, rootGrp, yaw = 0.72, pitch = 0.56, dist = 8.4;
+if (window.THREE) {
+  scene = new THREE.Scene();
+  camera = new THREE.PerspectiveCamera(40, stage3d.clientWidth / stage3d.clientHeight, 0.1, 100);
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  renderer.setSize(stage3d.clientWidth, stage3d.clientHeight);
+  stage3d.appendChild(renderer.domElement);
+  scene.add(new THREE.AmbientLight(0xffffff, 0.72));
+  const dl1 = new THREE.DirectionalLight(0xfff5e0, 0.9); dl1.position.set(5, 9, 6); scene.add(dl1);
+  const dl2 = new THREE.DirectionalLight(0x90b8ff, 0.35); dl2.position.set(-6, -3, -5); scene.add(dl2);
+  rootGrp = new THREE.Group();
+  scene.add(rootGrp);
+
+  function updateCam() {
+    camera.position.set(
+      9.4 * Math.cos(pitch) * Math.sin(yaw),
+      9.4 * Math.sin(pitch) - 0.1,
+      9.4 * Math.cos(pitch) * Math.cos(yaw)
+    );
+    camera.lookAt(0, -0.25, 0);
+    renderer.render(scene, camera);
+  }
+  window.__update3DCam = updateCam;
+
+  let dragging = false, lx = 0, ly = 0;
+  stage3d.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; stage3d.setPointerCapture(e.pointerId); });
+  stage3d.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    yaw -= (e.clientX - lx) * 0.01;
+    pitch = Math.max(-0.4, Math.min(1.45, pitch + (e.clientY - ly) * 0.01));
+    lx = e.clientX; ly = e.clientY;
+    updateCam();
+  });
+  stage3d.addEventListener('pointerup', () => { dragging = false; });
+  addEventListener('resize', () => {
+    if (!stage3d.clientWidth) return;
+    camera.aspect = stage3d.clientWidth / stage3d.clientHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(stage3d.clientWidth, stage3d.clientHeight);
+    updateCam();
+  });
+}
+
+const sphereGeo = window.THREE ? new THREE.SphereGeometry(0.45, 24, 18) : null;
+const ghostGeo = window.THREE ? new THREE.SphereGeometry(0.32, 14, 10) : null;
+const cylGeo = window.THREE ? new THREE.CylinderGeometry(0.17, 0.17, 1, 12) : null;
+const ghostMat = window.THREE ? new THREE.MeshStandardMaterial({ color: 0x3b2a58, transparent: true, opacity: 0.25, roughness: 0.7 }) : null;
+const pieceMats = window.THREE ? POOL.map(p => new THREE.MeshStandardMaterial({ color: p.color, roughness: 0.22, metalness: 0.06 })) : [];
+
+function orderedPiecesBottomUp() {
+  return Object.entries(placed).map(([pi, v]) => {
+    const minZ = Math.min(...v.cells.map(c => NODES[c].z));
+    const avgZ = v.cells.reduce((s, c) => s + NODES[c].z, 0) / v.cells.length;
+    return { pi: +pi, cells: v.cells, minZ, avgZ, user: v.user };
+  }).sort((a, b) => (b.user - a.user) || (a.minZ - b.minZ) || (a.avgZ - b.avgZ));
+}
+
+function render3D() {
+  if (!rootGrp) return;
+  while (rootGrp.children.length) rootGrp.remove(rootGrp.children[0]);
+  const exp = (+explodeSlider.value) / 100 * 0.85;
+  const list = orderedPiecesBottomUp();
+  const maxStep = list.length;
+  stepSlider.max = Math.max(1, maxStep);
+  if (+stepSlider.value > maxStep) stepSlider.value = maxStep;
+  const shown = list.slice(0, +stepSlider.value);
+  stepLbl.textContent = `${shown.length}/${Math.max(1, maxStep)}`;
+
+  const shownSet = new Set();
+  for (const item of shown) {
+    const mat = pieceMats[item.pi];
+    const pts = item.cells.map(idx => {
+      shownSet.add(idx);
+      const n = NODES[idx];
+      return new THREE.Vector3(n.px, n.py + n.z * exp, n.pz);
+    });
+    for (const v of pts) {
+      const m = new THREE.Mesh(sphereGeo, mat);
+      m.position.copy(v);
+      rootGrp.add(m);
+    }
+    // Necks between adjacent spheres in the piece
+    for (let a = 0; a < pts.length; a++) {
+      for (let b = a + 1; b < pts.length; b++) {
+        const na = NODES[item.cells[a]], nb = NODES[item.cells[b]];
+        const d2 = ((na.X - nb.X) ** 2 + (na.Y - nb.Y) ** 2) / 4 + ((na.Z - nb.Z) ** 2) / 2;
+        if (Math.abs(d2 - 1) < 0.05) {
+          const mid = pts[a].clone().add(pts[b]).multiplyScalar(0.5);
+          const dir = pts[b].clone().sub(pts[a]);
+          const len = dir.length();
+          const cyl = new THREE.Mesh(cylGeo, mat);
+          cyl.position.copy(mid);
+          cyl.scale.set(1, len, 1);
+          cyl.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+          rootGrp.add(cyl);
+        }
+      }
+    }
+  }
+  // Faint guide sockets for unplaced nodes
+  for (let idx = 0; idx < 55; idx++) {
+    if (shownSet.has(idx)) continue;
+    const owner = board[idx];
+    const n = NODES[idx];
+    const m = new THREE.Mesh(owner >= 0 && painted[owner] ? sphereGeo : ghostGeo, owner >= 0 && painted[owner] ? pieceMats[owner] : ghostMat);
+    m.position.set(n.px, n.py + n.z * exp, n.pz);
+    rootGrp.add(m);
+  }
+  window.__update3DCam && window.__update3DCam();
+}
+
+function renderAll() { renderTray(); renderLayers(); render3D(); }
+
+// Controls
+document.getElementById('modePaint').onclick = () => {
+  inputMode = 'paint';
+  document.getElementById('modePaint').classList.add('active');
+  document.getElementById('modePlace').classList.remove('active');
+  renderAll();
+};
+document.getElementById('modePlace').onclick = () => {
+  inputMode = 'place';
+  document.getElementById('modePlace').classList.add('active');
+  document.getElementById('modePaint').classList.remove('active');
+  if (sel < 0 || placed[sel]) { const n = POOL.findIndex((_, i) => !placed[i]); if (n >= 0) { sel = n; cur = ORI[n][0]; } }
+  renderAll();
+};
+document.querySelectorAll('#planeSeg button').forEach(b => b.onclick = () => {
+  plane = +b.dataset.plane;
+  document.querySelectorAll('#planeSeg button').forEach(x => x.classList.toggle('active', x === b));
+  renderLayers();
+});
+document.getElementById('planeBtn').onclick = () => {
+  plane = (plane + 1) % 3;
+  document.querySelectorAll('#planeSeg button').forEach(x => x.classList.toggle('active', +x.dataset.plane === plane));
+  renderLayers();
+};
+document.getElementById('rot').onclick = () => { if (sel >= 0 && !placed[sel]) { cur = C.rot(cur); renderAll(); } else say('Pick an unused piece first.'); };
+document.getElementById('flip').onclick = () => { if (sel >= 0 && !placed[sel]) { cur = C.flp(cur); renderAll(); } else say('Pick an unused piece first.'); };
+document.addEventListener('keydown', e => {
+  if (e.target && /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  if (e.key === 'r' || e.key === 'R') document.getElementById('rot').click();
+  if (e.key === 'f' || e.key === 'F') document.getElementById('flip').click();
+  if (e.key === 't' || e.key === 'T') document.getElementById('planeBtn').click();
+});
+explodeSlider.oninput = render3D;
+stepSlider.oninput = render3D;
+
+function clearAuto() { for (const pi in placed) if (!placed[pi].user) unplace(+pi); }
+function fixedMaskStr() {
+  let m = 0n;
+  for (let i = 0; i < 55; i++) if (board[i] >= 0) m |= (1n << BigInt(i));
+  return m.toString();
+}
+function fixedPiecesArr() { return POOL.map((_, i) => !!placed[i]); }
+const solKeyOf = arr => arr.slice().sort((a,b) => a[0] - b[0]).map(([p, cs]) => p + ':' + cs.join(',')).join('|');
+
+document.getElementById('clearsol').onclick = () => { clearAuto(); lastSolKey = null; say(''); renderAll(); };
+document.getElementById('reset').onclick = () => { board.fill(-1); placed = {}; painted = {}; sel = 0; cur = ORI[0][0]; lastSolKey = null; say(''); renderAll(); };
+
+document.getElementById('solve').onclick = async () => {
+  if (busy) return;
+  const err = commitPainted();
+  if (err) { say(err); return; }
+  clearAuto();
+  if (board.every(v => v >= 0)) { say('3D Pyramid is already full!'); return; }
+  busy = true; say('Solving 3D Pyramid…');
+  const t0 = performance.now();
+  const r = await runPyrSolver({ fixedMaskStr: fixedMaskStr(), fixedPieces: fixedPiecesArr(), PLACEMENTS, shuffle: false });
+  if (r.ok) {
+    lastSolKey = solKeyOf(r.out);
+    for (const [pi, cells] of r.out) place(pi, cells, false);
+    stepSlider.max = 12;
+    stepSlider.value = 12;
+    const ms = Math.max(1, Math.round(performance.now() - t0));
+    say(`3D Pyramid solved in ${ms} ms! Spin the 3D view or slide Build step to stack bottom-up.`);
+    track('solver_solve', { ms, user_pieces: Object.keys(placed).filter(k => placed[k].user).length });
+  } else {
+    say(r.limit ? 'Search timed out — verify your starting spheres across layers.' : 'No 3D pyramid solution from this start. Check each ball position and layer.');
+    track('solver_no_solution', {});
+  }
+  busy = false; renderAll();
+};
+
+document.getElementById('nextsol').onclick = async () => {
+  if (busy) return;
+  const err = commitPainted();
+  if (err) { say(err); return; }
+  clearAuto();
+  if (board.every(v => v >= 0)) { say('All 12 pieces are locked by you.'); return; }
+  busy = true; say('Finding alternate 3D solution…');
+  const r = await runPyrSolver({ fixedMaskStr: fixedMaskStr(), fixedPieces: fixedPiecesArr(), PLACEMENTS, shuffle: true, skipKey: lastSolKey });
+  if (r.ok) {
+    const k = solKeyOf(r.out);
+    if (k === lastSolKey) say('That is the only 3D solution for these starting pieces!');
+    else { lastSolKey = k; for (const [pi, cells] of r.out) place(pi, cells, false); stepSlider.max = 12; stepSlider.value = 12; say('Found an alternate 3D pyramid solution!'); }
+  } else say('No alternate 3D solution found.');
+  busy = false; renderAll();
+};
+
+document.getElementById('hint').onclick = async () => {
+  if (busy) return;
+  const err = commitPainted();
+  if (err) { say(err); return; }
+  clearAuto();
+  if (board.every(v => v >= 0)) { say('Pyramid is already full!'); return; }
+  busy = true; say('Finding bottom-up hint…');
+  const r = await runPyrSolver({ fixedMaskStr: fixedMaskStr(), fixedPieces: fixedPiecesArr(), PLACEMENTS, shuffle: false });
+  if (r.ok && r.out.length) {
+    // Pick piece with lowest layer z so user can physically build bottom-up
+    const best = r.out.slice().sort((a, b) => Math.min(...a[1].map(c => NODES[c].z)) - Math.min(...b[1].map(c => NODES[c].z)))[0];
+    place(best[0], best[1], true);
+    const nPlaced = Object.keys(placed).length;
+    stepSlider.max = nPlaced;
+    stepSlider.value = nPlaced;
+    say(`Bottom-up hint: placed Piece ${POOL[best[0]].id}!`);
+    track('solver_hint', { piece: POOL[best[0]].id });
+  } else say('No valid 3D solution from this start.');
+  busy = false; renderAll(); checkFull();
+};
+
+document.getElementById('check').onclick = async () => {
+  if (busy) return;
+  const err = commitPainted();
+  if (err) { say(err); return; }
+  clearAuto();
+  busy = true; say('Checking 3D pyramid solvability…');
+  const r = await runPyrSolver({ fixedMaskStr: fixedMaskStr(), fixedPieces: fixedPiecesArr(), PLACEMENTS, shuffle: false, countLimit: 10 });
+  if (r.count > 0) say(r.capped ? 'Solvable! At least 10+ 3D pyramid solutions exist.' : `Solvable! ${r.count} 3D solution${r.count === 1 ? '' : 's'} found.`);
+  else say('Unsolvable 3D setup — check one of your starting spheres.');
+  track('solver_check', { count: r.count, capped: !!r.capped });
+  busy = false; renderAll();
+};
+
+document.getElementById('newp').onclick = async () => {
+  if (busy) return;
+  busy = true; board.fill(-1); placed = {}; painted = {}; lastSolKey = null;
+  say('Dealing a 3D pyramid puzzle…'); renderAll();
+  const r = await runPyrSolver({ fixedMaskStr: '0', fixedPieces: POOL.map(() => false), PLACEMENTS, shuffle: true });
+  if (r.ok) {
+    const keep = +document.getElementById('diff').value;
+    // Prefer lower-layer starters so it's physically stackable
+    const sh = r.out.slice().sort((a, b) => Math.min(...a[1].map(c => NODES[c].z)) - Math.min(...b[1].map(c => NODES[c].z))).slice(0, keep);
+    for (const [pi, cells] of sh) place(pi, cells, true);
+    stepSlider.max = keep;
+    stepSlider.value = keep;
+    const nxt = POOL.findIndex((_, i) => !placed[i]);
+    sel = nxt >= 0 ? nxt : -1; cur = sel >= 0 ? ORI[sel][0] : null;
+    say(`New 3D pyramid puzzle: ${12 - keep} pieces left to pack!`);
+    track('solver_new_puzzle', { given: keep });
+  } else say('Could not deal 3D puzzle — try again.');
+  busy = false; renderAll();
+};
+
+renderAll();
+})();
+</script>
+<script src="../noodle-pop/play-modal.js" defer></script>
+</body>
+</html>

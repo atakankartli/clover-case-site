@@ -66,7 +66,8 @@
   const reset = () => {
     won = false; root.classList.remove('won'); t0 = Date.now(); grid = Array.from({ length: H }, () => Array(W).fill(null));
     tray.innerHTML = ''; board.querySelectorAll('.npd-p').forEach(e => e.remove()); document.querySelectorAll('body > .npd-p').forEach(e => e.remove());
-    pieces = shapes.map((cs, i) => { const el = document.createElement('div'); el.className = 'npd-p'; el.style.setProperty('--img', `url(${root.dataset.img || 'img/'}ball-${balls[i]}.webp)`); el.setAttribute('role', 'button'); el.setAttribute('aria-label', 'Puzzle piece'); const p = { id: i + 1, cs: cs.map(c => c.slice()), el, at: null }; draw(p); tray.appendChild(el); el.addEventListener('pointerdown', e => grab(e, p)); return p; });
+    const imgBase = new URL(root.dataset.img || 'img/', location.href).href;
+    pieces = shapes.map((cs, i) => { const el = document.createElement('div'); el.className = 'npd-p'; el.style.setProperty('--img', `url(${imgBase}ball-${balls[i]}.webp)`); el.setAttribute('role', 'button'); el.setAttribute('aria-label', 'Puzzle piece'); const p = { id: i + 1, cs: cs.map(c => c.slice()), el, at: null }; draw(p); tray.appendChild(el); el.addEventListener('pointerdown', e => grab(e, p)); return p; });
     select(pieces[0]); check();
   };
   let drag = null;

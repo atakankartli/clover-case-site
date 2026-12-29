@@ -1,0 +1,16 @@
+{
+  "name": "Noodle Pop — Kanoodle Game & Solvers",
+  "short_name": "Noodle Pop",
+  "description": "Free, 100% ad-free 3D Kanoodle puzzle game for iPhone plus free online 2D, 3D Pyramid, Triangle, Hexagon & Heart Kanoodle solvers.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFF8EB",
+  "theme_color": "#DF4E22",
+  "icons": [
+    {
+      "src": "/noodle-pop/img/icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

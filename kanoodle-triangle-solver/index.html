@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanoodle Triangle &amp; Extreme Solver (16-Piece Pentominoes) | kanoodlegame.app</title>
+<meta name="description" content="Free online Kanoodle Triangle and 16-piece Extreme Pentomino solver. Solve 35-ball Triangle Prism, 51-ball Large Triangle, and 11×5 16-piece boards with I5, T5, F5, and X5 pieces.">
+<meta name="keywords" content="kanoodle triangle solver, kanoodle extreme solver, pentomino triangle solver, kanoodle 16 piece solver, noodle pop">
+<link rel="canonical" href="https://kanoodlegame.app/kanoodle-triangle-solver/">
+<link rel="icon" href="../noodle-pop/img/icon.png">
+<link rel="apple-touch-icon" href="../noodle-pop/img/icon.png">
+<meta name="apple-itunes-app" content="app-id=6840720813">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kanoodle Triangle &amp; Extreme Solver (16-Piece Pentominoes)">
+<meta property="og:description" content="Solve Triangle Prism (35-ball), Large Triangle (51-ball), and 16-piece Pentomino boards online free.">
+<meta property="og:url" content="https://kanoodlegame.app/kanoodle-triangle-solver/">
+<meta property="og:image" content="https://kanoodlegame.app/noodle-pop/img/v115-panorama-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Kanoodle Triangle & Extreme Solver",
+   "url": "https://kanoodlegame.app/kanoodle-triangle-solver/",
+   "applicationCategory": "GameApplication",
+   "operatingSystem": "Any (web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+   "description": "Free online Triangle Kanoodle and 16-piece Pentomino solver supporting 35-ball Triangle Prism, 51-ball Large Triangle, and 11x5 16-piece boards.",
+   "author": { "@type": "Person", "name": "Ali Atakan Kartlı" }
+  },
+  {
+   "@type": "FAQPage",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Which pieces does the Triangle & Extreme Kanoodle solver use?",
+     "acceptedAnswer": { "@type": "Answer", "text": "It includes all 12 classic Kanoodle pieces (A–L) plus the 4 bonus pentominoes (I5, T5, F5, and X5) — 16 pieces total. The solver automatically chooses a valid subset that fills every hole of the Triangle Prism (35 holes), Large Triangle (51 holes), or 11x5 Extreme board." }
+    }
+   ]
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="../noodle-pop/site-theme.css?v=6">
+<link rel="stylesheet" href="../noodle-pop/np-daily-embed.css">
+<link rel="stylesheet" href="../solvers/solver-ui.css">
+<script src="../analytics.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="topbar-brand" href="../"><img src="../noodle-pop/img/noodle-pop-logo.webp" alt="Noodle Pop" width="110" height="65"></a>
+    <nav class="topbar-nav">
+      <a href="#play" data-np-open data-base="../noodle-pop/">Play Free</a>
+      <a class="active" href="../kanoodle-solver/">Solvers</a>
+      <a class="hide-sm" href="../noodle-pop/">Noodle Pop App</a>
+      <a class="hide-sm" href="../blog/kanoodle-games-app-store.html">iOS App Store</a>
+      <a class="hide-sm" href="../blog/">Guides</a>
+      <a class="topbar-cta" href="https://apps.apple.com/app/id6840720813">Get the App</a>
+    </nav>
+  </div>
+</header>
+
+<main class="solver-main">
+  <div class="solver-hero">
+    <div class="hero-pill">TRIANGLE BOARDS · 16-PIECE PENTOMINO POOL (INCLUDING I5, T5, F5, X5)</div>
+    <h1>Kanoodle Triangle &amp; Extreme Solver</h1>
+    <p class="lead">Solve sculpted Triangle Prism (35-ball), Large Triangle (51-ball), and 16-piece Pentomino boards online — with 1-piece hints and a random puzzle generator.</p>
+  </div>
+
+  <nav class="solver-tabs" aria-label="Kanoodle solver types">
+    <a class="solver-tab" href="../kanoodle-solver/">2D Classic (11×5)</a>
+    <a class="solver-tab" href="../kanoodle-pyramid-solver/">3D Pyramid (5×5×5)</a>
+    <a class="solver-tab active" href="./">Triangle &amp; Extreme</a>
+    <a class="solver-tab" href="../kanoodle-hexagon-solver/">Hexagon &amp; Heart</a>
+  </nav>
+
+  <div class="solver-app">
+    <div class="solver-toolbar">
+      <div class="seg" role="group" aria-label="Input mode">
+        <button type="button" id="modePlace" class="active">Place Piece</button>
+        <button type="button" id="modePaint">Paint Bead</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <label style="font-size:14px;font-weight:700;color:var(--ink-soft)">Board:
+          <select class="b" id="shapeSel" aria-label="Select Triangle board">
+            <option value="tri5">Triangle Prism (35 holes · Noodle Pop)</option>
+            <option value="triangle">Large Triangle (51 holes)</option>
+            <option value="extreme16">16-Piece Extreme 11×5 (55 holes)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="board-wrap">
+      <svg id="board" class="board-svg" viewBox="0 0 638 310" aria-label="Triangle Kanoodle board"></svg>
+    </div>
+
+    <div class="tray tray-16" id="tray"></div>
+
+    <div class="bar">
+      <button class="b" id="rot" type="button" title="Rotate (R)">⟳ Rotate</button>
+      <button class="b" id="flip" type="button" title="Flip (F)">⇋ Flip</button>
+      <button class="b hint-btn" id="hint" type="button">💡 1-Piece Hint</button>
+      <button class="b go" id="solve" type="button">▶ Solve</button>
+      <button class="b" id="nextsol" type="button">↻ Next Solution</button>
+      <button class="b" id="clearsol" type="button">Clear Solution</button>
+      <button class="b" id="reset" type="button">Empty Board</button>
+      <select class="b" id="diff" aria-label="Starting pieces">
+        <option value="4">Easy (4 given)</option>
+        <option value="3" selected>Medium (3 given)</option>
+        <option value="2">Hard (2 given)</option>
+        <option value="1">Expert (1 given)</option>
+      </select>
+      <button class="b green" id="newp" type="button">New Puzzle</button>
+    </div>
+    <div id="msg" class="solver-msg" role="status"></div>
+    <div class="solver-hint-txt">Includes all 12 classic pieces (A–L) plus the 4 extra pentominoes (M=I5, N=T5, O=F5, P=X5). Only a subset of pieces is needed to fill Triangle boards.</div>
+  </div>
+
+  <div class="cta">
+    <img class="ico" src="../noodle-pop/img/icon.png" alt="Noodle Pop app icon" width="72" height="72">
+    <div style="flex:1;min-width:220px">
+      <b>Play 30+ Triangle Prism &amp; 290+ Total 3D Levels Free in Noodle Pop</b><br>
+      Noodle Pop brings sculpted Triangle, Hexagon, Heart, and Classic 3D boards plus Tippy Boat challenges to iPhone — 100% ad-free and offline.<br>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px">
+        <a href="https://apps.apple.com/app/id6840720813" aria-label="Download Noodle Pop on the App Store"><img src="../noodle-pop/img/app-store-badge.svg" alt="Download on the App Store" width="160" height="50" style="width:160px;height:auto;border-radius:0"></a>
+        <button class="btn-play" style="padding:11px 22px;font-size:16px" type="button" data-np-open data-base="../noodle-pop/">Play Level 1 &#9654;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-wrap" style="padding-top:28px">
+    <div class="pill-links">
+      <a href="../kanoodle-solver/">2D Classic Solver (11×5)</a>
+      <a href="../kanoodle-pyramid-solver/">3D Pyramid Solver</a>
+      <a href="../kanoodle-hexagon-solver/">Hexagon &amp; Heart Solver</a>
+      <a href="../blog/kanoodle-extreme-app.html">Kanoodle Extreme Guide</a>
+      <a href="../noodle-pop/">Noodle Pop iPhone App</a>
+    </div>
+    <footer class="site-foot">
+      <p><a href="../">Home</a> · <a href="../noodle-pop/support.html">Support</a> · <a href="../noodle-pop/privacy.html">Privacy</a> · <a href="https://apps.apple.com/app/id6840720813">App Store</a></p>
+      <p>Kanoodle is a registered trademark of Educational Insights. Noodle Pop and kanoodlegame.app are independent and not affiliated with Educational Insights.</p>
+    </footer>
+  </div>
+</main>
+
+<script src="../solvers/solver-core.js"></script>
+<script src="../solvers/shaped-solver.js"></script>
+<script>
+window.initShapedSolver({
+  defaultShape: 'tri5',
+  shapes: {
+    tri5: { label: 'Triangle Prism', cells: 35, cols: 11, rows: 5, widths: [3, 5, 7, 9, 11] },
+    triangle: { label: 'Large Triangle', cells: 51, cols: 11, rows: 7, widths: [11, 9, 9, 7, 7, 5, 3] },
+    extreme16: { label: '16-Piece Extreme 11×5', cells: 55, cols: 11, rows: 5, widths: null },
+  }
+});
+</script>
+<script src="../noodle-pop/play-modal.js" defer></script>
+</body>
+</html>

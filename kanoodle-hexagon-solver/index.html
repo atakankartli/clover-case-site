@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanoodle Hexagon &amp; Heart Solver — Free Online Polyomino Solver | kanoodlegame.app</title>
+<meta name="description" content="Free online Kanoodle Hexagon and Heart board solver. Solve 43-ball Hexagon Jewel, 53-ball Large Hexagon, and 40-ball Sweetheart Heart boards with 16 pentomino pieces.">
+<meta name="keywords" content="kanoodle hexagon solver, kanoodle heart solver, hexagon ball puzzle solver, noodle pop hexagon, polyomino hexagon solver">
+<link rel="canonical" href="https://kanoodlegame.app/kanoodle-hexagon-solver/">
+<link rel="icon" href="../noodle-pop/img/icon.png">
+<link rel="apple-touch-icon" href="../noodle-pop/img/icon.png">
+<meta name="apple-itunes-app" content="app-id=6840720813">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kanoodle Hexagon &amp; Heart Solver — Free Online Solver">
+<meta property="og:description" content="Solve Hexagon Jewel (43-ball), Large Hexagon (53-ball), and Sweetheart Heart (40-ball) boards in milliseconds.">
+<meta property="og:url" content="https://kanoodlegame.app/kanoodle-hexagon-solver/">
+<meta property="og:image" content="https://kanoodlegame.app/noodle-pop/img/v115-panorama-og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "Kanoodle Hexagon & Heart Solver",
+   "url": "https://kanoodlegame.app/kanoodle-hexagon-solver/",
+   "applicationCategory": "GameApplication",
+   "operatingSystem": "Any (web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+   "description": "Free online solver for Hexagon and Heart Kanoodle-style boards (43-ball Hexagon Jewel, 53-ball Large Hexagon, and 40-ball Sweetheart Heart) using the 16-piece pentomino pool.",
+   "author": { "@type": "Person", "name": "Ali Atakan Kartlı" }
+  }
+ ]
+}
+</script>
+<link rel="stylesheet" href="../noodle-pop/site-theme.css?v=6">
+<link rel="stylesheet" href="../noodle-pop/np-daily-embed.css">
+<link rel="stylesheet" href="../solvers/solver-ui.css">
+<script src="../analytics.js" defer></script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="topbar-brand" href="../"><img src="../noodle-pop/img/noodle-pop-logo.webp" alt="Noodle Pop" width="110" height="65"></a>
+    <nav class="topbar-nav">
+      <a href="#play" data-np-open data-base="../noodle-pop/">Play Free</a>
+      <a class="active" href="../kanoodle-solver/">Solvers</a>
+      <a class="hide-sm" href="../noodle-pop/">Noodle Pop App</a>
+      <a class="hide-sm" href="../blog/kanoodle-games-app-store.html">iOS App Store</a>
+      <a class="hide-sm" href="../blog/">Guides</a>
+      <a class="topbar-cta" href="https://apps.apple.com/app/id6840720813">Get the App</a>
+    </nav>
+  </div>
+</header>
+
+<main class="solver-main">
+  <div class="solver-hero">
+    <div class="hero-pill">HEXAGON JEWEL · LARGE HEXAGON · SWEETHEART HEART BOARD</div>
+    <h1>Kanoodle Hexagon &amp; Heart Solver</h1>
+    <p class="lead">Switch between Hexagon Jewel (43 balls), Large Hexagon (53 balls), and Sweetheart Heart (40 balls) — solve, get 1-piece hints, or deal fresh puzzles free.</p>
+  </div>
+
+  <nav class="solver-tabs" aria-label="Kanoodle solver types">
+    <a class="solver-tab" href="../kanoodle-solver/">2D Classic (11×5)</a>
+    <a class="solver-tab" href="../kanoodle-pyramid-solver/">3D Pyramid (5×5×5)</a>
+    <a class="solver-tab" href="../kanoodle-triangle-solver/">Triangle &amp; Extreme</a>
+    <a class="solver-tab active" href="./">Hexagon &amp; Heart</a>
+  </nav>
+
+  <div class="solver-app">
+    <div class="solver-toolbar">
+      <div class="seg" role="group" aria-label="Input mode">
+        <button type="button" id="modePlace" class="active">Place Piece</button>
+        <button type="button" id="modePaint">Paint Bead</button>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+        <label style="font-size:14px;font-weight:700;color:var(--ink-soft)">Board:
+          <select class="b" id="shapeSel" aria-label="Select Hexagon or Heart board">
+            <option value="hex5">Hexagon Jewel (43 holes · Noodle Pop)</option>
+            <option value="heart5">Sweetheart Heart (40 holes · Noodle Pop)</option>
+            <option value="hexagon">Large Hexagon (53 holes)</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div class="board-wrap">
+      <svg id="board" class="board-svg" viewBox="0 0 638 310" aria-label="Hexagon or Heart Kanoodle board"></svg>
+    </div>
+
+    <div class="tray tray-16" id="tray"></div>
+
+    <div class="bar">
+      <button class="b" id="rot" type="button" title="Rotate (R)">⟳ Rotate</button>
+      <button class="b" id="flip" type="button" title="Flip (F)">⇋ Flip</button>
+      <button class="b hint-btn" id="hint" type="button">💡 1-Piece Hint</button>
+      <button class="b go" id="solve" type="button">▶ Solve</button>
+      <button class="b" id="nextsol" type="button">↻ Next Solution</button>
+      <button class="b" id="clearsol" type="button">Clear Solution</button>
+      <button class="b" id="reset" type="button">Empty Board</button>
+      <select class="b" id="diff" aria-label="Starting pieces">
+        <option value="5">Easy (5 given)</option>
+        <option value="3" selected>Medium (3 given)</option>
+        <option value="2">Hard (2 given)</option>
+        <option value="1">Expert (1 given)</option>
+      </select>
+      <button class="b green" id="newp" type="button">New Puzzle</button>
+    </div>
+    <div id="msg" class="solver-msg" role="status"></div>
+    <div class="solver-hint-txt">Uses the 16-piece pool (12 classic pieces plus I5, T5, F5, and X5). Pick <b>Sweetheart Heart</b> or <b>Hexagon</b> above to switch shapes anytime!</div>
+  </div>
+
+  <div class="cta">
+    <img class="ico" src="../noodle-pop/img/icon.png" alt="Noodle Pop app icon" width="72" height="72">
+    <div style="flex:1;min-width:220px">
+      <b>Play Hexagon, Heart, Triangle &amp; Classic 3D Boards on iPhone — Zero Ads</b><br>
+      Download <b>Noodle Pop</b> free on the App Store for 290+ handcrafted 3D levels, Tippy Boat balance challenges, and a daily puzzle.<br>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px">
+        <a href="https://apps.apple.com/app/id6840720813" aria-label="Download Noodle Pop on the App Store"><img src="../noodle-pop/img/app-store-badge.svg" alt="Download on the App Store" width="160" height="50" style="width:160px;height:auto;border-radius:0"></a>
+        <button class="btn-play" style="padding:11px 22px;font-size:16px" type="button" data-np-open data-base="../noodle-pop/">Play Level 1 &#9654;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-wrap" style="padding-top:28px">
+    <div class="pill-links">
+      <a href="../kanoodle-solver/">2D Classic Solver (11×5)</a>
+      <a href="../kanoodle-pyramid-solver/">3D Pyramid Solver</a>
+      <a href="../kanoodle-triangle-solver/">Triangle &amp; Extreme Solver</a>
+      <a href="../blog/hexagon-shape-puzzle-game-iphone.html">Hexagon Puzzle Guide</a>
+      <a href="../noodle-pop/">Noodle Pop iPhone App</a>
+    </div>
+    <footer class="site-foot">
+      <p><a href="../">Home</a> · <a href="../noodle-pop/support.html">Support</a> · <a href="../noodle-pop/privacy.html">Privacy</a> · <a href="https://apps.apple.com/app/id6840720813">App Store</a></p>
+      <p>Kanoodle is a registered trademark of Educational Insights. Noodle Pop and kanoodlegame.app are independent and not affiliated with Educational Insights.</p>
+    </footer>
+  </div>
+</main>
+
+<script src="../solvers/solver-core.js"></script>
+<script src="../solvers/shaped-solver.js"></script>
+<script>
+window.initShapedSolver({
+  defaultShape: 'hex5',
+  shapes: {
+    hex5: { label: 'Hexagon Jewel', cells: 43, cols: 11, rows: 5, widths: [7, 9, 11, 9, 7] },
+    heart5: { label: 'Sweetheart Heart', cells: 40, cols: 11, rows: 5, rowsMask: ['.####.####.', '###########', '.#########.', '..#######..', '...#####...'] },
+    hexagon: { label: 'Large Hexagon', cells: 53, cols: 11, rows: 7, widths: [5, 7, 9, 11, 9, 7, 5] },
+  }
+});
+</script>
+<script src="../noodle-pop/play-modal.js" defer></script>
+</body>
+</html>

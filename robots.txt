@@ -28,4 +28,4 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
-Sitemap: https://atakankartli.github.io/clover-case-site/sitemap.xml
+Sitemap: https://kanoodlegame.app/sitemap.xml

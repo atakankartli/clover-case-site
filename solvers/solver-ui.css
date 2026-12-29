@@ -1,0 +1,68 @@
+/* Shared interactive workspace styles for all Kanoodle Solvers on kanoodlegame.app */
+.solver-main { max-width: 1120px; margin: 0 auto; padding: 18px 16px 70px; }
+.solver-hero { text-align: center; padding: 12px 0 18px; }
+.solver-hero h1 { font: 700 clamp(28px, 4vw, 44px)/1.08 "Fredoka", system-ui, sans-serif; color: var(--ink); margin: 8px 0 8px; }
+.solver-hero .lead { color: var(--ink-soft); margin: 0 auto 16px; max-width: 700px; font-size: 17px; line-height: 1.48; }
+
+.solver-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto 20px; }
+.solver-tab { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 999px; background: #FFFFFF; border: 1.5px solid var(--line); color: var(--ink); text-decoration: none; font-size: 14.5px; font-weight: 700; box-shadow: 0 2px 6px rgba(59,32,16,.06); transition: transform .1s, border-color .12s, background .12s; }
+.solver-tab:hover { transform: translateY(-1px); border-color: var(--coral); color: var(--coral); }
+.solver-tab.active { background: var(--coral); color: #FFF8EB; border-color: var(--coral); box-shadow: 0 3px 0 var(--coral-lo); }
+
+.solver-app { background: #FFFFFF; border: 1.5px solid var(--line); box-shadow: 0 16px 40px rgba(59,32,16,.11); border-radius: 26px; padding: 20px; }
+.solver-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+.seg { display: inline-flex; background: #FFF3DE; border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 3px; }
+.seg button { border: 0; background: transparent; color: var(--ink-soft); font: 700 13.5px/1 "Fredoka", system-ui, sans-serif; padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: background .12s, color .12s; }
+.seg button.active { background: var(--ink); color: #FFF8EB; }
+
+.board-wrap { position: relative; width: 100%; }
+.board-svg { width: 100%; height: auto; display: block; touch-action: manipulation; user-select: none; max-height: 440px; }
+
+.tray { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 14px; }
+.tray.tray-16 { grid-template-columns: repeat(8, 1fr); }
+@media (max-width: 760px) { .tray, .tray.tray-16 { grid-template-columns: repeat(4, 1fr); } }
+.pc { background: #FFF3DE; border: 2px solid transparent; border-radius: 14px; padding: 6px; cursor: pointer; aspect-ratio: 1.55; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; transition: transform .1s, border-color .12s, background .12s; }
+.pc:hover:not(.used) { border-color: rgba(223,78,34,.45); transform: translateY(-1px); }
+.pc svg { width: 100%; height: 100%; }
+.pc .pc-lbl { position: absolute; left: 7px; top: 4px; font-size: 11px; font-weight: 700; color: var(--ink-soft); opacity: .75; pointer-events: none; }
+.pc.sel { border-color: var(--coral); background: #FFE6C2; box-shadow: 0 0 0 2px rgba(223,78,34,.2); }
+.pc.used { opacity: .26; }
+.pc.partial { border-color: var(--gold); background: #FFF9DF; }
+
+.bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
+button.b, select.b { font: 700 14.5px/1 "Fredoka", system-ui, sans-serif; border: 1px solid rgba(59,32,16,.15); border-radius: 999px; padding: 10px 16px; cursor: pointer; background: #FFF3DE; color: var(--ink); transition: background .12s, transform .08s; }
+button.b:hover { background: #FFE6C2; }
+button.b:active { transform: translateY(1px); }
+button.b.go { background: var(--coral); color: #FFF8EB; border: 0; box-shadow: 0 3px 0 var(--coral-lo); padding: 11px 20px; }
+button.b.go:hover { background: var(--coral-hi); }
+button.b.hint-btn { background: var(--gold); color: var(--ink); border: 0; box-shadow: 0 3px 0 #C79E1E; }
+button.b.hint-btn:hover { background: #FFE06B; }
+button.b.green { background: var(--green); color: #FFF8EB; border: 0; box-shadow: 0 3px 0 var(--green-lo); }
+
+#msg, .solver-msg { min-height: 28px; margin-top: 12px; font-weight: 700; color: var(--coral); font-size: 16px; }
+.solver-hint-txt { font-size: 14px; color: var(--ink-soft); margin-top: 6px; font-family: system-ui, -apple-system, sans-serif; }
+
+/* 3D Pyramid split layout */
+.pyr-split { display: grid; grid-template-columns: 1.08fr .92fr; gap: 18px; align-items: start; }
+@media (max-width: 900px) { .pyr-split { grid-template-columns: 1fr; } }
+.pyr-layers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+@media (max-width: 560px) { .pyr-layers { grid-template-columns: repeat(2, 1fr); } }
+.pyr-layer-box { background: #FFF8EB; border: 1.5px solid var(--line); border-radius: 16px; padding: 10px; text-align: center; }
+.pyr-layer-box.active-l { border-color: var(--coral); box-shadow: 0 0 0 2px rgba(223,78,34,.15); }
+.pyr-layer-title { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 6px; display: flex; justify-content: space-between; }
+.pyr-3d-card { background: linear-gradient(160deg, #251938 0%, #170F26 100%); border-radius: 20px; padding: 12px; color: #FFF8EB; border: 2px solid rgba(248,209,78,.45); }
+#pyr3d { width: 100%; height: 340px; border-radius: 14px; overflow: hidden; cursor: grab; touch-action: none; }
+#pyr3d:active { cursor: grabbing; }
+.pyr-3d-ctrl { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-top: 10px; font-size: 13px; color: #FFE8B3; }
+.pyr-3d-ctrl input[type=range] { accent-color: var(--gold); cursor: pointer; }
+
+/* CTA & Info Sections under solver */
+.cta { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; background: #FFFFFF; border: 2px solid var(--gold); box-shadow: 0 12px 30px rgba(59,32,16,.1); border-radius: 22px; padding: 18px 20px; margin-top: 24px; color: var(--ink); }
+.cta img.ico { width: 72px; height: 72px; border-radius: 16px; }
+.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; text-align: left; }
+@media (max-width: 700px) { .cols { grid-template-columns: 1fr; } }
+.info-box { margin-top: 28px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 22px; padding: 24px; text-align: left; }
+.info-box h2 { font-size: 25px; margin: 0 0 12px; color: var(--ink); }
+.info-box h3 { font-size: 18px; margin: 16px 0 4px; color: var(--coral); }
+.info-box p, .info-box li { font-family: system-ui, -apple-system, sans-serif; color: var(--ink-soft); line-height: 1.6; }
+.info-box a { color: var(--coral); font-weight: 600; }
