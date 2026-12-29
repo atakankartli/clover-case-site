@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Printable Kanoodle Board &amp; Pieces (11×5 &amp; Pyramid PDF Template) | kanoodlegame.app</title>
+<meta name="description" content="Download or print a free Kanoodle 11×5 board, all 12 cutout pieces, and a 5-layer pyramid worksheet directly from your browser — or play 290+ ad-free 3D levels on iPhone in Noodle Pop.">
+<meta name="keywords" content="printable kanoodle board, kanoodle printable pdf, diy kanoodle template, kanoodle worksheet, kanoodle cutout pieces">
+<link rel="canonical" href="https://kanoodlegame.app/printable-kanoodle-board/">
+<link rel="icon" href="../noodle-pop/img/icon.png">
+<meta name="apple-itunes-app" content="app-id=6840720813">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Free Printable Kanoodle Board &amp; 12 Cutout Pieces">
+<meta property="og:description" content="Print-ready 11x5 Kanoodle board, 12 pieces cutout sheet, and 5-layer pyramid grid — zero sign-up.">
+<meta property="og:url" content="https://kanoodlegame.app/printable-kanoodle-board/">
+<meta property="og:image" content="https://kanoodlegame.app/noodle-pop/img/v115-panorama-og.jpg">
+<link rel="stylesheet" href="../noodle-pop/site-theme.css?v=6">
+<link rel="stylesheet" href="../noodle-pop/np-daily-embed.css">
+<script src="../analytics.js" defer></script>
+<style>
+  .print-sheet { max-width: 860px; margin: 0 auto; background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 24px; padding: 28px; box-shadow: 0 12px 32px rgba(59,32,16,.08); }
+  .print-sheet h2 { font-size: 22px; margin: 0 0 10px; }
+  .print-pieces { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 14px; }
+  @media (max-width: 640px) { .print-pieces { grid-template-columns: repeat(2, 1fr); } }
+  .print-piece-box { border: 1.5px dashed #8B7355; border-radius: 12px; padding: 10px; text-align: center; }
+  @media print {
+    .print-sheet { border: 0; box-shadow: none; padding: 0; max-width: 100%; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="topbar-brand" href="../"><img src="../noodle-pop/img/noodle-pop-logo.webp" alt="Noodle Pop" width="110" height="65"></a>
+    <nav class="topbar-nav">
+      <a href="#play" data-np-open data-base="../noodle-pop/">Play Free</a>
+      <a href="../kanoodle-solver/">2D Solver</a>
+      <a class="hide-sm" href="../kanoodle-pyramid-solver/">3D Pyramid Solver</a>
+      <a class="hide-sm" href="../puzzles/">Puzzles</a>
+      <a class="topbar-cta" href="https://apps.apple.com/app/id6840720813">Get the App</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero-wrap no-print" style="padding-bottom:24px">
+  <div class="hero-in">
+    <div class="hero-pill">CLASSROOM &amp; DIY PRINTABLE · SAVE AS PDF</div>
+    <h1>Free Printable Kanoodle Board &amp; Pieces</h1>
+    <p class="hero-sub">Click Print / Save PDF below for a clean 11×5 board, 12 cutout pieces, and a 5-layer pyramid worksheet — or skip the scissors and play 290+ 3D levels free on iPhone.</p>
+    <div class="hero-actions">
+      <button class="btn-play" type="button" onclick="window.npTrack && window.npTrack('printable_print', {}); window.print();">🖨️ Print / Save PDF</button>
+      <a class="btn-ghost" href="../puzzles/">40+ Printable Challenges →</a>
+      <a class="btn-store" href="https://apps.apple.com/app/id6840720813"><img src="../noodle-pop/img/app-store-badge.svg" alt="Download on the App Store" width="216" height="68"></a>
+    </div>
+  </div>
+</section>
+
+<main class="sec" style="text-align:left">
+  <div class="print-sheet">
+    <h2>1. Classic 11×5 Kanoodle Board (55 Holes) — kanoodlegame.app</h2>
+    <svg id="printBoard" viewBox="0 0 660 300" style="width:100%;height:auto;display:block;margin-bottom:24px"></svg>
+
+    <h2>2. All 12 Classic Cutout Pieces (A–L)</h2>
+    <div class="print-pieces" id="printPieces"></div>
+
+    <h2 style="margin-top:26px">3. 5-Layer 3D Pyramid Recording Sheet (5×5 → 1×1)</h2>
+    <div id="printPyr" style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-top:10px"></div>
+  </div>
+</main>
+
+<div class="bottom-wrap">
+  <div class="pill-links">
+    <a href="../kanoodle-pieces/">All 12 Pieces Chart</a>
+    <a href="../kanoodle-solver/">2D Classic Solver</a>
+    <a href="../kanoodle-pyramid-solver/">3D Pyramid Solver</a>
+    <a href="../puzzles/">40+ Puzzles &amp; Solutions</a>
+  </div>
+  <footer class="site-foot">
+    <p><a href="../">Home</a> · <a href="../noodle-pop/">Noodle Pop App</a> · <a href="https://apps.apple.com/app/id6840720813">App Store</a></p>
+    <p>Kanoodle is a registered trademark of Educational Insights. Noodle Pop and kanoodlegame.app are independent.</p>
+  </footer>
+</div>
+
+<script src="../solvers/solver-core.js"></script>
+<script>
+(() => {
+  const C = window.KanoodleCore;
+  const defs = C.makeDefs(C.PIECES);
+  const b = document.getElementById('printBoard');
+  b.append(C.el('rect', { x: 2, y: 2, width: 656, height: 296, rx: 18, fill: '#fff', stroke: '#222', 'stroke-width': 3 }));
+  for (let y = 0; y < 5; y++) for (let x = 0; x < 11; x++) {
+    b.append(C.el('circle', { cx: x * 58 + 40, cy: y * 58 + 34, r: 22, fill: '#fff', stroke: '#333', 'stroke-width': 2 }));
+  }
+
+  const wrap = document.getElementById('printPieces');
+  C.PIECES.forEach((p, i) => {
+    const box = document.createElement('div');
+    box.className = 'print-piece-box';
+    const w = Math.max(...p.cells.map(c => c[0])) + 1, h = Math.max(...p.cells.map(c => c[1])) + 1;
+    const s = C.el('svg', { viewBox: `-4 -4 ${4 * 26 + 8} ${3 * 26 + 8}`, style: 'width:100%;max-width:120px;height:auto;margin:0 auto' });
+    s.append(defs.cloneNode(true));
+    C.drawPieceInto(s, C.PIECES, i, p.cells, 26, (4 - w) * 13, (3 - h) * 13, 1);
+    box.innerHTML = `<div style="font-size:12px;font-weight:700;margin-bottom:4px">Piece ${p.id} (${p.name})</div>`;
+    box.append(s);
+    wrap.append(box);
+  });
+
+  const pyr = document.getElementById('printPyr');
+  for (let z = 0; z < 5; z++) {
+    const dim = 5 - z, sz = dim * 26 + 8;
+    const holder = document.createElement('div');
+    holder.innerHTML = `<div style="font-size:12px;font-weight:700;margin-bottom:4px">Layer ${z + 1} (${dim}×${dim})</div>`;
+    const s = C.el('svg', { width: sz, height: sz, viewBox: `0 0 ${sz} ${sz}` });
+    s.append(C.el('rect', { x: 1, y: 1, width: sz - 2, height: sz - 2, rx: 6, fill: '#fff', stroke: '#333', 'stroke-width': 1.5 }));
+    for (let j = 0; j < dim; j++) for (let i = 0; i < dim; i++) {
+      s.append(C.el('circle', { cx: i * 26 + 17, cy: j * 26 + 17, r: 9.5, fill: '#fff', stroke: '#444', 'stroke-width': 1.5 }));
+    }
+    holder.append(s);
+    pyr.append(holder);
+  }
+})();
+</script>
+<script src="../noodle-pop/play-modal.js" defer></script>
+</body>
+</html>

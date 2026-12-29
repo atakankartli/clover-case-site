@@ -103,6 +103,7 @@
     const href = a.getAttribute('href') || '';
     if (href.includes('apps.apple.com/app/id6840720813')) {
       const loc = a.closest('header') ? 'topbar'
+        : a.closest('.np-sticky-bar') ? 'sticky_mobile_bar'
         : a.closest('.hero-wrap') ? 'hero'
         : a.closest('.np-modal') ? 'play_modal'
         : a.closest('.cta') ? 'cta_card'
@@ -139,4 +140,28 @@
       if (pct >= 90 && !firedScroll[90]) { firedScroll[90] = 1; window.npTrack('scroll_milestone', { depth: 90 }); }
     });
   }, { passive: true });
+
+  // Mobile sticky App Store bar on Kanoodle/Noodle Pop pages (dismissible per session)
+  function mountMobileBar() {
+    const p = location.pathname;
+    if (/\/(times-tables|mechazilla|preview)\//.test(p)) return;
+    try { if (sessionStorage.getItem('np_sticky_off') === '1') return; } catch (_) {}
+    if (document.querySelector('.np-sticky-bar')) return;
+    const scriptEl = document.querySelector('script[src*="analytics.js"]');
+    const iconUrl = scriptEl ? new URL('noodle-pop/img/icon.png', scriptEl.src).href : '/noodle-pop/img/icon.png';
+    const bar = document.createElement('div');
+    bar.className = 'np-sticky-bar';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Download Noodle Pop on iPhone');
+    bar.innerHTML = `<img src="${iconUrl}" alt="Noodle Pop" width="42" height="42"><div class="np-sticky-info"><strong>Noodle Pop (iPhone)</strong><span>290+ 3D Levels · 4 Shapes · Zero Ads</span></div><a class="np-sticky-get" href="https://apps.apple.com/app/id6840720813">Get Free</a><button class="np-sticky-x" type="button" aria-label="Dismiss">&times;</button>`;
+    bar.querySelector('.np-sticky-x').onclick = () => {
+      bar.remove();
+      document.body.classList.remove('has-sticky');
+      try { sessionStorage.setItem('np_sticky_off', '1'); } catch (_) {}
+    };
+    document.body.appendChild(bar);
+    document.body.classList.add('has-sticky');
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountMobileBar);
+  else mountMobileBar();
 })();

@@ -181,3 +181,41 @@ details.seo-faq a { color: var(--coral); }
 .site-foot { font-size: 13px; color: var(--ink-soft); opacity: .88; line-height: 1.7; }
 .site-foot a { color: var(--coral); font-weight: 600; text-decoration: none; }
 .site-foot a:hover { text-decoration: underline; }
+
+/* Programmatic Puzzle Hub & Piece Cards */
+.puz-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto 22px; }
+.puz-filter { border: 1.5px solid var(--line); background: #FFFFFF; color: var(--ink); font: 700 14px/1 "Fredoka", system-ui, sans-serif; padding: 9px 16px; border-radius: 999px; cursor: pointer; transition: all .12s; }
+.puz-filter:hover { border-color: var(--coral); color: var(--coral); }
+.puz-filter.active { background: var(--coral); color: #FFF8EB; border-color: var(--coral); box-shadow: 0 3px 0 var(--coral-lo); }
+.puz-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(245px, 1fr)); gap: 16px; text-align: left; }
+.puz-card { background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 20px; padding: 14px; text-decoration: none; color: var(--ink); box-shadow: 0 8px 22px rgba(59,32,16,.07); display: flex; flex-direction: column; gap: 8px; transition: transform .14s, border-color .14s, box-shadow .14s; }
+.puz-card:hover { transform: translateY(-3px); border-color: var(--coral); box-shadow: 0 14px 30px rgba(59,32,16,.14); }
+.puz-card svg { width: 100%; height: auto; border-radius: 12px; display: block; }
+.puz-card-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; font-weight: 700; color: var(--coral); text-transform: uppercase; letter-spacing: .05em; }
+.puz-card h3 { margin: 0; font-size: 17px; color: var(--ink); }
+
+.piece-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; text-align: left; }
+.piece-card { background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 20px; padding: 16px; box-shadow: 0 8px 22px rgba(59,32,16,.07); display: flex; flex-direction: column; gap: 8px; }
+.piece-card-top { display: flex; justify-content: space-between; align-items: center; }
+.piece-card-id { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 10px; background: #FFF3DE; font-weight: 700; font-size: 16px; color: var(--ink); }
+.piece-card-svg { background: #FFF8EB; border-radius: 14px; padding: 10px; display: grid; place-items: center; height: 112px; }
+.piece-card h3 { margin: 0; font-size: 17px; }
+.piece-card p { margin: 0; font-size: 13.5px; color: var(--ink-soft); font-family: system-ui, -apple-system, sans-serif; line-height: 1.45; }
+
+/* Mobile Sticky App Store Conversion Bar */
+.np-sticky-bar { display: none; }
+@media (max-width: 780px) {
+  .np-sticky-bar { position: fixed; left: 10px; right: 10px; bottom: 10px; z-index: 95; display: flex; align-items: center; gap: 10px; background: rgba(59, 32, 16, .95); color: #FFF8EB; padding: 10px 12px; border-radius: 18px; border: 2px solid var(--gold); box-shadow: 0 12px 32px rgba(0,0,0,.35); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+  .np-sticky-bar img { width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0; }
+  .np-sticky-info { flex: 1; min-width: 0; line-height: 1.25; }
+  .np-sticky-info strong { display: block; font-size: 14.5px; color: #FFF8EB; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .np-sticky-info span { display: block; font-size: 12px; color: #FFE8B3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .np-sticky-get { background: var(--coral); color: #FFF8EB !important; text-decoration: none; font: 700 13.5px/1 "Fredoka", system-ui, sans-serif; padding: 9px 14px; border-radius: 999px; flex-shrink: 0; box-shadow: 0 2px 0 var(--coral-lo); }
+  .np-sticky-x { background: rgba(255,255,255,.14); color: #FFF8EB; border: 0; width: 26px; height: 26px; border-radius: 999px; font-size: 16px; line-height: 1; cursor: pointer; flex-shrink: 0; }
+  body.has-sticky { padding-bottom: 76px; }
+}
+
+@media print {
+  .topbar, .np-sticky-bar, .no-print, .bottom-wrap, .cta { display: none !important; }
+  body { background: #FFFFFF !important; color: #000000 !important; }
+}

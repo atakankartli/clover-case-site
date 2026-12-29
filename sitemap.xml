@@ -5,6 +5,10 @@
   <url><loc>https://kanoodlegame.app/kanoodle-pyramid-solver/</loc><lastmod>2026-12-29</lastmod><priority>0.95</priority></url>
   <url><loc>https://kanoodlegame.app/kanoodle-triangle-solver/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
   <url><loc>https://kanoodlegame.app/kanoodle-hexagon-solver/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
+  <url><loc>https://kanoodlegame.app/iq-puzzler-pro-solver/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
+  <url><loc>https://kanoodlegame.app/kanoodle-pieces/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
+  <url><loc>https://kanoodlegame.app/printable-kanoodle-board/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
   <url><loc>https://kanoodlegame.app/noodle-pop/</loc><lastmod>2026-12-29</lastmod><priority>0.95</priority></url>
   <url><loc>https://kanoodlegame.app/noodle-pop/es/</loc><lastmod>2026-12-29</lastmod><priority>0.85</priority></url>
   <url><loc>https://kanoodlegame.app/noodle-pop/ja/</loc><lastmod>2026-12-29</lastmod><priority>0.85</priority></url>
@@ -13,8 +17,44 @@
   <url><loc>https://kanoodlegame.app/noodle-pop/zh-hant/</loc><lastmod>2026-12-29</lastmod><priority>0.85</priority></url>
   <url><loc>https://kanoodlegame.app/noodle-pop/support.html</loc><lastmod>2026-12-29</lastmod><priority>0.4</priority></url>
   <url><loc>https://kanoodlegame.app/noodle-pop/privacy.html</loc><lastmod>2026-12-29</lastmod><priority>0.4</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/easy-1.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/easy-2.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/easy-3.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/easy-4.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/easy-5.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/expert-1.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/expert-2.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/expert-3.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/expert-4.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/expert-5.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/hard-1.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/hard-2.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/hard-3.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/hard-4.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/hard-5.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/heart-1.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/heart-2.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/heart-3.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/heart-4.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/heart-5.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/hexagon-1.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/hexagon-2.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/hexagon-3.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/hexagon-4.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/hexagon-5.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/medium-1.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/medium-2.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/medium-3.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/medium-4.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/medium-5.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/triangle-1.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/triangle-2.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/triangle-3.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/triangle-4.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/puzzles/triangle-5.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://kanoodlegame.app/blog/</loc><lastmod>2026-12-29</lastmod><priority>0.9</priority></url>
   <url><loc>https://kanoodlegame.app/blog/ball-puzzle-game-iphone.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/blog/best-brain-teaser-games-iphone-no-ads.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://kanoodlegame.app/blog/best-kanoodle-solver-online.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://kanoodlegame.app/blog/best-knoodle-game.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://kanoodlegame.app/blog/building-a-kanoodle-style-puzzle-game.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
@@ -29,6 +69,7 @@
   <url><loc>https://kanoodlegame.app/blog/kanoodle-app-ios-app-store.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://kanoodlegame.app/blog/kanoodle-app-ipad.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://kanoodlegame.app/blog/kanoodle-app-without-ads.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/blog/kanoodle-cosmic-and-fusion-guide.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://kanoodlegame.app/blog/kanoodle-dupes-free-alternatives-2026.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://kanoodlegame.app/blog/kanoodle-extreme-app.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://kanoodlegame.app/blog/kanoodle-for-adults.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
@@ -39,9 +80,11 @@
   <url><loc>https://kanoodlegame.app/blog/kanoodle-jr-kids-app.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://kanoodlegame.app/blog/kanoodle-offline-airplane-game.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://kanoodlegame.app/blog/kanoodle-pyramid-solver-guide.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/blog/kanoodle-solutions-booklet-help.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://kanoodlegame.app/blog/kanoodle-tiktok-game.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://kanoodlegame.app/blog/kanoodle-travel-puzzle-game-iphone.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://kanoodlegame.app/blog/kanoodle-triangle-hexagon-heart-puzzles.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
+  <url><loc>https://kanoodlegame.app/blog/kanoodle-vs-iq-puzzler-pro.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://kanoodlegame.app/blog/noodle-pop-case-colours-ball-sets.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://kanoodlegame.app/blog/noodle-pop-commute-offline-puzzle.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
   <url><loc>https://kanoodlegame.app/blog/noodle-pop-cozy-ball-puzzle.html</loc><lastmod>2026-12-29</lastmod><priority>0.8</priority></url>
