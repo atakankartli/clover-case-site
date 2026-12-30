@@ -270,3 +270,10 @@ details.seo-faq a { color: var(--coral); }
   .topbar, .np-sticky-bar, .no-print, .bottom-wrap, .cta { display: none !important; }
   body { background: #FFFFFF !important; color: #000000 !important; }
 }
+
+/* Round-3 Polish: Clean 1-row mobile topbar + shared .post-solve-cta card across puzzles/pieces/solvers */
+@media (max-width: 820px) { .topbar-nav a:not(.topbar-cta) { display: none; } }
+.post-solve-cta { display: none; margin-top: 14px; padding: 14px 18px; border-radius: 18px; background: linear-gradient(135deg, #FFFDF5 0%, #FFF0CC 100%); border: 2px solid var(--gold); align-items: center; gap: 14px; flex-wrap: wrap; text-align: left; box-shadow: 0 10px 26px rgba(59,32,16,.1); }
+.post-solve-cta.show { display: flex; }
+.post-solve-cta img.qr { width: 56px; height: 56px; border-radius: 8px; background: #fff; padding: 3px; border: 1px solid var(--line); flex-shrink: 0; }
+@media (max-width: 780px) { .post-solve-cta img.qr { display: none; } }
