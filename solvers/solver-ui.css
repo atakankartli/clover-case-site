@@ -30,14 +30,15 @@
 .pc.partial { border-color: var(--gold); background: #FFF9DF; }
 
 .bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
-button.b, select.b { font: 700 14.5px/1 "Fredoka", system-ui, sans-serif; border: 1px solid rgba(59,32,16,.15); border-radius: 999px; padding: 10px 16px; cursor: pointer; background: #FFF3DE; color: var(--ink); transition: background .12s, transform .08s; }
-button.b:hover { background: #FFE6C2; }
-button.b:active { transform: translateY(1px); }
-button.b.go { background: var(--coral); color: #FFF8EB; border: 0; box-shadow: 0 3px 0 var(--coral-lo); padding: 11px 20px; }
-button.b.go:hover { background: var(--coral-hi); }
-button.b.hint-btn { background: var(--gold); color: var(--ink); border: 0; box-shadow: 0 3px 0 #C79E1E; }
-button.b.hint-btn:hover { background: #FFE06B; }
-button.b.green { background: var(--green); color: #FFF8EB; border: 0; box-shadow: 0 3px 0 var(--green-lo); }
+button.b, select.b, a.b { display: inline-flex; align-items: center; gap: 6px; font: 700 14.5px/1 "Fredoka", system-ui, sans-serif; border: 1px solid rgba(59,32,16,.15); border-radius: 999px; padding: 10px 16px; cursor: pointer; background: #FFF3DE; color: var(--ink); text-decoration: none; transition: background .12s, transform .08s; }
+button.b:hover, a.b:hover { background: #FFE6C2; }
+button.b:active, a.b:active { transform: translateY(1px); }
+button.b.go, a.b.go { background: var(--coral); color: #FFF8EB; border: 0; box-shadow: 0 3px 0 var(--coral-lo); padding: 11px 20px; }
+button.b.go:hover, a.b.go:hover { background: var(--coral-hi); }
+button.b.hint-btn, a.b.hint-btn { background: var(--gold); color: var(--ink); border: 0; box-shadow: 0 3px 0 #C79E1E; }
+button.b.hint-btn:hover, a.b.hint-btn:hover { background: #FFE06B; }
+button.b.green, a.b.green { background: var(--green); color: #FFF8EB; border: 0; box-shadow: 0 3px 0 var(--green-lo); }
+button.b.green:hover, a.b.green:hover { filter: brightness(1.06); }
 
 #msg, .solver-msg { min-height: 28px; margin-top: 12px; font-weight: 700; color: var(--coral); font-size: 16px; }
 .solver-hint-txt { font-size: 14px; color: var(--ink-soft); margin-top: 6px; font-family: system-ui, -apple-system, sans-serif; }

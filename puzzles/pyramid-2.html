@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kanoodle 3D Pyramid Level 2 — 5-Layer Puzzle & Solution | kanoodlegame.app</title>
+<meta name="description" content="Solve Kanoodle 3D Pyramid Level 2 (55 spheres, 4 starter pieces, 8 pieces to pack across Layers 1–5). Reveal bottom-up 1-piece hints or view the full 5-layer solution.">
+<meta name="keywords" content="kanoodle 3d pyramid level 2, kanoodle pyramid solution, 3d kanoodle puzzle 2, iq puzzler pro pyramid">
+<link rel="canonical" href="https://kanoodlegame.app/puzzles/pyramid-2.html">
+<link rel="icon" href="../noodle-pop/img/icon.png">
+<meta name="apple-itunes-app" content="app-id=6840720813">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Kanoodle 3D Pyramid Level 2 — 5-Layer Puzzle & Solution">
+<meta property="og:url" content="https://kanoodlegame.app/puzzles/pyramid-2.html">
+<meta property="og:image" content="https://kanoodlegame.app/noodle-pop/img/v115-panorama-og.jpg">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article","headline":"Kanoodle 3D Pyramid Level 2 — 5-Layer Puzzle & Solution","datePublished":"2026-12-29","dateModified":"2026-12-29","author":{"@type":"Person","name":"Ali Atakan Kartlı"},"mainEntityOfPage":"https://kanoodlegame.app/puzzles/pyramid-2.html"}
+</script>
+<link rel="stylesheet" href="../noodle-pop/site-theme.css?v=6">
+<link rel="stylesheet" href="../noodle-pop/np-daily-embed.css">
+<link rel="stylesheet" href="../solvers/solver-ui.css">
+<script src="../analytics.js" defer></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="topbar-brand" href="../"><img src="../noodle-pop/img/noodle-pop-logo.webp" alt="Noodle Pop" width="110" height="65"></a>
+    <nav class="topbar-nav">
+      <a href="#play" data-np-open data-base="../noodle-pop/">Play Free</a>
+      <a href="../kanoodle-pyramid-solver/">3D Pyramid Solver</a>
+      <a class="hide-sm" href="../kanoodle-solver/">2D Solver</a>
+      <a class="active hide-sm" href="./">Puzzles</a>
+      <a class="topbar-cta" href="https://apps.apple.com/app/id6840720813">Get the App</a>
+    </nav>
+  </div>
+</header>
+
+<main class="solver-main">
+  <div class="solver-hero">
+    <div class="hero-pill">3D PYRAMID · LEVEL 2 · 5 LAYERS (55 SPHERES)</div>
+    <h1>Kanoodle 3D Pyramid Level 2 — 5-Layer Puzzle & Solution</h1>
+    <p class="lead">4 base starter pieces placed · 8 pieces left to pack across Layers 1–5 (including 45° diagonal placements). Reveal bottom-up hints one piece at a time.</p>
+  </div>
+
+  <div class="solver-app">
+    <div class="pyr-layers" id="pyrGrid"></div>
+    <div class="bar" style="justify-content:center">
+      <button class="b hint-btn" id="btnHint" type="button">💡 Reveal Bottom-Up Hint</button>
+      <button class="b go" id="btnSol" type="button">✅ Show Full 5-Layer Solution</button>
+      <button class="b" id="btnReset" type="button">↺ Reset to Start</button>
+      <a class="b green" style="text-decoration:none" href="../kanoodle-pyramid-solver/">🧊 Open Interactive 3D Pyramid Solver</a>
+    </div>
+    <div id="puzMsg" class="solver-msg" style="text-align:center">Starting pieces: E, I, G, J. Remaining: A, F, K, C, H, D, B, L.</div>
+  </div>
+
+  <div class="cta">
+    <img class="ico" src="../noodle-pop/img/icon.png" alt="Noodle Pop" width="72" height="72">
+    <div style="flex:1;min-width:220px">
+      <b>Love 3D Kanoodle Puzzles? Get Noodle Pop Free on iPhone</b><br>
+      290+ 3D levels across 4 shapes (Classic, Heart, Hexagon, Triangle), Tippy Boat balance challenges, Daily Puzzle, and 100% ad-free offline play.<br>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px">
+        <a href="https://apps.apple.com/app/id6840720813"><img src="../noodle-pop/img/app-store-badge.svg" alt="Download on the App Store" width="160" height="50" style="width:160px;height:auto"></a>
+        <button class="btn-play" style="padding:11px 22px;font-size:16px" type="button" data-np-open data-base="../noodle-pop/">Play 3D Demo &#9654;</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-wrap" style="padding-top:24px">
+    <div class="pill-links">
+      <a href="pyramid-1.html">← Prev: 3D Pyramid #1</a>
+      <a href="./">All 40 Puzzles</a>
+      <a href="pyramid-3.html">Next: 3D Pyramid #3 →</a>
+      <a href="../kanoodle-pyramid-solver/">3D Pyramid Solver</a>
+      <a href="../kanoodle-solver/">2D Solver</a>
+    </div>
+    <footer class="site-foot">
+      <p><a href="../">Home</a> · <a href="../noodle-pop/">Noodle Pop App</a> · <a href="../blog/">Guides</a> · <a href="https://apps.apple.com/app/id6840720813">App Store</a></p>
+      <p>Kanoodle is a registered trademark of Educational Insights. Noodle Pop and kanoodlegame.app are independent.</p>
+    </footer>
+  </div>
+</main>
+
+<script src="../solvers/solver-core.js"></script>
+<script>
+(() => {
+  const C = window.KanoodleCore;
+  const DATA = {"locked": [{"pi": 4, "id": "E", "cells": [1, 2, 3, 4, 9]}, {"pi": 8, "id": "I", "cells": [11, 12, 17, 22, 23]}, {"pi": 6, "id": "G", "cells": [10, 15, 16, 20, 21]}, {"pi": 9, "id": "J", "cells": [7, 8, 13, 14, 19]}], "remaining": [{"pi": 0, "id": "A", "cells": [0, 6, 25]}, {"pi": 5, "id": "F", "cells": [5, 29, 34, 44, 48]}, {"pi": 10, "id": "K", "cells": [18, 24, 40, 49, 53]}, {"pi": 2, "id": "C", "cells": [33, 37, 38, 39]}, {"pi": 7, "id": "H", "cells": [27, 28, 32, 35, 36]}, {"pi": 3, "id": "D", "cells": [26, 31, 42, 46]}, {"pi": 1, "id": "B", "cells": [30, 41, 45, 50]}, {"pi": 11, "id": "L", "cells": [43, 47, 51, 52, 54]}]};
+  const defs = C.makeDefs(C.PIECES);
+  const grid = document.getElementById('pyrGrid');
+  const msg = document.getElementById('puzMsg');
+  const POS_MAP = {};
+  let idx = 0;
+  for (let z = 0; z < 5; z++) for (let j = 0; j < 5 - z; j++) for (let i = 0; i < 5 - z; i++) POS_MAP[z + ',' + i + ',' + j] = idx++;
+
+  let revealed = 0;
+  function draw() {
+    const occ = new Array(55).fill(-1);
+    const list = DATA.locked.concat(DATA.remaining.slice(0, revealed));
+    for (const pc of list) for (const c of pc.cells) occ[c] = pc.pi;
+    grid.innerHTML = '';
+    for (let z = 0; z < 5; z++) {
+      const dim = 5 - z, S = 38, W = dim * S;
+      const box = document.createElement('div');
+      box.className = 'pyr-layer-box';
+      box.innerHTML = '<div class="pyr-layer-title"><span>Layer ' + (z + 1) + (z === 0 ? ' (Base)' : z === 4 ? ' (Top)' : '') + '</span><span>' + dim + '×' + dim + '</span></div>';
+      const s = C.el('svg', { viewBox: '0 0 ' + W + ' ' + W, style: 'width:100%;max-width:' + Math.max(60, dim * 38) + 'px;height:auto;display:block;margin:0 auto' });
+      s.append(defs.cloneNode(true));
+      s.append(C.el('rect', { x: 0, y: 0, width: W, height: W, rx: 10, fill: '#244A22' }));
+      for (let j = 0; j < dim; j++) for (let i = 0; i < dim; i++) {
+        const c = POS_MAP[z + ',' + i + ',' + j];
+        const cx = (i + 0.5) * S, cy = (j + 0.5) * S;
+        s.append(C.el('circle', { cx, cy, r: S * 0.36, fill: '#173416', stroke: '#0F240E', 'stroke-width': 1.5 }));
+        if (occ[c] >= 0) {
+          s.append(C.el('circle', { cx, cy, r: S * 0.42, fill: 'url(#kg' + occ[c] + ')' }));
+          s.append(C.el('circle', { cx: cx - S * 0.12, cy: cy - S * 0.12, r: S * 0.1, fill: '#fff', opacity: 0.45 }));
+        }
+      }
+      box.append(s);
+      grid.append(box);
+    }
+  }
+
+  document.getElementById('btnHint').onclick = () => {
+    if (revealed < DATA.remaining.length) {
+      revealed++;
+      draw();
+      msg.textContent = 'Bottom-up hint ' + revealed + '/' + DATA.remaining.length + ': placed Piece ' + DATA.remaining[revealed - 1].id + '!';
+      window.npTrack && window.npTrack('puzzle_hint_reveal', { slug: 'pyramid-2', step: revealed });
+    }
+  };
+  document.getElementById('btnSol').onclick = () => {
+    revealed = DATA.remaining.length;
+    draw();
+    msg.textContent = 'Full 5-layer 3D Pyramid solution shown (all 12 pieces, 55 spheres)!';
+    window.npTrack && window.npTrack('puzzle_solution_reveal', { slug: 'pyramid-2' });
+  };
+  document.getElementById('btnReset').onclick = () => { revealed = 0; draw(); msg.textContent = 'Reset to starting pieces.'; };
+  draw();
+})();
+</script>
+<script src="../noodle-pop/play-modal.js" defer></script>
+</body>
+</html>
