@@ -277,3 +277,13 @@ details.seo-faq a { color: var(--coral); }
 .post-solve-cta.show { display: flex; }
 .post-solve-cta img.qr { width: 56px; height: 56px; border-radius: 8px; background: #fff; padding: 3px; border: 1px solid var(--line); flex-shrink: 0; }
 @media (max-width: 780px) { .post-solve-cta img.qr { display: none; } }
+
+/* Round-4 10/10 Polish: Rounded iPhone frames on blog galleries + 2x2 mobile trust-strip + 3-col solver grid */
+.gallery-strip img { border-radius: 18px; box-shadow: 0 12px 28px rgba(59,32,16,.18); border: 2px solid rgba(59,32,16,.08); }
+.solver-cards { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 960px) { .solver-cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .solver-cards { grid-template-columns: 1fr; } }
+@media (max-width: 780px) {
+  .trust-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; max-width: 340px; }
+  .trust-strip span { justify-content: center; background: rgba(255,255,255,.75); border: 1px solid var(--line); border-radius: 999px; padding: 5px 8px; font-size: 12px; }
+}
