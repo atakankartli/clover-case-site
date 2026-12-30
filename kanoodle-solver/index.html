@@ -228,7 +228,14 @@ const tray = document.getElementById('tray');
 const msg = document.getElementById('msg');
 const track = (ev, props) => window.npTrack && window.npTrack(ev, Object.assign({ solver_type: '2d-classic' }, props || {}));
 
-function say(t) { msg.textContent = t; }
+function say(t) {
+  msg.textContent = t;
+  msg.className = 'solver-msg' + (/Solved|Hint|complete|ready/i.test(t) ? ' ok' : /No solution|invalid|Doesn't fit/i.test(t) ? ' err' : '');
+  if (/Solved in|Board full/i.test(t)) {
+    const b = document.getElementById('postSolveCta');
+    if (b) b.classList.add('show');
+  }
+}
 
 function render() {
   svg.innerHTML = '';
