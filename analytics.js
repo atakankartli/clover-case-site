@@ -141,27 +141,70 @@
     });
   }, { passive: true });
 
-  // Mobile sticky App Store bar on Kanoodle/Noodle Pop pages (dismissible per session)
-  function mountMobileBar() {
+  // Mobile sticky App Store bar (clean non-truncated copy; on home page appears after hero scroll) + Mobile Hamburger Drawer
+  function mountMobileUI() {
     const p = location.pathname;
     if (/\/(times-tables|mechazilla|preview)\//.test(p)) return;
+    const scriptEl = document.querySelector('script[src*="analytics.js"]');
+    const rootUrl = scriptEl ? new URL('./', scriptEl.src).href : '/';
+    const iconUrl = new URL('noodle-pop/img/icon.png', rootUrl).href;
+
+    // 1. Mobile Hamburger Menu inside .topbar-in
+    const topbarIn = document.querySelector('.topbar-in');
+    if (topbarIn && !document.querySelector('.mob-menu-btn')) {
+      const btn = document.createElement('button');
+      btn.className = 'mob-menu-btn';
+      btn.type = 'button';
+      btn.setAttribute('aria-label', 'Open navigation menu');
+      btn.innerHTML = '&#9776;';
+      const drawer = document.createElement('nav');
+      drawer.className = 'mob-drawer';
+      drawer.setAttribute('aria-label', 'Mobile navigation');
+      drawer.innerHTML = `
+        <a href="${rootUrl}kanoodle-solver/">2D Classic Solver</a>
+        <a href="${rootUrl}kanoodle-pyramid-solver/">3D Pyramid Solver</a>
+        <a href="${rootUrl}kanoodle-diagonal-solver/">45° Diagonal Solver</a>
+        <a href="${rootUrl}kanoodle-triangle-solver/">Triangle Solver</a>
+        <a href="${rootUrl}kanoodle-hexagon-solver/">Hexagon &amp; Heart</a>
+        <a href="${rootUrl}kanoodle-jr-solver/">Jr &amp; Beginner</a>
+        <a href="${rootUrl}puzzles/">40 Puzzles &amp; Solutions</a>
+        <a href="${rootUrl}kanoodle-pieces/">12 Pieces Chart</a>
+        <a href="${rootUrl}blog/">All Guides</a>
+        <a href="${rootUrl}noodle-pop/">Noodle Pop App</a>
+        <a class="mob-cta" href="https://apps.apple.com/app/id6840720813">Download Noodle Pop Free (iPhone)</a>
+      `;
+      btn.onclick = () => drawer.classList.toggle('open');
+      document.addEventListener('click', e => { if (!drawer.contains(e.target) && e.target !== btn) drawer.classList.remove('open'); });
+      topbarIn.appendChild(btn);
+      document.body.appendChild(drawer);
+    }
+
+    // 2. Mobile Sticky Bar
     try { if (sessionStorage.getItem('np_sticky_off') === '1') return; } catch (_) {}
     if (document.querySelector('.np-sticky-bar')) return;
-    const scriptEl = document.querySelector('script[src*="analytics.js"]');
-    const iconUrl = scriptEl ? new URL('noodle-pop/img/icon.png', scriptEl.src).href : '/noodle-pop/img/icon.png';
     const bar = document.createElement('div');
     bar.className = 'np-sticky-bar';
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Download Noodle Pop on iPhone');
-    bar.innerHTML = `<img src="${iconUrl}" alt="Noodle Pop" width="42" height="42"><div class="np-sticky-info"><strong>Noodle Pop (iPhone)</strong><span>290+ 3D Levels · 4 Shapes · Zero Ads</span></div><a class="np-sticky-get" href="https://apps.apple.com/app/id6840720813">Get Free</a><button class="np-sticky-x" type="button" aria-label="Dismiss">&times;</button>`;
+    bar.innerHTML = `<img src="${iconUrl}" alt="Noodle Pop" width="42" height="42"><div class="np-sticky-info"><strong>Noodle Pop · iPhone</strong><span>290+ Levels · Zero Ads · Offline</span></div><a class="np-sticky-get" href="https://apps.apple.com/app/id6840720813">Get Free</a><button class="np-sticky-x" type="button" aria-label="Dismiss">&times;</button>`;
     bar.querySelector('.np-sticky-x').onclick = () => {
       bar.remove();
       document.body.classList.remove('has-sticky');
       try { sessionStorage.setItem('np_sticky_off', '1'); } catch (_) {}
     };
+    const isHome = p === '/' || p === '/index.html';
+    if (isHome) {
+      bar.style.display = 'none';
+      const toggle = () => {
+        if (!bar.isConnected) return;
+        bar.style.display = (innerWidth <= 780 && scrollY > 340) ? 'flex' : 'none';
+      };
+      addEventListener('scroll', toggle, { passive: true });
+      addEventListener('resize', toggle, { passive: true });
+    }
     document.body.appendChild(bar);
     document.body.classList.add('has-sticky');
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountMobileBar);
-  else mountMobileBar();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountMobileUI);
+  else mountMobileUI();
 })();

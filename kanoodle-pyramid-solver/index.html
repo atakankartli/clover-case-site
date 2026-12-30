@@ -61,9 +61,10 @@
     <a class="topbar-brand" href="../"><img src="../noodle-pop/img/noodle-pop-logo.webp" alt="Noodle Pop" width="110" height="65"></a>
     <nav class="topbar-nav">
       <a href="#play" data-np-open data-base="../noodle-pop/">Play Free</a>
-      <a class="active" href="../kanoodle-solver/">Solvers</a>
-      <a class="hide-sm" href="../noodle-pop/">Noodle Pop App</a>
-      <a class="hide-sm" href="../blog/kanoodle-games-app-store.html">iOS App Store</a>
+      <a href="../kanoodle-solver/">2D Solver</a>
+      <a class="hide-sm active" href="../kanoodle-pyramid-solver/">3D Pyramid</a>
+      <a class="hide-sm" href="../puzzles/">Puzzles</a>
+      <a class="hide-sm" href="../kanoodle-pieces/">Pieces</a>
       <a class="hide-sm" href="../blog/">Guides</a>
       <a class="topbar-cta" href="https://apps.apple.com/app/id6840720813">Get the App</a>
     </nav>
@@ -94,7 +95,7 @@
       </div>
       <div class="seg" id="planeSeg" role="group" aria-label="3D placement plane">
         <button type="button" data-plane="0" class="active" title="Flat horizontal layer">Flat</button>
-        <button type="button" data-plane="1" title="Tilted 45° along X=Y diagonal">Diag ↗</button>
+        <button type="button" data-plane="1" title="Tilted 45° along X=Y diagonal">Diagonal ↗</button>
         <button type="button" data-plane="2" title="Tilted 45° along X=-Y diagonal">Diag ↖</button>
       </div>
     </div>
@@ -133,6 +134,15 @@
       <button class="b green" id="newp" type="button">New 3D Puzzle</button>
     </div>
     <div id="msg" class="solver-msg" role="status"></div>
+    <div class="post-solve-cta" id="postSolveCta">
+      <img src="../noodle-pop/img/icon.png" alt="Noodle Pop" width="52" height="52" style="border-radius:13px;flex-shrink:0">
+      <div style="flex:1;min-width:200px">
+        <strong style="font-size:16px;color:var(--ink)">Solved! Ready for 290+ Offline 3D Levels on iPhone?</strong><br>
+        <span style="font-size:13.5px;color:var(--ink-soft);font-family:system-ui,-apple-system,sans-serif">Play Classic, Heart, Hexagon, Triangle &amp; Tippy Boat in <b>Noodle Pop</b> — 100% ad-free.</span>
+      </div>
+      <a class="btn-play" style="padding:10px 18px;font-size:15px" href="https://apps.apple.com/app/id6840720813">Get Free on iOS →</a>
+      <img class="qr" src="../noodle-pop/img/app-store-qr.svg" alt="Scan to download Noodle Pop on iPhone" width="56" height="56">
+    </div>
     <div class="solver-hint-txt">Tip: In <b>Paint Bead</b> mode, pick a piece color from the tray and tap holes across Layers 1–5 (works seamlessly for diagonal 3D pieces!). Drag the 3D view to rotate, or use <b>Explode layers</b> + <b>Build step</b> to stack your real set.</div>
   </div>
 
@@ -342,7 +352,7 @@ const stepSlider = document.getElementById('step');
 const stepLbl = document.getElementById('stepLbl');
 const explodeSlider = document.getElementById('explode');
 const track = (ev, props) => window.npTrack && window.npTrack(ev, Object.assign({ solver_type: '3d-pyramid' }, props || {}));
-const say = t => { msg.textContent = t; };
+const say = t => { msg.textContent = t; msg.className = 'solver-msg' + (/solved|Hint|ready/i.test(t) ? ' ok' : /No 3D solution|cannot/i.test(t) ? ' err' : ''); if (/3D Pyramid solved/i.test(t)) { const b = document.getElementById('postSolveCta'); if (b) b.classList.add('show'); } };
 
 // Ghost cells in 3D Place mode
 function ghostIndices(anchorIdx) {

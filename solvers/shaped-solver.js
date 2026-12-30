@@ -17,7 +17,14 @@ window.initShapedSolver = function(cfg) {
   let board = [], placed = {}, painted = {}, inputMode = 'place', sel = 0, cur = ORI[0][0], hover = null, busy = false, lastSolKey = null;
 
   const track = (ev, props) => window.npTrack && window.npTrack(ev, Object.assign({ solver_type: curShapeKey }, props || {}));
-  const say = t => { msg.textContent = t; };
+  const say = (t, kind) => {
+    msg.textContent = t;
+    msg.className = 'solver-msg' + (kind ? ' ' + kind : (/Solved|Hint|complete|ready/i.test(t) ? ' ok' : /No solution|invalid|Doesn't fit/i.test(t) ? ' err' : ''));
+    if (/Solved in|Shape complete/i.test(t)) {
+      const box = document.getElementById('postSolveCta');
+      if (box) box.classList.add('show');
+    }
+  };
 
   function buildMask(shape) {
     W = shape.cols; H = shape.rows;
@@ -52,7 +59,11 @@ window.initShapedSolver = function(cfg) {
   function render() {
     svg.innerHTML = '';
     svg.append(defs.cloneNode(true));
-    // Sculpted case backdrop behind unmasked cells (clean silhouette, no boxy gray rect)
+    // Sculpted case backdrop behind unmasked cells (connected emerald backing so diagonal/shaped trays look cohesive)
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      if (mask[y * W + x]) continue;
+      svg.append(C.el('rect', { x: x * S + 2, y: y * S + 12, width: S - 4, height: S - 4, rx: 14, fill: '#2E5A2B' }));
+    }
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
       if (mask[y * W + x]) continue;
       svg.append(C.el('circle', { cx: (x + 0.5) * S, cy: (y + 0.5) * S + 10, r: S * 0.49, fill: '#2E5A2B' }));

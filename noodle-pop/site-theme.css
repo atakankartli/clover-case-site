@@ -63,6 +63,52 @@ img { max-width: 100%; height: auto; display: block; }
 .btn-store { display: inline-block; transition: transform .1s; filter: drop-shadow(0 6px 14px rgba(59,32,16,.18)); }
 .btn-store:hover { transform: translateY(-2px); }
 .btn-store img { height: 54px; width: auto; }
+.hero-qr { display: inline-flex; align-items: center; gap: 10px; background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 16px; padding: 6px 12px 6px 6px; box-shadow: 0 6px 18px rgba(59,32,16,.1); text-decoration: none; color: var(--ink); text-align: left; }
+.hero-qr img { width: 52px; height: 52px; border-radius: 8px; flex-shrink: 0; }
+.hero-qr span { font-size: 12px; line-height: 1.25; font-weight: 700; display: block; }
+.hero-qr small { font-size: 11px; color: var(--ink-soft); font-weight: 500; display: block; font-family: system-ui, -apple-system, sans-serif; }
+.trust-strip { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; margin: 18px auto 0; font: 600 13.5px/1.4 system-ui, -apple-system, sans-serif; color: var(--ink-soft); }
+.trust-strip span { display: inline-flex; align-items: center; gap: 5px; }
+@media (max-width: 780px) {
+  .hero-qr { display: none; }
+  .hero-actions { flex-direction: column; gap: 10px; }
+  .hero-actions .btn-store { order: -1; }
+}
+
+/* Mobile Hamburger Menu */
+.mob-menu-btn { display: none; background: #FFF3DE; border: 1.5px solid var(--line); color: var(--ink); width: 38px; height: 38px; border-radius: 12px; font-size: 20px; line-height: 1; cursor: pointer; align-items: center; justify-content: center; }
+@media (max-width: 820px) { .mob-menu-btn { display: inline-flex; } }
+.mob-drawer { display: none; position: fixed; inset: 58px 12px auto 12px; z-index: 98; background: #FFFDF8; border: 2px solid var(--gold); border-radius: 20px; padding: 14px; box-shadow: 0 20px 48px rgba(59,32,16,.28); }
+.mob-drawer.open { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.mob-drawer a { text-decoration: none; color: var(--ink); background: #FFF3DE; padding: 11px 12px; border-radius: 12px; font: 700 14px/1.2 "Fredoka", system-ui, sans-serif; text-align: center; }
+.mob-drawer a.mob-cta { grid-column: 1 / -1; background: var(--coral); color: #FFF8EB; }
+
+/* Editorial Blog Header (replaces cloned homepage hero on guides) */
+.ed-hero { background: linear-gradient(180deg, #FFFDF7 0%, var(--cream2) 100%); border-bottom: 1px solid var(--line); padding: 28px 20px 26px; text-align: left; }
+.ed-hero-in { max-width: 820px; margin: 0 auto; }
+.ed-hero h1 { font: 700 clamp(26px, 3.8vw, 40px)/1.12 "Fredoka", system-ui, sans-serif; color: var(--ink); margin: 10px 0 10px; }
+.ed-hero .ed-sub { margin: 0 0 14px; color: var(--ink-soft); font: 500 17px/1.5 system-ui, -apple-system, sans-serif; }
+.ed-meta { font: 600 13px/1.4 system-ui, -apple-system, sans-serif; color: var(--ink-soft); display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
+
+/* Visible 2-Column Homepage FAQ */
+.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; max-width: 1060px; margin: 0 auto 30px; text-align: left; }
+@media (max-width: 760px) { .faq-grid { grid-template-columns: 1fr; } }
+.faq-item { background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 20px; padding: 18px 20px; box-shadow: 0 6px 18px rgba(59,32,16,.06); }
+.faq-item h3 { margin: 0 0 6px; font-size: 17px; color: var(--ink); }
+.faq-item p { margin: 0; font: 400 14.5px/1.55 system-ui, -apple-system, sans-serif; color: var(--ink-soft); }
+.faq-item a { color: var(--coral); font-weight: 600; }
+
+/* Puzzle Difficulty Badges */
+.puz-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.puz-badge.easy { background: #E6F7E8; color: #1E6B24; }
+.puz-badge.medium { background: #FEF3C7; color: #92400E; }
+.puz-badge.hard { background: #FFEDD5; color: #9A3412; }
+.puz-badge.expert { background: #FEE2E2; color: #991B1B; }
+.puz-badge.triangle { background: #E0F2FE; color: #075985; }
+.puz-badge.hexagon { background: #F3E8FF; color: #6B21A8; }
+.puz-badge.heart { background: #FCE7F3; color: #9D174D; }
+.puz-badge.pyramid { background: #EDE9FE; color: #4C1D95; }
+.puz-go { font-size: 13px; font-weight: 700; color: var(--coral); margin-top: 2px; }
 
 /* Language Bar */
 .lang-bar { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 16px; }
