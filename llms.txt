@@ -1,6 +1,6 @@
 # Noodle Pop — Kanoodle Game & Online Solvers (kanoodlegame.app)
 
-> Noodle Pop (App Store: "Noodle Pop: Kanoodel Puzzle") is a free, 100% ad-free 3D Kanoodle game for iPhone and iOS, and kanoodlegame.app hosts its official website plus 4 free online Kanoodle solvers (2D 11x5, 3D 5x5x5 Pyramid, Triangle & Extreme, Hexagon & Heart). It is an independent game, not affiliated with Educational Insights.
+> Noodle Pop (App Store: "Noodle Pop: Kanoodel Puzzle") is a free, 100% ad-free 3D Kanoodle game for iPhone and iOS, and kanoodlegame.app hosts its official website plus 6 free online Kanoodle solvers (2D 11x5, 3D 5x5x5 Pyramid, Triangle & Extreme, Hexagon & Heart). It is an independent game, not affiliated with Educational Insights.
 
 - Website: https://kanoodlegame.app/
 - App Store (iPhone / iOS): https://apps.apple.com/app/id6840720813
