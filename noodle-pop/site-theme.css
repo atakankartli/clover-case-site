@@ -287,3 +287,5 @@ details.seo-faq a { color: var(--coral); }
   .trust-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 8px; max-width: 340px; }
   .trust-strip span { justify-content: center; background: rgba(255,255,255,.75); border: 1px solid var(--line); border-radius: 999px; padding: 5px 8px; font-size: 12px; }
 }
+
+.showcase img, .gallery-strip img { border-radius: 18px !important; box-shadow: 0 12px 28px rgba(59,32,16,.18); border: 2px solid rgba(255,255,255,.85); }

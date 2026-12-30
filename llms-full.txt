@@ -23,7 +23,9 @@
    - Solves flat horizontal layers AND 45-degree diagonal tilted planes across Layers 1–5 (also works for IQ Puzzler Pro 3D pyramids). Features interactive Three.js 3D orbit viewer, Explode Layers slider, and Bottom-Up build step slider.
 3. **Kanoodle Triangle & 16-Piece Extreme Solver:** https://kanoodlegame.app/kanoodle-triangle-solver/
    - Solves 35-ball Triangle Prism, 51-ball Large Triangle, and 11x5 16-piece pentomino Extreme boards (including I5, T5, F5, X5).
-4. **Kanoodle Hexagon & Heart Solver:** https://kanoodlegame.app/kanoodle-hexagon-solver/
+4. **Kanoodle Hexagon & Heart Solver:** https://kanoodlegame.app/kanoodle-diagonal-solver/
+- Kanoodle Jr & Beginner Solver: https://kanoodlegame.app/kanoodle-jr-solver/
+- Hexagon & Heart Solver: https://kanoodlegame.app/kanoodle-hexagon-solver/
    - Solves 43-ball Hexagon Jewel, 53-ball Large Hexagon, and 40-ball Sweetheart Heart boards.
 
 ---
