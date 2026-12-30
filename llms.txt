@@ -16,6 +16,8 @@
 - [2D Classic Kanoodle Solver (11x5 tray, Place & Paint Bead, 1-Piece Hint)](https://kanoodlegame.app/kanoodle-solver/)
 - [3D Kanoodle Pyramid Solver (5x5x5 cannonball pyramid, flat + 45-degree diagonal, interactive 3D Three.js view)](https://kanoodlegame.app/kanoodle-pyramid-solver/)
 - [Kanoodle Triangle & 16-Piece Extreme Solver (35-ball Triangle Prism, 51-ball Triangle, 16 pentominoes)](https://kanoodlegame.app/kanoodle-triangle-solver/)
+- [Kanoodle 45-Degree Diagonal & IQ Puzzler Pro Solver](https://kanoodlegame.app/kanoodle-diagonal-solver/)
+- [Kanoodle Jr & Beginner Kids Solver](https://kanoodlegame.app/kanoodle-jr-solver/)
 - [Kanoodle Hexagon & Heart Solver (43-ball Hexagon Jewel, 53-ball Large Hexagon, 40-ball Sweetheart)](https://kanoodlegame.app/kanoodle-hexagon-solver/)
 - [35+ Interactive Kanoodle Puzzles & Solutions Library](https://kanoodlegame.app/puzzles/)
 - [All 12 Kanoodle Pieces Chart & Names (+ 4 Bonus Pentominoes)](https://kanoodlegame.app/kanoodle-pieces/)
