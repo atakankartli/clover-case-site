@@ -14,7 +14,7 @@
 <meta property="og:description" content="Print-ready 11x5 Kanoodle board, 12 pieces cutout sheet, and 5-layer pyramid grid — zero sign-up.">
 <meta property="og:url" content="https://kanoodlegame.app/printable-kanoodle-board/">
 <meta property="og:image" content="https://kanoodlegame.app/noodle-pop/img/v115-panorama-og.jpg">
-<link rel="stylesheet" href="../noodle-pop/site-theme.css?v=8">
+<link rel="stylesheet" href="../noodle-pop/site-theme.css?v=9">
 <link rel="stylesheet" href="../noodle-pop/np-daily-embed.css?v=2">
 <script src="../analytics.js" defer></script>
 <style>
@@ -83,11 +83,10 @@
   </footer>
 </div>
 
-<script src="../solvers/solver-core.js?v=2"></script>
+<script src="../solvers/solver-core.js?v=3"></script>
 <script>
 (() => {
   const C = window.KanoodleCore;
-  const defs = C.makeDefs(C.PIECES);
   const b = document.getElementById('printBoard');
   b.append(C.el('rect', { x: 2, y: 2, width: 656, height: 296, rx: 18, fill: '#fff', stroke: '#222', 'stroke-width': 3 }));
   for (let y = 0; y < 5; y++) for (let x = 0; x < 11; x++) {
@@ -100,7 +99,6 @@
     box.className = 'print-piece-box';
     const w = Math.max(...p.cells.map(c => c[0])) + 1, h = Math.max(...p.cells.map(c => c[1])) + 1;
     const s = C.el('svg', { viewBox: `-4 -4 ${4 * 26 + 8} ${3 * 26 + 8}`, style: 'width:100%;max-width:120px;height:auto;margin:0 auto' });
-    s.append(defs.cloneNode(true));
     C.drawPieceInto(s, C.PIECES, i, p.cells, 26, (4 - w) * 13, (3 - h) * 13, 1);
     box.innerHTML = `<div style="font-size:12px;font-weight:700;margin-bottom:4px">Piece ${p.id} (${p.name})</div>`;
     box.append(s);

@@ -60,9 +60,9 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="../noodle-pop/site-theme.css?v=8">
+<link rel="stylesheet" href="../noodle-pop/site-theme.css?v=9">
 <link rel="stylesheet" href="../noodle-pop/np-daily-embed.css?v=2">
-<link rel="stylesheet" href="../solvers/solver-ui.css?v=2">
+<link rel="stylesheet" href="../solvers/solver-ui.css?v=3">
 <script src="../analytics.js" defer></script>
 </head>
 <body>
@@ -190,7 +190,7 @@
   </div>
 </div>
 
-<script src="../solvers/solver-core.js?v=2"></script>
+<script src="../solvers/solver-core.js?v=3"></script>
 <script>
 (() => {
 const C = window.KanoodleCore;
@@ -198,7 +198,6 @@ const W = 11, H = 5, S = 60;
 const POOL = C.PIECES;
 const ORI = POOL.map(p => C.orients(p.cells));
 const SIZES = POOL.map(p => p.cells.length);
-const defs = C.makeDefs(POOL);
 
 let board = new Array(W * H).fill(-1);
 let placed = {};          // pi -> { cells: [[x,y]], user: bool }
@@ -222,9 +221,8 @@ function say(t) {
 }
 
 function render() {
-  svg.innerHTML = '';
-  svg.append(defs.cloneNode(true));
-  C.drawCase(svg, W, H, S, 10, () => true, true);
+  if (!svg.firstChild) C.drawCase(svg, W, H, S, 10, () => true);
+  svg.replaceChildren(svg.firstChild);   // the case stays, the pieces are drawn again
   const layer = C.el('g', { transform: 'translate(0,10)' });
   svg.append(layer);
 

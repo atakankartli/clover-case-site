@@ -16,9 +16,9 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"Kanoodle 3D Pyramid Level 2 — 5-Layer Puzzle & Solution","datePublished":"2026-12-29","dateModified":"2026-12-29","author":{"@type":"Person","name":"Ali Atakan Kartlı"},"mainEntityOfPage":"https://kanoodlegame.app/puzzles/pyramid-2.html"}
 </script>
-<link rel="stylesheet" href="../noodle-pop/site-theme.css?v=8">
+<link rel="stylesheet" href="../noodle-pop/site-theme.css?v=9">
 <link rel="stylesheet" href="../noodle-pop/np-daily-embed.css?v=2">
-<link rel="stylesheet" href="../solvers/solver-ui.css?v=2">
+<link rel="stylesheet" href="../solvers/solver-ui.css?v=3">
 <script src="../analytics.js" defer></script>
 </head>
 <body>
@@ -75,12 +75,11 @@
   </div>
 </div>
 
-<script src="../solvers/solver-core.js?v=2"></script>
+<script src="../solvers/solver-core.js?v=3"></script>
 <script>
 (() => {
   const C = window.KanoodleCore;
   const DATA = {"locked": [{"pi": 4, "id": "E", "cells": [1, 2, 3, 4, 9]}, {"pi": 8, "id": "I", "cells": [11, 12, 17, 22, 23]}, {"pi": 6, "id": "G", "cells": [10, 15, 16, 20, 21]}, {"pi": 9, "id": "J", "cells": [7, 8, 13, 14, 19]}], "remaining": [{"pi": 0, "id": "A", "cells": [0, 6, 25]}, {"pi": 5, "id": "F", "cells": [5, 29, 34, 44, 48]}, {"pi": 10, "id": "K", "cells": [18, 24, 40, 49, 53]}, {"pi": 2, "id": "C", "cells": [33, 37, 38, 39]}, {"pi": 7, "id": "H", "cells": [27, 28, 32, 35, 36]}, {"pi": 3, "id": "D", "cells": [26, 31, 42, 46]}, {"pi": 1, "id": "B", "cells": [30, 41, 45, 50]}, {"pi": 11, "id": "L", "cells": [43, 47, 51, 52, 54]}]};
-  const defs = C.makeDefs(C.PIECES);
   const grid = document.getElementById('pyrGrid');
   const msg = document.getElementById('puzMsg');
   const POS_MAP = {};
@@ -99,16 +98,12 @@
       box.className = 'pyr-layer-box';
       box.innerHTML = '<div class="pyr-layer-title"><span>Layer ' + (z + 1) + (z === 0 ? ' (Base)' : z === 4 ? ' (Top)' : '') + '</span><span>' + dim + '×' + dim + '</span></div>';
       const s = C.el('svg', { viewBox: '0 0 ' + W + ' ' + W, style: 'width:100%;max-width:' + Math.max(60, dim * 38) + 'px;height:auto;display:block;margin:0 auto' });
-      s.append(defs.cloneNode(true));
-      s.append(C.el('rect', { x: 0, y: 0, width: W, height: W, rx: 10, fill: '#86cf3c' }));
+      s.append(C.el('rect', { x: 0, y: 0, width: W, height: W, rx: 10, fill: '#9bd34c' }));
       for (let j = 0; j < dim; j++) for (let i = 0; i < dim; i++) {
         const c = POS_MAP[z + ',' + i + ',' + j];
         const cx = (i + 0.5) * S, cy = (j + 0.5) * S;
-        s.append(C.el('circle', { cx, cy, r: S * 0.36, fill: '#4c931a', stroke: '#6fb32c', 'stroke-width': 1.5 }));
-        if (occ[c] >= 0) {
-          s.append(C.el('circle', { cx, cy, r: S * 0.42, fill: 'url(#kg' + occ[c] + ')' }));
-          s.append(C.el('circle', { cx: cx - S * 0.12, cy: cy - S * 0.12, r: S * 0.1, fill: '#fff', opacity: 0.45 }));
-        }
+        s.append(C.bead('hole', cx, cy, S * 0.5));
+        if (occ[c] >= 0) s.append(C.bead(C.PIECES[occ[c]].id, cx, cy, S * 0.485));
       }
       box.append(s);
       grid.append(box);

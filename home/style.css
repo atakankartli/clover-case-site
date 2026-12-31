@@ -49,17 +49,7 @@ footer { max-width: 1060px; margin: 0 auto; padding: 30px 22px calc(40px + var(-
 @media (hover: hover) { .boards a:hover { transform: translateY(-4px); } }
 @media (min-width: 800px) { #more { grid-template-columns: 1fr 1fr; padding-top: 84px; } }
 
-/* Today's puzzle, in the green of the case. */
-#np-daily { --c: min(50px, 15vw); --pad: 12px; display: grid; justify-items: center; gap: 16px; margin-top: 14px; -webkit-user-select: none; user-select: none; }
-.npd-board { position: relative; padding: var(--pad); border-radius: 26px; background: #86cf3c; box-shadow: inset 0 0 0 5px #a2e057, 0 6px 0 #5a9a22; display: grid; grid-template-columns: repeat(5, var(--c)); grid-template-rows: repeat(4, var(--c)); }
-.npd-h { display: block; position: relative; } .npd-h::after { content: ''; position: absolute; inset: 7%; border-radius: 50%; background: radial-gradient(circle at 50% 35%, #478c17, #6bb52a 75%); }
-.npd-h.ghost-ok::after { background: #d9ffa8; } .npd-h.ghost-bad::after { background: #e2825a; }
-.npd-tray { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px; min-height: 96px; width: 100%; }
-.npd-p { position: relative; width: calc(var(--w) * var(--c)); height: calc(var(--h) * var(--c)); cursor: grab; touch-action: none; } .npd-p.on { position: absolute; z-index: 2; } .npd-p.drag { position: fixed; z-index: 99; pointer-events: none; }
-.npd-p b { position: absolute; width: var(--c); height: var(--c); background: var(--img) center / 94% no-repeat; pointer-events: none; } .npd-p.sel { filter: drop-shadow(0 5px 5px rgba(59, 32, 16, .45)); }
-.npd-bar, .npd-share-row { display: flex; gap: 10px; justify-content: center; } .npd-share-row { display: none; } .npd-share-row.show { display: flex; }
-.npd-bar button, .npd-share-btn { padding: 12px 18px; border-radius: 15px; background: #7ec13a; color: #17320a; box-shadow: 0 4px 0 #4d8a1c; } .npd-bar button:active, .npd-share-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 #4d8a1c; }
-.npd-msg { min-height: 1.5em; text-align: center; color: #6f4f3a; } .npd-streak { color: #6f4f3a; }
-.npd-confetti { position: fixed; inset: 0; pointer-events: none; z-index: 100; overflow: hidden; } .npd-confetti i { position: absolute; width: 10px; height: 10px; border-radius: 50%; animation: fall 1.35s cubic-bezier(.15, .7, .35, 1) forwards; }
-@keyframes fall { to { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.5); } }
+/* Today's puzzle is the game itself, one tap away. */
+.today { display: grid; justify-items: center; gap: 14px; max-width: 380px; margin-top: 14px; text-decoration: none; } .today img { width: 100%; height: auto; } .today .key { padding: 13px 44px; border-radius: 16px; background: #7ec13a; color: #17320a; font-size: 20px; box-shadow: 0 4px 0 #4d8a1c; } .today:active .key { transform: translateY(3px); box-shadow: 0 1px 0 #4d8a1c; }
+
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .done .app { animation: none; } }

@@ -15,10 +15,10 @@ window.KanoodleCore = (() => {
     { id: 'L', name: 'V5', color: '#a3e635', cells: [[0,0],[0,1],[0,2],[1,2],[2,2]] },
   ];
   const EXTRA = [
-    { id: 'M', name: 'I5', color: '#14b8a6', cells: [[0,0],[1,0],[2,0],[3,0],[4,0]] },
-    { id: 'N', name: 'T5', color: '#be123c', cells: [[0,0],[1,0],[2,0],[1,1],[1,2]] },
+    { id: 'M', name: 'I5', color: '#0d9488', cells: [[0,0],[1,0],[2,0],[3,0],[4,0]] },
+    { id: 'N', name: 'T5', color: '#7e22ce', cells: [[0,0],[1,0],[2,0],[1,1],[1,2]] },
     { id: 'O', name: 'F5', color: '#b45309', cells: [[1,0],[2,0],[0,1],[1,1],[1,2]] },
-    { id: 'P', name: 'X5', color: '#34d399', cells: [[1,0],[0,1],[1,1],[2,1],[1,2]] },
+    { id: 'P', name: 'X5', color: '#be123c', cells: [[1,0],[0,1],[1,1],[2,1],[1,2]] },
   ];
   const ALL_PIECES = PIECES.concat(EXTRA);
 
@@ -48,37 +48,28 @@ window.KanoodleCore = (() => {
     for (const k in a) e.setAttribute(k, a[k]);
     return e;
   };
-  function shade(hex, f) {
-    const n = parseInt(hex.slice(1), 16);
-    const r = n >> 16, g = (n >> 8) & 255, b = n & 255;
-    const m = v => Math.max(0, Math.min(255, Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f)));
-    return `rgb(${m(r)},${m(g)},${m(b)})`;
+  /* The game's own pictures. They sit once in a hidden drawing and are shown with <use>, so nothing reloads while you drag. */
+  const HERE = document.currentScript.src, ART = new URL('art/', HERE), GAME = new URL('../noodle-pop/play/sprites/', HERE);
+  // where the first hole sits in each case picture (752 x 507) and how far apart the holes are
+  const CASES = {
+    ['###########'.repeat(5)]: { file: 'case-base', x: 78.5, y: 85.5, dx: 59, dy: 59.7 },
+    '....###.......#####.....#######...#########.###########': { file: 'case-base-tri5', x: 103.5, y: 100, dx: 54.5, dy: 55.5 },
+    '..#######...#########.###########.#########...#######..': { file: 'case-base-hex5', x: 78.5, y: 85.5, dx: 59, dy: 59.7 },
+    '.####.####.###########.#########...#######.....#####...': { file: 'case-base-heart5', x: 78.5, y: 85.5, dx: 59, dy: 59.7 },
+  };
+  const store = el('svg', { width: 0, height: 0, style: 'position:absolute', 'aria-hidden': 'true' });
+  document.body.prepend(store);
+  function picture(url, w, h) {
+    const id = 'pic-' + url.pathname.replace(/\W/g, '-');
+    if (!document.getElementById(id)) { const y = el('symbol', { id, viewBox: `0 0 ${w} ${h}`, preserveAspectRatio: 'none' }); y.append(el('image', { href: url, width: w, height: h })); store.append(y); }
+    return '#' + id;
   }
-  function makeDefs(pool) {
-    const defs = el('defs', {});
-    pool.forEach((p, i) => {
-      const g = el('radialGradient', { id: 'kg' + i, cx: '34%', cy: '28%', r: '72%' });
-      g.append(
-        el('stop', { offset: '0%', 'stop-color': shade(p.color, 0.62) }),
-        el('stop', { offset: '54%', 'stop-color': p.color }),
-        el('stop', { offset: '100%', 'stop-color': shade(p.color, -0.46) })
-      );
-      defs.append(g);
-    });
-    return defs;
-  }
+  /** One bead of piece `id`, or an empty hole. */
+  function bead(id, cx, cy, r, opacity) { return el('use', { href: picture(new URL(id + '.webp', ART), 128, 128), x: cx - r, y: cy - r, width: 2 * r, height: 2 * r, opacity: opacity ?? 1 }); }
   function drawPieceInto(parent, pool, pi, cells, s, ox, oy, opacity) {
-    const set = new Set(cells.map(c => c[0] + ',' + c[1]));
-    const grp = el('g', { opacity: opacity ?? 1 });
-    const neckCol = shade(pool[pi].color, -0.26);
-    for (const [x, y] of cells) {
-      if (set.has((x + 1) + ',' + y)) grp.append(el('rect', { x: ox + (x + 0.5) * s, y: oy + (y + 0.5) * s - s * 0.16, width: s, height: s * 0.32, fill: neckCol }));
-      if (set.has(x + ',' + (y + 1))) grp.append(el('rect', { x: ox + (x + 0.5) * s - s * 0.16, y: oy + (y + 0.5) * s, width: s * 0.32, height: s, fill: neckCol }));
-    }
-    for (const [x, y] of cells) {
-      grp.append(el('circle', { cx: ox + (x + 0.5) * s, cy: oy + (y + 0.5) * s, r: s * 0.415, fill: `url(#kg${pi})` }));
-      grp.append(el('circle', { cx: ox + (x + 0.36) * s, cy: oy + (y + 0.34) * s, r: s * 0.11, fill: '#fff', opacity: 0.45 }));
-    }
+    const grp = el('g', { opacity: opacity ?? 1 }), r = s * .485;
+    for (const [x, y] of cells) grp.append(el('circle', { cx: ox + (x + .52) * s, cy: oy + (y + .6) * s, r: r * .96, fill: 'rgba(24,44,4,.34)' }));
+    for (const [x, y] of cells) grp.append(bead(pool[pi].id, ox + (x + .5) * s, oy + (y + .5) * s, r));
     parent.append(grp);
     return grp;
   }
@@ -202,22 +193,26 @@ window.KanoodleCore = (() => {
     });
   }
 
-  /** The green case: its shadow, its side, its top, its holes. hole(x, y) says where there is one. */
-  function drawCase(g, W, H, S, top, hole, whole) {
-    const layers = [['rgba(3,60,84,.28)', 15], ['#4f8d1d', 7], ['#86cf3c', 0]];
-    for (const [fill, dy] of layers) {
-      if (whole) { g.append(el('rect', { y: dy, width: W * S, height: H * S + 2 * top, rx: S * .42, fill: dy ? fill : '#a2e057' })); if (!dy) g.append(el('rect', { x: 6, y: 6, width: W * S - 12, height: H * S + 2 * top - 12, rx: S * .33, fill })); continue; }
-      const b = el('g', { fill, transform: `translate(0 ${dy})` }), r = S * .53; g.append(b);
-      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (hole(x, y)) {
-        const cx = (x + .5) * S, cy = (y + .5) * S + top, right = x + 1 < W && hole(x + 1, y), down = y + 1 < H && hole(x, y + 1);
-        b.append(el('circle', { cx, cy, r })); if (right) b.append(el('rect', { x: cx, y: cy - r, width: S, height: 2 * r })); if (down) b.append(el('rect', { x: cx - r, y: cy, width: 2 * r, height: S }));
-      }
+  /** The case: the game's own picture where the game has one, else the same green plastic in the shape asked for. Sets the drawing's frame. hole(x, y) says where there is a hole. */
+  function drawCase(svg, W, H, S, top, hole) {
+    let key = ''; for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) key += hole(x, y) ? '#' : '.';
+    const g = el('g', {}), art = CASES[key];
+    if (art) {
+      const kx = S / art.dx, ky = S / art.dy, x = S / 2 - art.x * kx, y = top + S / 2 - art.y * ky;
+      svg.setAttribute('viewBox', `${x} ${y} ${752 * kx} ${462 * ky}`);
+      g.append(el('use', { href: picture(new URL(art.file + '.webp', GAME), 752, 507), x, y, width: 752 * kx, height: 507 * ky })); svg.append(g); return g;
     }
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (hole(x, y)) g.append(el('circle', { cx: (x + .5) * S, cy: (y + .5) * S + top, r: S * .36, fill: '#4c931a', stroke: '#6fb32c', 'stroke-width': 1.5 }));
+    svg.setAttribute('viewBox', `${-S * .72} ${top - S * .72} ${(W + 1.44) * S} ${(H + 1.72) * S}`);
+    for (const [fill, dy, r] of [['#5f9a24', .26, 1.12], ['#7cb636', .13, 1.12], ['#a5da59', 0, 1.12], ['#c3ec85', .02, 1.0], ['#79b233', .0, .92], ['#9bd34c', .05, .84]]) {
+      const b = el('g', { fill, transform: `translate(0 ${dy * S})` }), R = r * S; g.append(b);
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (hole(x, y)) b.append(el('rect', { x: (x + .5) * S - R, y: (y + .5) * S + top - R, width: 2 * R, height: 2 * R, rx: R * .62 }));
+    }
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (hole(x, y)) g.append(bead('hole', (x + .5) * S, (y + .5) * S + top, S * .5));
+    svg.append(g); return g;
   }
   function pieceIcon(pool, i, cells) {
     const w = Math.max(...cells.map(c => c[0])) + 1, h = Math.max(...cells.map(c => c[1])) + 1, W = Math.max(4, w), H = Math.max(3, h);
-    const s = el('svg', { viewBox: `0 0 ${W * 24} ${H * 24}` }); s.append(makeDefs(pool)); drawPieceInto(s, pool, i, cells, 24, (W - w) * 12, (H - h) * 12, 1); return s;
+    const s = el('svg', { viewBox: `0 0 ${W * 24} ${H * 24}` }); drawPieceInto(s, pool, i, cells, 24, (W - w) * 12, (H - h) * 12, 1); return s;
   }
 
   /** Drag a piece out of the tray onto the board. api: S and top in the board's own units, take(i) gives the cells or nothing, over(x, y) shows where it lands, drop(ok). */
@@ -231,7 +226,7 @@ window.KanoodleCore = (() => {
         if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 7) return;
         d.cells = api.take(d.i); if (!d.cells) { d = null; return; }
         d.w = Math.max(...d.cells.map(c => c[0])) + 1; d.h = Math.max(...d.cells.map(c => c[1])) + 1;
-        d.fly = el('svg', { class: 'flying', width: d.w * s, height: d.h * s }); d.fly.append(makeDefs(api.pool)); drawPieceInto(d.fly, api.pool, d.i, d.cells, s, 0, 0, 1); document.body.append(d.fly); tray.querySelectorAll('.sel').forEach(n => n.classList.remove('sel')); d.pc.classList.add('lifted');
+        d.fly = el('svg', { class: 'flying', width: d.w * s, height: d.h * s }); drawPieceInto(d.fly, api.pool, d.i, d.cells, s, 0, 0, 1); document.body.append(d.fly); tray.querySelectorAll('.sel').forEach(n => n.classList.remove('sel')); d.pc.classList.add('lifted');
       }
       const cx = e.clientX, cy = e.clientY - d.up;
       d.fly.style.transform = `translate(${cx - d.w * s / 2}px,${cy - d.h * s / 2}px)`;
@@ -246,5 +241,5 @@ window.KanoodleCore = (() => {
     addEventListener('pointerup', end); addEventListener('pointercancel', end);
   }
 
-  return { dragTray, drawCase, pieceIcon, PIECES, EXTRA, ALL_PIECES, norm, rot, flp, orients, el, shade, makeDefs, drawPieceInto, matchPainted2D, run2DSolver };
+  return { dragTray, drawCase, pieceIcon, PIECES, EXTRA, ALL_PIECES, norm, rot, flp, orients, el, bead, drawPieceInto, matchPainted2D, run2DSolver };
 })();

@@ -107,7 +107,7 @@
 <link rel="preload" as="image" href="home/tall.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
 <link rel="preload" as="image" href="home/wide.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="home/art/fredoka.woff2" crossorigin>
-<link rel="stylesheet" href="home/style.css?v=2">
+<link rel="stylesheet" href="home/style.css?v=3">
 <script src="analytics.js?v=5" defer></script>
 </head>
 <body data-plain>
@@ -128,13 +128,13 @@
   <section class="wide">
     <h2>Puzzles</h2>
     <ul class="boards">
-      <li><a href="puzzles/easy-1.html"><img src="home/boards/easy.svg" alt="" width="598" height="305" loading="lazy">Easy</a></li>
-      <li><a href="puzzles/medium-1.html"><img src="home/boards/medium.svg" alt="" width="598" height="305" loading="lazy">Medium</a></li>
-      <li><a href="puzzles/hard-1.html"><img src="home/boards/hard.svg" alt="" width="598" height="305" loading="lazy">Hard</a></li>
-      <li><a href="puzzles/expert-1.html"><img src="home/boards/expert.svg" alt="" width="598" height="305" loading="lazy">Expert</a></li>
-      <li><a href="puzzles/triangle-1.html"><img src="home/boards/triangle.svg" alt="" width="601" height="292" loading="lazy">Triangle</a></li>
-      <li><a href="puzzles/hexagon-1.html"><img src="home/boards/hexagon.svg" alt="" width="601" height="292" loading="lazy">Hexagon</a></li>
-      <li><a href="puzzles/heart-1.html"><img src="home/boards/heart.svg" alt="" width="601" height="292" loading="lazy">Heart</a></li>
+      <li><a href="puzzles/easy-1.html"><img src="puzzles/img/easy-1.webp" alt="" width="752" height="462" loading="lazy">Easy</a></li>
+      <li><a href="puzzles/medium-1.html"><img src="puzzles/img/medium-1.webp" alt="" width="752" height="462" loading="lazy">Medium</a></li>
+      <li><a href="puzzles/hard-1.html"><img src="puzzles/img/hard-1.webp" alt="" width="752" height="462" loading="lazy">Hard</a></li>
+      <li><a href="puzzles/expert-1.html"><img src="puzzles/img/expert-1.webp" alt="" width="752" height="462" loading="lazy">Expert</a></li>
+      <li><a href="puzzles/triangle-1.html"><img src="puzzles/img/triangle-1.webp" alt="" width="752" height="462" loading="lazy">Triangle</a></li>
+      <li><a href="puzzles/hexagon-1.html"><img src="puzzles/img/hexagon-1.webp" alt="" width="752" height="462" loading="lazy">Hexagon</a></li>
+      <li><a href="puzzles/heart-1.html"><img src="puzzles/img/heart-1.webp" alt="" width="752" height="462" loading="lazy">Heart</a></li>
       <li class="all"><a href="puzzles/">All 40 puzzles</a></li>
     </ul>
   </section>
@@ -142,23 +142,18 @@
     <h2>Solvers</h2>
     <p>Stuck on a card? Put in the pieces you have and see the answer.</p>
     <ul class="boards">
-      <li><a href="kanoodle-solver/"><img src="home/boards/s-classic.svg" alt="" width="664" height="340" loading="lazy">Classic</a></li>
-      <li><a href="kanoodle-pyramid-solver/"><img src="home/boards/pyramid.webp" alt="" width="420" height="375" loading="lazy">Pyramid</a></li>
-      <li><a href="kanoodle-diagonal-solver/"><img src="home/boards/s-diagonal.svg" alt="" width="587" height="607" loading="lazy">Diagonal</a></li>
-      <li><a href="kanoodle-triangle-solver/"><img src="home/boards/s-triangle.svg" alt="" width="645" height="317" loading="lazy">Triangle</a></li>
-      <li><a href="kanoodle-hexagon-solver/"><img src="home/boards/s-hexagon.svg" alt="" width="645" height="317" loading="lazy">Hexagon and Heart</a></li>
-      <li><a href="kanoodle-jr-solver/"><img src="home/boards/s-jr.svg" alt="" width="664" height="340" loading="lazy">Kanoodle Jr</a></li>
+      <li><a href="kanoodle-solver/"><img src="puzzles/img/expert-1-answer.webp" alt="" width="752" height="462" loading="lazy">Classic</a></li>
+      <li><a href="kanoodle-pyramid-solver/"><img src="home/boards/pyramid.webp" alt="" width="327" height="300" loading="lazy">Pyramid</a></li>
+      <li><a href="kanoodle-diagonal-solver/"><img src="home/boards/s-diagonal.webp" alt="" width="484" height="495" loading="lazy">Diagonal</a></li>
+      <li><a href="kanoodle-triangle-solver/"><img src="puzzles/img/triangle-1-answer.webp" alt="" width="752" height="462" loading="lazy">Triangle</a></li>
+      <li><a href="kanoodle-hexagon-solver/"><img src="puzzles/img/hexagon-1-answer.webp" alt="" width="752" height="462" loading="lazy">Hexagon and Heart</a></li>
+      <li><a href="kanoodle-jr-solver/"><img src="home/boards/s-jr.webp" alt="" width="620" height="472" loading="lazy">Kanoodle Jr</a></li>
     </ul>
   </section>
   <section id="daily">
     <h2>Today’s puzzle</h2>
-    <p class="npd-date"></p>
-    <div id="np-daily" data-img="noodle-pop/img/">
-      <div class="npd-board"></div>
-      <div class="npd-tray"></div>
-      <div class="npd-bar"><button type="button" data-act="turn">Turn</button><button type="button" data-act="flip">Flip</button><button type="button" data-act="reset">Start over</button></div>
-      <div class="npd-msg" role="status">Drag a piece into the tray. Tap it to turn it.</div>
-    </div>
+    <p>A new one every day.</p>
+    <a class="today" href="noodle-pop/play/play.html?daily=1"><img src="noodle-pop/play/sprites/case-closed.webp" alt="" width="752" height="463" loading="lazy"><span class="key">Play</span></a>
   </section>
   <section>
     <h2>Guides</h2>
@@ -201,8 +196,6 @@ else {
   stage.addEventListener('pointerdown', down); addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
   import('./home/lake.js?v=2').then((m) => m.start(() => { stage.removeEventListener('pointerdown', down); removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); return early; })).catch((e) => { console.error(e); still(); });
 }
-// Today's puzzle is fetched when somebody comes near it.
-new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); const s = document.createElement('script'); s.src = 'noodle-pop/np-play.js?v=2'; document.body.append(s); }, { rootMargin: '600px' }).observe(document.getElementById('daily'));
 </script>
 </body>
 </html>

@@ -65,19 +65,31 @@ for (const p of ALL_PIECES) p.orients = orientationsOf(p.cells);
 // shows only those pieces.
 const BOARDS = {
   classic:  { cols: 11, rows: 5, widths: null, extra: false },                  // 55 cells, all 12 pieces
-  tri5:     { cols: 11, rows: 5, widths: [3, 5, 7, 9, 11], extra: true },       // 35 cells — fits inside the 11x5 case
-  hex5:     { cols: 11, rows: 5, widths: [7, 9, 11, 9, 7], extra: true },       // 43 cells — fits inside the 11x5 case
+  tri5:     { cols: 11, rows: 5, widths: [3, 5, 7, 9, 11], extra: true },       // 35 cells — sculpted Triangle Prism box!
+  hex5:     { cols: 11, rows: 5, widths: [7, 9, 11, 9, 7], extra: true },       // 43 cells — sculpted Hexagon Jewel box!
+  heart5:   { cols: 11, rows: 5, rowsMask: [                                    // 40 cells — sculpted Sweetheart box!
+    '.####.####.',
+    '###########',
+    '.#########.',
+    '..#######..',
+    '...#####...',
+  ], extra: true },
   triangle: { cols: 11, rows: 7, widths: [11, 9, 9, 7, 7, 5, 3], extra: true }, // 51 cells
   hexagon:  { cols: 11, rows: 7, widths: [5, 7, 9, 11, 9, 7, 5], extra: true }, // 53 cells
 };
 let shape = 'classic';
 function setShape(id) {
   const b = BOARDS[id] ? id : 'classic';
-  const { cols, rows, widths, extra } = BOARDS[b];
+  const { cols, rows, widths, rowsMask, extra } = BOARDS[b];
   shape = b; COLS = cols; ROWS = rows; N = COLS * ROWS;
   POOL = extra ? ALL_PIECES : PIECES;
   MASK = null;
-  if (widths) {
+  if (rowsMask) {
+    MASK = new Uint8Array(N).fill(1);
+    rowsMask.forEach((str, y) => {
+      for (let x = 0; x < COLS; x++) if (str[x] === '#') MASK[y * COLS + x] = 0;
+    });
+  } else if (widths) {
     MASK = new Uint8Array(N).fill(1);
     widths.forEach((w, y) => {
       const x0 = (COLS - w) >> 1;
@@ -193,14 +205,14 @@ function solveFrom(board, remaining, rng, budget) {
 const LEVELS_PER = 50;
 const SHAPED_PER = 30;
 const SHAPED_FREE = 3;
-const isShaped = d => d === 'triangle' || d === 'hexagon';
+const isShaped = d => d === 'triangle' || d === 'hexagon' || d === 'heart';
 const levelsIn = d => (isShaped(d) ? SHAPED_PER : LEVELS_PER);
-const shapeForDiff = d => (d === 'triangle' ? 'triangle' : d === 'hexagon' ? 'hexagon' : 'classic');
-const DIFF      = { easy: 9, medium: 7, hard: 5, expert: 3, triangle: 6, hexagon: 6 };
-const DIFF_END  = { easy: 4, medium: 2, hard: 1, expert: 1, triangle: 2, hexagon: 2 };
+const shapeForDiff = d => (d === 'triangle' ? 'tri5' : d === 'hexagon' ? 'hex5' : d === 'heart' ? 'heart5' : 'classic');
+const DIFF      = { easy: 9, medium: 7, hard: 5, expert: 3, triangle: 4, hexagon: 5, heart: 4 };
+const DIFF_END  = { easy: 5, medium: 2, hard: 1, expert: 1, triangle: 1, hexagon: 1, heart: 1 };
 const DIFF_DEEP = DIFF_END;
-// levels whose first board matched a Clover Case board are re-rolled (checked against all of Clover's)
-const RESEED = { 'expert:43': 1 };
+// levels re-rolled for Clover uniqueness or to smooth observed player difficulty spikes
+const RESEED = { 'expert:43': 1, 'easy:2': 25, 'easy:8': 1, 'easy:17': 1, 'easy:35': 1 };
 function seedFor(d, n) { // FNV-1a — "medium 7" is the same puzzle on every device
   let h = 2166136261;
   const r = RESEED[`${d}:${n}`];
@@ -213,10 +225,12 @@ function lockedFor(d, n) {
   n = Math.min(total, Math.max(1, n));
   return Math.max(1, Math.round(DIFF[d] + (DIFF_END[d] - DIFF[d]) * (n - 1) / (total - 1)));
 }
-function timeFor(d, n) { // clock budgeted by pieces you actually place
-  const total = levelsIn(d), piecesCount = isShaped(d) ? 11 : PIECES.length;
+function timeFor(d, n) { // clock budgeted by pieces you actually place (generous on Easy L1-L2, tighter pacing after)
+  const total = levelsIn(d);
+  const piecesCount = d === 'triangle' ? 7 : d === 'heart' ? 8 : d === 'hexagon' ? 9 : PIECES.length;
   const free = Math.max(2, piecesCount - lockedFor(d, n)), half = total / 2;
-  const base = Math.min(600, Math.max(180, 60 + free * 45));
+  if (d === 'easy' && n <= 2) return 150;
+  const base = Math.min(480, Math.max(95, 30 + free * 28));
   return n > half ? Math.round(base * (1 - 0.25 * (n - half) / half)) : base;
 }
 

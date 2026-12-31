@@ -43,7 +43,7 @@ const NATIVE = (() => {
     // resolves when it closed, or at once when none is ready / the 3-minute cap holds. rewarded(): a video the player
     // chose to watch; resolves true when it was watched to the end. The level clock pauses while either is up.
     ads: false,   // no ads in Noodle Pop since 1.0.4 (the app no longer has the AdMob SDK)
-    // Non-consumables: Remove Ads (retired), Supporter Pack ($2.99), Noodle Pop Plus ($6.99)
+    // Non-consumables: Remove Ads (retired), Supporter Pack ($1.99), Noodle Pop Plus ($1.99)
     REMOVE_ADS: 'com.atakankartli.noodlepop.removeads',
     SUPPORTER: 'com.atakankartli.noodlepop.supporter',
     PLUS: 'com.atakankartli.noodlepop.plus',
@@ -72,18 +72,27 @@ const NATIVE = (() => {
         setTimeout(() => end(false), 120000);
       });
     },
-    review() { send({ type: 'review' }); },
+    review(reason) { if (reason) api.track('rating_trigger', { reason }); send({ type: 'review' }); },
     rate() { send({ type: 'rate' }); },
-    // call after a solved level: asks for a rating only at a few happy moments (3rd, 15th and 50th solve), never twice
-    // for the same one, and never after a lost level
-    wonLevel() {
+    // Increment win counter without burning the review slot yet
+    bumpWins() {
+      let n = 0;
+      try { n = (parseInt(localStorage.getItem('np_wins') || '0', 10) || 0) + 1; localStorage.setItem('np_wins', String(n)); } catch (e) {}
+      return n;
+    },
+    // Fire Apple's native rating sheet ONLY when actually ready to display (never pre-burned before a timeout).
+    // Triggers at peak-joy moments: 2nd/6th/15th/40th win, 3-day or 7-day daily streak, or 7-day chest claim.
+    maybeReview(tag) {
+      if (!on) return false;
       let n = 0, asked = [];
-      try { n = (parseInt(localStorage.getItem('np_wins') || '0', 10) || 0) + 1; localStorage.setItem('np_wins', String(n)); asked = JSON.parse(localStorage.getItem('np_rv') || '[]'); } catch (e) {}
-      const at = [3, 15, 50].find(k => n >= k && !asked.includes(k));
-      if (!at || !on) return false;
-      asked.push(at); try { localStorage.setItem('np_rv', JSON.stringify(asked)); } catch (e) {}
+      try { n = parseInt(localStorage.getItem('np_wins') || '0', 10) || 0; asked = JSON.parse(localStorage.getItem('np_rv2') || '[]'); } catch (e) {}
+      const key = tag && !asked.includes(tag) ? tag : [2, 6, 15, 40].find(k => n >= k && !asked.includes(k));
+      if (!key) return false;
+      asked.push(key); try { localStorage.setItem('np_rv2', JSON.stringify(asked)); } catch (e) {}
+      api.review(String(key));
       return true;
     },
+    wonLevel() { api.bumpWins(); return false; },
   };
 
   // ---- answers from the app ----
@@ -91,9 +100,9 @@ const NATIVE = (() => {
   window.__npPrices = p => { api.prices = p || {}; fire('np-prices', api.prices); };
   window.__iapResult = (r, why) => fire('np-iap', { r, why });
   window.__gcDenied = () => fire('np-gc-denied');
-  // Supporter Pack perks (also granted to earlier Remove Ads buyers on restore):
-  // Rose Gold + Gold + Onyx + Midnight cases, Galaxy balls, +1,000 coins, +30 hints (once per device)
-  const RA_HINTS = 30, SUPPORTER_COINS = 1000;
+  // Supporter / Plus perks (also granted to earlier Remove Ads buyers on restore):
+  // Rose Gold + Gold + Onyx + Midnight cases, Galaxy balls, +1,000 coins, +30 hints, +3 freezes (once per device)
+  const RA_HINTS = 30, SUPPORTER_COINS = 1000, SUPPORTER_FREEZES = 3;
   const grantSupporterBundle = () => {
     try {
       if (typeof STORE === 'undefined') return false;
@@ -105,6 +114,7 @@ const NATIVE = (() => {
       if (fresh) {
         if (!localStorage.getItem('np_rahints')) { STORE.addHints(RA_HINTS); localStorage.setItem('np_rahints', '1'); }
         STORE.addCoins(SUPPORTER_COINS);
+        if (STORE.addFreezes) STORE.addFreezes(SUPPORTER_FREEZES);
         localStorage.setItem('np_supporter_granted', '1');
       }
       api.save(); return fresh;
@@ -113,7 +123,14 @@ const NATIVE = (() => {
   // the app re-confirms non-consumables at every launch: only a new grant is announced
   window.__npRemoveAds = () => { const was = api.adsOff; api.adsOff = true; api.supporter = true; const fresh = grantSupporterBundle(); if (!was || fresh) fire('np-removeads', { hints: fresh ? RA_HINTS : 0, coins: fresh ? SUPPORTER_COINS : 0 }); };
   window.__npSupporterGrant = () => { const was = api.supporter; api.supporter = true; const fresh = grantSupporterBundle(); if (!was || fresh) fire('np-supporter', { hints: fresh ? RA_HINTS : 0, coins: fresh ? SUPPORTER_COINS : 0 }); };
-  window.__npPlusGrant = () => { const was = api.plus; api.plus = true; api.supporter = true; const fresh = grantSupporterBundle(); if (!was || fresh) fire('np-plus', { hints: fresh ? RA_HINTS : 0, coins: fresh ? SUPPORTER_COINS : 0 }); };
+  window.__npPlusGrant = () => {
+    const was = api.plus; api.plus = true; api.supporter = true;
+    const fresh = grantSupporterBundle();
+    if (!was || fresh) {
+      try { if (typeof STORE !== 'undefined' && STORE.equip) { STORE.equip('ball', 'galaxy'); api.save(); } } catch (e) {}
+      fire('np-plus', { hints: fresh ? RA_HINTS : 0, coins: fresh ? SUPPORTER_COINS : 0 });
+    }
+  };
   if (api.supporter || api.plus) grantSupporterBundle();   // bought before this page loaded: make sure the bundle arrived
   window.__npRestored = found => fire('np-restored', { found: !!found });
   // a paid coin pack or hint pack: credited once per store transaction, then acknowledged so the app can drop it
@@ -172,31 +189,108 @@ function safeTop() {
   document.documentElement.appendChild(p); t = Math.max(t, p.offsetHeight); p.remove();
   return t > 0 ? t + 6 : 0;
 }
-// Page changes. The wood-table / room picture (#bg, .bg) never fades: it is on screen from the new page's first frame,
-// so there is no empty flat-colour screen between pages. Only the content on top (case, buttons, menu) fades out and in.
-// The fades are Web Animations on opacity: they run on the compositor and get their frames even while the page is busy.
+// Height of the iPhone Home Indicator / Android gesture bar at the bottom, in CSS px.
+function safeBottom() {
+  let b = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sab')) || 0;
+  try { if (window.NPAndroid && NPAndroid.safeBottom) b = Math.max(b, Number(NPAndroid.safeBottom()) || 0); } catch (e) {}
+  const p = document.createElement('div');
+  p.style.cssText = 'position:fixed;bottom:0;left:0;width:1px;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none';
+  document.documentElement.appendChild(p); b = Math.max(b, p.offsetHeight); p.remove();
+  return b > 0 ? Math.min(b, 38) : 0;
+}
+// Smooth Directional Left-to-Right / Right-to-Left Silk Wipe Transition (100% viewport coverage, zero flash, zero leaks!)
 const PAGE = (() => {
-  const content = () => [...document.getElementById('frame').children].filter(e => e.id !== 'bg' && !e.classList.contains('bg'));
   const frames = n => new Promise(r => { const f = () => (n-- > 0 ? requestAnimationFrame(f) : r()); f(); });
-  let out = [], entered = null;
-  function leave(url) {
+  let entered = null, curtainEl = null;
+
+  function ensureCurtain(coveredInitially) {
+    if (curtainEl && curtainEl.parentNode) return curtainEl;
+    if (!document.getElementById('npCurtainStyle')) {
+      const st = document.createElement('style');
+      st.id = 'npCurtainStyle';
+      st.textContent =
+        '#npCurtain{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden;}' +
+        // 150% wide: at -16.7% (=-25% vw), 10% solid stop is at -10% vw and 90% solid stop is at +110% vw -> 100% solid coverage!
+        '#npCurtain .npSweep{position:absolute;top:0;bottom:0;left:0;width:150%;will-change:transform;' +
+        'background:linear-gradient(90deg,rgba(36,24,62,0) 0%,#24183E 10%,#2E204E 50%,#24183E 90%,rgba(36,24,62,0) 100%);' +
+        'transform:translate3d(-100%,0,0);}' +
+        '#npCurtain.covered .npSweep{transform:translate3d(-16.7%,0,0);}';
+      (document.head || document.documentElement).appendChild(st);
+    }
+    const el = document.createElement('div');
+    el.id = 'npCurtain';
+    if (coveredInitially) el.className = 'covered';
+    el.innerHTML = '<div class="npSweep"></div>';
+    (document.body || document.documentElement).appendChild(el);
+    curtainEl = el;
+    return el;
+  }
+
+  let arrivedDir = '';
+  try {
+    const c = sessionStorage.getItem('np_curtain');
+    if (c === 'fwd' || c === 'back' || c === '1') {
+      arrivedDir = c === 'back' ? 'back' : 'fwd';
+      sessionStorage.removeItem('np_curtain');
+      if (document.body) ensureCurtain(true);
+      else document.addEventListener('DOMContentLoaded', () => ensureCurtain(true), { once: true });
+    }
+  } catch (e) {}
+
+  function leave(url, opts) {
     if (leave.busy) return; leave.busy = true;
-    try { sessionStorage.setItem('np_from', /play\.html/.test(location.pathname) ? 'table' : 'menu'); } catch (e) {}
-    const toTable = url === undefined || /play\.html/.test(url), table = document.getElementById('bgTable');
-    if (toTable && table) out.push(table.animate([{ opacity: getComputedStyle(table).opacity }, { opacity: 1 }], { duration: 220, easing: 'ease-out', fill: 'forwards' }));
-    out.push(...content().map(e => e.animate([{ opacity: getComputedStyle(e).opacity }, { opacity: 0 }], { duration: 220, easing: 'ease-in', fill: 'forwards' })));
-    Promise.race([Promise.all(out.map(a => a.finished)), new Promise(r => setTimeout(r, 500))])
-      .then(() => frames(1)).then(() => { if (url) location.href = url; else location.reload(); });
+    setTimeout(() => { leave.busy = false; }, 2500);
+    const onGame = /play\.html|mini\.html/.test(location.pathname);
+    const toIndex = typeof url === 'string' && /index\.html/.test(url);
+    const dir = (opts && opts.dir) || (onGame && toIndex ? 'back' : 'fwd');
+    try {
+      sessionStorage.setItem('np_from', /play\.html/.test(location.pathname) ? 'table' : 'menu');
+      sessionStorage.setItem('np_curtain', dir);
+    } catch (e) {}
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduced) { if (url) location.href = url; else location.reload(); return; }
+    const el = ensureCurtain(false);
+    el.style.pointerEvents = 'auto';
+    const sw = el.querySelector('.npSweep');
+    // Forward sweeps Left -> Right (-100% -> -16.7%); Back sweeps Right -> Left (+72% -> -16.7%)
+    const fromX = dir === 'back' ? '72%' : '-100%';
+    const a = sw.animate(
+      [{ transform: `translate3d(${fromX},0,0)` }, { transform: 'translate3d(-16.7%,0,0)' }],
+      { duration: 210, easing: 'cubic-bezier(.32,0,.18,1)', fill: 'forwards' }
+    );
+    Promise.race([a.finished, new Promise(r => setTimeout(r, 320))])
+      .then(() => frames(1))
+      .then(() => { if (url) location.href = url; else location.reload(); });
   }
-  // fade the content in (call when the page is fully built); resolves when the fade has finished
-  function enter(ms = 300) {
+
+  function enter(ms = 240) {
     if (entered) return entered;
-    const els = content(), html = document.documentElement;
-    const anims = els.map(e => e.animate([{ opacity: 0.001 }, { opacity: 1 }], { duration: ms, easing: 'ease-out' }));
+    const html = document.documentElement;
     html.classList.remove('loading');
-    return (entered = Promise.race([Promise.all(anims.map(a => a.finished)), new Promise(r => setTimeout(r, ms + 400))]).then(() => frames(1)));
+    const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!arrivedDir || reduced) {
+      html.classList.remove('np-curtain-hold');
+      if (curtainEl) { curtainEl.remove(); curtainEl = null; }
+      return (entered = frames(1));
+    }
+    const el = ensureCurtain(true);
+    html.classList.remove('np-curtain-hold');
+    const sw = el.querySelector('.npSweep');
+    const dur = Math.max(160, ms);
+    // Continue seamlessly in the EXACT same direction: fwd -> +72% (off right), back -> -100% (off left)
+    const toX = arrivedDir === 'back' ? '-100%' : '72%';
+    const a = sw.animate(
+      [{ transform: 'translate3d(-16.7%,0,0)' }, { transform: `translate3d(${toX},0,0)` }],
+      { duration: dur, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' }
+    );
+    return (entered = Promise.race([a.finished, new Promise(r => setTimeout(r, dur + 120))])
+      .then(() => { if (curtainEl) { curtainEl.remove(); curtainEl = null; } }));
   }
-  addEventListener('pageshow', e => { if (e.persisted) { leave.busy = false; out.forEach(a => a.cancel()); out = []; } });
+
+  if (arrivedDir) {
+    window.addEventListener('load', () => { if (!entered) enter(240); });
+  }
+  addEventListener('pageshow', e => { if (e.persisted) { leave.busy = false; document.documentElement.classList.remove('np-curtain-hold'); if (curtainEl) { curtainEl.remove(); curtainEl = null; } } });
   return { leave, enter, frames };
 })();
-const leave = PAGE.leave;
+// leave() is in web.js

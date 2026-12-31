@@ -4,7 +4,6 @@ window.initShapedSolver = function(cfg) {
   const POOL = C.ALL_PIECES;
   const ORI = POOL.map(p => C.orients(p.cells));
   const SIZES = POOL.map(p => p.cells.length);
-  const defs = C.makeDefs(POOL);
   const S = 58;
 
   const svg = document.getElementById('board');
@@ -51,15 +50,13 @@ window.initShapedSolver = function(cfg) {
     board = new Array(W * H).fill(-1);
     for (let i = 0; i < W * H; i++) if (mask[i]) board[i] = -2;
     placed = {}; painted = {}; sel = 0; cur = ORI[0][0]; lastSolKey = null;
-    svg.setAttribute('viewBox', `0 0 ${W * S} ${H * S + 20}`);
+    svg.replaceChildren(); C.drawCase(svg, W, H, S, 10, (x, y) => !mask[y * W + x]);
     say(`${sh.label} (${sh.cells} holes) ready. Drag a piece in to begin.`);
     renderTray(); render();
   }
 
   function render() {
-    svg.innerHTML = '';
-    svg.append(defs.cloneNode(true));
-    C.drawCase(svg, W, H, S, 10, (x, y) => !mask[y * W + x], !mask.some(Boolean));
+    svg.replaceChildren(svg.firstChild);   // the case stays, the pieces are drawn again
     const layer = C.el('g', { transform: 'translate(0,10)' });
     svg.append(layer);
     for (const pi in placed) C.drawPieceInto(layer, POOL, +pi, placed[pi].cells, S, 0, 0, 1);

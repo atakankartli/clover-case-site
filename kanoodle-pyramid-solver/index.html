@@ -49,9 +49,9 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="../noodle-pop/site-theme.css?v=8">
+<link rel="stylesheet" href="../noodle-pop/site-theme.css?v=9">
 <link rel="stylesheet" href="../noodle-pop/np-daily-embed.css?v=2">
-<link rel="stylesheet" href="../solvers/solver-ui.css?v=2">
+<link rel="stylesheet" href="../solvers/solver-ui.css?v=3">
 <script src="../analytics.js" defer></script>
 </head>
 <body>
@@ -172,14 +172,13 @@
 </div>
 
 <script src="../noodle-pop/play/three.min.js"></script>
-<script src="../solvers/solver-core.js?v=2"></script>
+<script src="../solvers/solver-core.js?v=3"></script>
 <script>
 (() => {
 const C = window.KanoodleCore;
 const POOL = C.PIECES;
 const ORI = POOL.map(p => C.orients(p.cells));
 const SIZES = POOL.map(p => p.cells.length);
-const defs = C.makeDefs(POOL);
 
 // Build 55-node 3D FCC pyramid lattice
 const NODES = []; // { idx, X, Y, Z, i, j, z, px, py, pz }
@@ -368,20 +367,18 @@ function renderLayers() {
     box.innerHTML = `<div class="pyr-layer-title"><span>Layer ${z + 1}${z === 0 ? ' (Base)' : z === 4 ? ' (Top)' : ''}</span><span>${dim}×${dim}</span></div>`;
     const S = 34, W = dim * S;
     const s = C.el('svg', { viewBox: `0 0 ${W} ${W}`, style: `width:100%;max-width:${Math.max(58, dim * 34)}px;height:auto;display:block;margin:0 auto;touch-action:manipulation` });
-    s.append(defs.cloneNode(true));
-    s.append(C.el('rect', { x: 0, y: 0, width: W, height: W, rx: 10, fill: '#86cf3c' }));
+    s.append(C.el('rect', { x: 0, y: 0, width: W, height: W, rx: 10, fill: '#9bd34c' }));
 
     for (let j = 0; j < dim; j++) {
       for (let i = 0; i < dim; i++) {
         const idx = POS_MAP[`${2 * i + z},${2 * j + z},${z}`];
         const cx = (i + 0.5) * S, cy = (j + 0.5) * S;
-        s.append(C.el('circle', { cx, cy, r: S * 0.36, fill: '#4c931a', stroke: '#6fb32c', 'stroke-width': 1.5 }));
+        s.append(C.bead('hole', cx, cy, S * 0.5));
         const owner = board[idx];
         if (owner >= 0) {
-          s.append(C.el('circle', { cx, cy, r: S * 0.42, fill: `url(#kg${owner})`, opacity: painted[owner] ? 0.92 : 1 }));
-          s.append(C.el('circle', { cx: cx - S * 0.12, cy: cy - S * 0.12, r: S * 0.1, fill: '#fff', opacity: 0.45 }));
+          s.append(C.bead(POOL[owner].id, cx, cy, S * 0.485, painted[owner] ? 0.92 : 1));
         } else if (ghostSet.has(idx)) {
-          s.append(C.el('circle', { cx, cy, r: S * 0.42, fill: `url(#kg${sel})`, opacity: ghostOk ? 0.65 : 0.25 }));
+          s.append(C.bead(POOL[sel].id, cx, cy, S * 0.485, ghostOk ? 0.65 : 0.25));
         }
         const hit = C.el('rect', { x: i * S, y: j * S, width: S, height: S, fill: 'transparent', 'data-idx': idx, style: 'cursor:pointer' });
         s.append(hit);
@@ -563,7 +560,7 @@ const sphereGeo = window.THREE ? new THREE.SphereGeometry(0.45, 24, 18) : null;
 const ghostGeo = window.THREE ? new THREE.SphereGeometry(0.32, 14, 10) : null;
 const cylGeo = window.THREE ? new THREE.CylinderGeometry(0.17, 0.17, 1, 12) : null;
 const ghostMat = window.THREE ? new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.3, roughness: 0.7 }) : null;
-const pieceMats = window.THREE ? POOL.map(p => new THREE.MeshStandardMaterial({ color: p.color, roughness: 0.22, metalness: 0.06 })) : [];
+const pieceMats = window.THREE ? POOL.map(p => new THREE.MeshMatcapMaterial({ matcap: new THREE.TextureLoader().load(`../solvers/art/${p.id}.webp`) })) : [];
 
 function orderedPiecesBottomUp() {
   return Object.entries(placed).map(([pi, v]) => {
