@@ -14,8 +14,8 @@
 <meta property="og:description" content="Print-ready 11x5 Kanoodle board, 12 pieces cutout sheet, and 5-layer pyramid grid — zero sign-up.">
 <meta property="og:url" content="https://kanoodlegame.app/printable-kanoodle-board/">
 <meta property="og:image" content="https://kanoodlegame.app/noodle-pop/img/v115-panorama-og.jpg">
-<link rel="stylesheet" href="../noodle-pop/site-theme.css?v=7">
-<link rel="stylesheet" href="../noodle-pop/np-daily-embed.css">
+<link rel="stylesheet" href="../noodle-pop/site-theme.css?v=8">
+<link rel="stylesheet" href="../noodle-pop/np-daily-embed.css?v=2">
 <script src="../analytics.js" defer></script>
 <style>
   .print-sheet { max-width: 860px; margin: 0 auto; background: #FFFFFF; border: 1.5px solid var(--line); border-radius: 24px; padding: 28px; box-shadow: 0 12px 32px rgba(59,32,16,.08); }
@@ -29,31 +29,33 @@
 </style>
 </head>
 <body>
+<div class="lake">
 <header class="topbar">
   <div class="topbar-in">
     <a class="topbar-brand" href="../"><img src="../noodle-pop/img/noodle-pop-logo.webp" alt="Noodle Pop" width="110" height="65"></a>
-    <nav class="topbar-nav">
-      <a href="#play" data-np-open data-base="../noodle-pop/">Play Free</a>
-      <a href="../kanoodle-solver/">2D Solver</a>
-      <a class="hide-sm" href="../kanoodle-pyramid-solver/">3D Pyramid Solver</a>
-      <a class="hide-sm" href="../puzzles/">Puzzles</a>
-      <a class="topbar-cta" href="https://apps.apple.com/app/id6840720813">Get the App</a>
+    <nav class="topbar-nav" aria-label="Main">
+      <a href="../kanoodle-solver/">Solver</a>
+      <a class="hide-sm" href="../kanoodle-pyramid-solver/">Pyramid</a>
+      <a href="../puzzles/">Puzzles</a>
+      <a class="hide-sm" href="../kanoodle-pieces/">Pieces</a>
+      <a href="../blog/">Guides</a>
+      <a class="topbar-cta" href="https://apps.apple.com/app/id6840720813">Get the app</a>
     </nav>
   </div>
 </header>
 
 <section class="hero-wrap no-print" style="padding-bottom:24px">
   <div class="hero-in">
-    <div class="hero-pill">CLASSROOM &amp; DIY PRINTABLE · SAVE AS PDF</div>
     <h1>Free Printable Kanoodle Board &amp; Pieces</h1>
     <p class="hero-sub">Click Print / Save PDF below for a clean 11×5 board, 12 cutout pieces, and a 5-layer pyramid worksheet — or skip the scissors and play 290+ 3D levels free on iPhone.</p>
     <div class="hero-actions">
-      <button class="btn-play" type="button" onclick="window.npTrack && window.npTrack('printable_print', {}); window.print();">🖨️ Print / Save PDF</button>
-      <a class="btn-ghost" href="../puzzles/">40+ Printable Challenges →</a>
-      <a class="btn-store" href="https://apps.apple.com/app/id6840720813"><img src="../noodle-pop/img/app-store-badge.svg" alt="Download on the App Store" width="216" height="68"></a>
+      <button class="btn-play" type="button" onclick="window.npTrack && window.npTrack('printable_print', {}); window.print();">Print / Save PDF</button>
+      <a class="btn-ghost" href="../puzzles/">40+ Printable Challenges</a>
+      <a class="app" href="https://apps.apple.com/app/id6840720813"><img src="../home/art/icon.webp" alt="" width="52" height="52"><span><small>Free on iPhone</small><b>Get Noodle Pop</b></span></a>
     </div>
   </div>
 </section>
+</div>
 
 <main class="sec" style="text-align:left">
   <div class="print-sheet">
@@ -81,7 +83,7 @@
   </footer>
 </div>
 
-<script src="../solvers/solver-core.js"></script>
+<script src="../solvers/solver-core.js?v=2"></script>
 <script>
 (() => {
   const C = window.KanoodleCore;
@@ -120,6 +122,6 @@
   }
 })();
 </script>
-<script src="../noodle-pop/play-modal.js" defer></script>
+<script src="../noodle-pop/play-modal.js?v=2" defer></script>
 </body>
 </html>

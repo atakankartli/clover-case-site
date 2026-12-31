@@ -52,23 +52,14 @@ window.initShapedSolver = function(cfg) {
     for (let i = 0; i < W * H; i++) if (mask[i]) board[i] = -2;
     placed = {}; painted = {}; sel = 0; cur = ORI[0][0]; lastSolKey = null;
     svg.setAttribute('viewBox', `0 0 ${W * S} ${H * S + 20}`);
-    say(`${sh.label} (${sh.cells} holes) ready — pick or paint pieces to begin.`);
+    say(`${sh.label} (${sh.cells} holes) ready. Drag a piece in to begin.`);
     renderTray(); render();
   }
 
   function render() {
     svg.innerHTML = '';
     svg.append(defs.cloneNode(true));
-    // Sculpted case backdrop behind unmasked cells (connected emerald backing so diagonal/shaped trays look cohesive)
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      if (mask[y * W + x]) continue;
-      svg.append(C.el('rect', { x: x * S + 2, y: y * S + 12, width: S - 4, height: S - 4, rx: 14, fill: '#2E5A2B' }));
-    }
-    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-      if (mask[y * W + x]) continue;
-      svg.append(C.el('circle', { cx: (x + 0.5) * S, cy: (y + 0.5) * S + 10, r: S * 0.49, fill: '#2E5A2B' }));
-      svg.append(C.el('circle', { cx: (x + 0.5) * S, cy: (y + 0.5) * S + 10, r: S * 0.37, fill: '#173416', stroke: '#0F240E', 'stroke-width': 2 }));
-    }
+    C.drawCase(svg, W, H, S, 10, (x, y) => !mask[y * W + x], !mask.some(Boolean));
     const layer = C.el('g', { transform: 'translate(0,10)' });
     svg.append(layer);
     for (const pi in placed) C.drawPieceInto(layer, POOL, +pi, placed[pi].cells, S, 0, 0, 1);
@@ -109,11 +100,7 @@ window.initShapedSolver = function(cfg) {
       lbl.textContent = pCount && !isPlaced ? `${p.id} (${pCount}/${p.cells.length})` : p.id;
       d.append(lbl);
       const cells = (i === sel && cur && inputMode === 'place') ? cur : ORI[i][0];
-      const w = Math.max(...cells.map(c => c[0])) + 1, h = Math.max(...cells.map(c => c[1])) + 1;
-      const s = C.el('svg', { viewBox: `-6 -6 ${5 * 20 + 12} ${5 * 20 + 12}` });
-      s.append(defs.cloneNode(true));
-      C.drawPieceInto(s, POOL, i, cells, 20, (5 - w) * 10, (5 - h) * 10, 1);
-      d.append(s);
+      d.append(C.pieceIcon(POOL, i, cells));
       d.onclick = () => {
         if (busy) return;
         if (isPlaced) { unplace(i); sel = i; cur = ORI[i][0]; renderTray(); render(); return; }
@@ -160,7 +147,7 @@ window.initShapedSolver = function(cfg) {
     return null;
   }
   function checkFull() {
-    if (board.every(v => v !== -1)) say('Shape complete! Try 290+ 3D Classic, Heart, Hexagon & Triangle levels in Noodle Pop.');
+    if (board.every(v => v !== -1)) say('Board full. Solved!');
   }
 
   svg.addEventListener('pointermove', e => {
@@ -206,12 +193,24 @@ window.initShapedSolver = function(cfg) {
     }
     if (sel < 0 || placed[sel]) { say('Pick an unused piece from the tray first.'); return; }
     hover = [x, y];
+    drop();
+  });
+
+  function drop() {
     const cells = ghostCells();
-    if (!fits(cells)) { say("Doesn't fit there — try Rotate (R) or Flip (F)."); render(); return; }
+    if (!fits(cells)) { say("Doesn't fit there. Rotate it or flip it."); render(); return; }
     place(sel, cells, true);
-    const nxt = POOL.findIndex((_, i) => !placed[i]);
-    sel = nxt >= 0 ? nxt : -1; cur = sel >= 0 ? ORI[sel][0] : null;
+    const nxt = POOL.findIndex((_, idx) => !placed[idx]);
+    sel = nxt >= 0 ? nxt : -1;
+    cur = sel >= 0 ? ORI[sel][0] : null;
     say(''); renderTray(); render(); checkFull();
+  }
+
+  C.dragTray(tray, svg, {
+    S, top: 10, pool: POOL, W: () => W, H: () => H,
+    take(i) { if (busy || placed[i]) return null; if (inputMode === 'paint') document.getElementById('modePlace').click(); if (sel !== i) { sel = i; cur = ORI[i][0]; } return cur; },
+    over(h) { hover = h; render(); },
+    drop(ok) { if (ok && hover) drop(); else { hover = null; renderTray(); render(); } },
   });
 
   document.getElementById('modePlace').onclick = () => {

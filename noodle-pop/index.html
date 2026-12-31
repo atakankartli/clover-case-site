@@ -66,21 +66,23 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="site-theme.css?v=7">
-<link rel="stylesheet" href="np-daily-embed.css">
+<link rel="stylesheet" href="site-theme.css?v=8">
+<link rel="stylesheet" href="np-daily-embed.css?v=2">
 <script src="../analytics.js" defer></script>
 </head>
 <body>
 
+<div class="lake">
 <header class="topbar">
   <div class="topbar-in">
     <a class="topbar-brand" href="../"><img src="img/noodle-pop-logo.webp" alt="Noodle Pop" width="110" height="65"></a>
-    <nav class="topbar-nav">
-      <a href="#play" data-np-open data-base="./">Play Free</a>
-      <a class="hide-sm" href="../kanoodle-solver/">2D Solver</a>
-      <a class="hide-sm" href="../kanoodle-pyramid-solver/">3D Pyramid Solver</a>
-      <a class="hide-sm" href="../blog/">Guides</a>
-      <a class="topbar-cta" href="https://apps.apple.com/app/id6840720813">Get the App</a>
+    <nav class="topbar-nav" aria-label="Main">
+      <a href="../kanoodle-solver/">Solver</a>
+      <a class="hide-sm" href="../kanoodle-pyramid-solver/">Pyramid</a>
+      <a href="../puzzles/">Puzzles</a>
+      <a class="hide-sm" href="../kanoodle-pieces/">Pieces</a>
+      <a href="../blog/">Guides</a>
+      <a class="topbar-cta" href="https://apps.apple.com/app/id6840720813">Get the app</a>
     </nav>
   </div>
 </header>
@@ -100,17 +102,15 @@
       <a href="ko/">한국어</a>
     </div>
     <img class="hero-logo" src="img/noodle-pop-logo.webp" alt="Noodle Pop logo" width="290" height="172">
-    <div class="hero-pill">290+ 3D LEVELS · 4 SHAPES · TIPPY BOAT · ZERO ADS</div>
     <h1>Noodle Pop: The Cozy Kanoodle Game</h1>
     <p class="hero-sub">290+ 3D levels across 4 board shapes, Tippy Boat balance episodes, daily puzzle, and zero ads — works completely offline on iPhone.</p>
     <div class="hero-actions">
-      <button class="btn-play" type="button" data-np-open data-base="./">Play 3D Demo &#9654;</button>
-      <a class="btn-store" href="https://apps.apple.com/app/id6840720813" aria-label="Download Noodle Pop on the App Store">
-        <img src="img/app-store-badge.svg" alt="Download on the App Store" width="216" height="68">
-      </a>
+      <button class="btn-play" type="button" data-np-open data-base="./">Play a level here</button>
+      <a class="app" href="https://apps.apple.com/app/id6840720813"><img src="../home/art/icon.webp" alt="" width="52" height="52"><span><small>Free on iPhone</small><b>Get Noodle Pop</b></span></a>
     </div>
   </div>
 </section>
+</div>
 
 <section class="strip-sec" aria-label="Noodle Pop gameplay gallery">
   <div class="strip strip-v115">
@@ -123,13 +123,6 @@
   </div>
 </section>
 
-<section class="showcase">
-  <h2>Why Noodle Pop Wins — Zero Ads, 290+ Levels</h2>
-  <div class="grid-2">
-    <a class="banner-card" href="https://apps.apple.com/app/id6840720813"><img src="img/kanoodle-apps-vs.jpg" alt="Why Noodle Pop Wins: 100% Free, Zero Ads, 290+ Levels, Daily Puzzle" width="1344" height="756" loading="lazy"></a>
-    <a class="banner-card" href="https://apps.apple.com/app/id6840720813"><img src="img/kanoodle-noodle-pop-features.jpg" alt="Noodle Pop Features: 290+ Levels, Zero Ads, Daily Puzzle, Offline" width="1344" height="756" loading="lazy"></a>
-  </div>
-</section>
 
 <div class="bottom-wrap">
   <div class="pill-links">
@@ -143,7 +136,7 @@
   </div>
 
   <details class="seo-faq">
-    <summary>▸ Quick Facts &amp; FAQ (Noodle Pop — Kanoodle App for iPhone)</summary>
+    <summary> Quick Facts &amp; FAQ (Noodle Pop — Kanoodle App for iPhone)</summary>
     <p>Noodle Pop is a free, 100% ad-free 3D Kanoodle-style bead puzzle for iPhone and iOS. Rotate and flip chains of glossy 3D beads across 290+ solver-checked levels (Classic 55-hole rectangle, Heart, Hexagon, and Triangle boards), take on Tippy Boat balance episodes with 3D mooring-chain Anchors along a sunlit 3D River Saga Map, unwind on your animated Lakeside Treehouse Veranda, plus a shared Daily Kanoodle Puzzle with Game Center leaderboard, Zen Mode, Designer Cases &amp; bead sets, and full offline play.</p>
     <p><strong>App Store:</strong> <a href="https://apps.apple.com/app/id6840720813">Download Noodle Pop free on iPhone</a>.</p>
   </details>
@@ -154,6 +147,6 @@
   </footer>
 </div>
 
-<script src="play-modal.js" defer></script>
+<script src="play-modal.js?v=2" defer></script>
 </body>
 </html>

@@ -107,8 +107,8 @@
 <link rel="preload" as="image" href="home/tall.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
 <link rel="preload" as="image" href="home/wide.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="home/art/fredoka.woff2" crossorigin>
-<link rel="stylesheet" href="home/style.css?v=1">
-<script src="analytics.js?v=4" defer></script>
+<link rel="stylesheet" href="home/style.css?v=2">
+<script src="analytics.js?v=5" defer></script>
 </head>
 <body data-plain>
 <main>
@@ -120,39 +120,34 @@
   <div id="keys">
     <a class="app" href="https://apps.apple.com/app/id6840720813"><img src="home/art/icon.webp" alt="" width="66" height="66"><span><small>Download on the</small><b>App Store</b></span></a>
     <img class="qr" src="noodle-pop/img/app-store-qr.svg" alt="QR code: Noodle Pop in the App Store" width="96" height="96" loading="lazy">
-    <p class="small"><button id="skip" type="button">Skip</button><button id="again" type="button">Play again</button><a href="#more">Solvers and puzzles</a></p>
+    <p class="small"><button id="skip" type="button">Skip</button><button id="again" type="button">Play again</button><a href="#more">Puzzles and solvers</a></p>
   </div>
 </section>
 
 <div id="more">
-  <section>
-    <h2>Solvers</h2>
-    <p>Stuck on a card? Put in the pieces you have and see the answer.</p>
-    <ul>
-      <li><a href="kanoodle-solver/">Classic</a> the 11×5 board</li>
-      <li><a href="kanoodle-pyramid-solver/">Pyramid</a> in 3D, layer by layer</li>
-      <li><a href="kanoodle-diagonal-solver/">Diagonal</a> the 45° board</li>
-      <li><a href="kanoodle-triangle-solver/">Triangle</a> and the 16-piece boards</li>
-      <li><a href="kanoodle-hexagon-solver/">Hexagon and Heart</a> 43 and 40 beads</li>
-      <li><a href="kanoodle-jr-solver/">Kanoodle Jr</a> for children</li>
-      <li><a href="iq-puzzler-pro-solver/">IQ Puzzler Pro</a> flat, diagonal and pyramid</li>
+  <section class="wide">
+    <h2>Puzzles</h2>
+    <ul class="boards">
+      <li><a href="puzzles/easy-1.html"><img src="home/boards/easy.svg" alt="" width="598" height="305" loading="lazy">Easy</a></li>
+      <li><a href="puzzles/medium-1.html"><img src="home/boards/medium.svg" alt="" width="598" height="305" loading="lazy">Medium</a></li>
+      <li><a href="puzzles/hard-1.html"><img src="home/boards/hard.svg" alt="" width="598" height="305" loading="lazy">Hard</a></li>
+      <li><a href="puzzles/expert-1.html"><img src="home/boards/expert.svg" alt="" width="598" height="305" loading="lazy">Expert</a></li>
+      <li><a href="puzzles/triangle-1.html"><img src="home/boards/triangle.svg" alt="" width="601" height="292" loading="lazy">Triangle</a></li>
+      <li><a href="puzzles/hexagon-1.html"><img src="home/boards/hexagon.svg" alt="" width="601" height="292" loading="lazy">Hexagon</a></li>
+      <li><a href="puzzles/heart-1.html"><img src="home/boards/heart.svg" alt="" width="601" height="292" loading="lazy">Heart</a></li>
+      <li class="all"><a href="puzzles/">All 40 puzzles</a></li>
     </ul>
   </section>
-  <section>
-    <h2>Puzzles</h2>
-    <ul>
-      <li><a href="puzzles/">40 puzzles</a> with hints and solutions</li>
-      <li><a href="noodle-pop/play/play.html?d=easy&amp;n=1&amp;demo=1">Level 1 of Noodle Pop</a> in the browser</li>
-      <li><a href="kanoodle-pieces/">The 12 pieces</a> every shape and turn</li>
-      <li><a href="printable-kanoodle-board/">Printable board</a> to cut out</li>
-    </ul>
-    <h2>Guides</h2>
-    <ul>
-      <li><a href="blog/kanoodle-pyramid-solver-guide.html">How to build the pyramid</a></li>
-      <li><a href="blog/best-kanoodle-solver-online.html">Which solver to use</a></li>
-      <li><a href="blog/play-kanoodle-online-free.html">Playing Kanoodle online</a></li>
-      <li><a href="blog/official-kanoodle-app.html">Is there an official app?</a></li>
-      <li><a href="blog/">All guides</a></li>
+  <section class="wide">
+    <h2>Solvers</h2>
+    <p>Stuck on a card? Put in the pieces you have and see the answer.</p>
+    <ul class="boards">
+      <li><a href="kanoodle-solver/"><img src="home/boards/s-classic.svg" alt="" width="664" height="340" loading="lazy">Classic</a></li>
+      <li><a href="kanoodle-pyramid-solver/"><img src="home/boards/pyramid.webp" alt="" width="420" height="375" loading="lazy">Pyramid</a></li>
+      <li><a href="kanoodle-diagonal-solver/"><img src="home/boards/s-diagonal.svg" alt="" width="587" height="607" loading="lazy">Diagonal</a></li>
+      <li><a href="kanoodle-triangle-solver/"><img src="home/boards/s-triangle.svg" alt="" width="645" height="317" loading="lazy">Triangle</a></li>
+      <li><a href="kanoodle-hexagon-solver/"><img src="home/boards/s-hexagon.svg" alt="" width="645" height="317" loading="lazy">Hexagon and Heart</a></li>
+      <li><a href="kanoodle-jr-solver/"><img src="home/boards/s-jr.svg" alt="" width="664" height="340" loading="lazy">Kanoodle Jr</a></li>
     </ul>
   </section>
   <section id="daily">
@@ -165,7 +160,21 @@
       <div class="npd-msg" role="status">Drag a piece into the tray. Tap it to turn it.</div>
     </div>
   </section>
-  <section id="questions">
+  <section>
+    <h2>Guides</h2>
+    <ul>
+      <li><a href="noodle-pop/play/play.html?d=easy&amp;n=1&amp;demo=1">Play level 1 of the game here</a></li>
+      <li><a href="kanoodle-pieces/">The 12 pieces</a></li>
+      <li><a href="printable-kanoodle-board/">A board to print</a></li>
+      <li><a href="blog/kanoodle-pyramid-solver-guide.html">How to build the pyramid</a></li>
+      <li><a href="blog/best-kanoodle-solver-online.html">Which solver to use</a></li>
+      <li><a href="iq-puzzler-pro-solver/">IQ Puzzler Pro</a></li>
+      <li><a href="blog/play-kanoodle-online-free.html">Playing Kanoodle online</a></li>
+      <li><a href="blog/official-kanoodle-app.html">Is there an official app?</a></li>
+      <li><a href="blog/">All guides</a></li>
+    </ul>
+  </section>
+  <section id="questions" class="wide">
     <h2>Questions</h2>
     <h3>Is there an official Kanoodle app on the App Store?</h3>
     <p>No. Educational Insights makes the physical Kanoodle sets and does not publish an official iOS app. Noodle Pop is an independent bead puzzle game for iPhone and iPad.</p>
@@ -190,7 +199,7 @@ const move = (e) => { if (e.pointerId === early.id) { early.nx = e.clientX; earl
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) still();
 else {
   stage.addEventListener('pointerdown', down); addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
-  import('./home/lake.js?v=1').then((m) => m.start(() => { stage.removeEventListener('pointerdown', down); removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); return early; })).catch((e) => { console.error(e); still(); });
+  import('./home/lake.js?v=2').then((m) => m.start(() => { stage.removeEventListener('pointerdown', down); removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); return early; })).catch((e) => { console.error(e); still(); });
 }
 // Today's puzzle is fetched when somebody comes near it.
 new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); const s = document.createElement('script'); s.src = 'noodle-pop/np-play.js?v=2'; document.body.append(s); }, { rootMargin: '600px' }).observe(document.getElementById('daily'));

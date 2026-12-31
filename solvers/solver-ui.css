@@ -1,139 +1,47 @@
-/* Shared interactive workspace styles for all Kanoodle Solvers on kanoodlegame.app */
-.solver-main { max-width: 1120px; margin: 0 auto; padding: 18px 16px 70px; }
-.solver-hero { text-align: center; padding: 12px 0 18px; }
-.solver-hero h1 { font: 700 clamp(28px, 4vw, 44px)/1.08 "Fredoka", system-ui, sans-serif; color: var(--ink); margin: 8px 0 8px; }
-.solver-hero .lead { color: var(--ink-soft); margin: 0 auto 16px; max-width: 700px; font-size: 17px; line-height: 1.48; }
+/* The solvers and the puzzles: a case on the lake, the pieces beside it. */
+.solver-main { max-width: 1120px; margin: 0 auto; padding: 0 20px 12px; }
+.solver-hero { text-align: center; }
+.solver-tabs { display: flex; gap: 4px 22px; justify-content: safe center; overflow-x: auto; scrollbar-width: none; margin: 0 -20px 12px; padding: 0 20px; } .solver-tabs::-webkit-scrollbar { display: none; }
+.solver-tab { flex: none; padding: 11px 0; text-decoration: none; } .solver-tab:hover, .solver-tab.active { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
 
-.solver-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 0 auto 20px; }
-.solver-tab { display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px; border-radius: 999px; background: #FFFFFF; border: 1.5px solid var(--line); color: var(--ink); text-decoration: none; font-size: 14.5px; font-weight: 700; box-shadow: 0 2px 6px rgba(59,32,16,.06); transition: transform .1s, border-color .12s, background .12s; }
-.solver-tab:hover { transform: translateY(-1px); border-color: var(--coral); color: var(--coral); }
-.solver-tab.active { background: var(--coral); color: #FFF8EB; border-color: var(--coral); box-shadow: 0 3px 0 var(--coral-lo); }
+.solver-app { display: grid; gap: 12px 34px; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); grid-template-areas: 'board tray' 'msg tray' 'bar bar' 'more more' 'tip tip'; }
+.board-wrap { grid-area: board; } .board-svg, .board-wrap > svg { display: block; width: 100%; height: auto; max-height: 56vh; -webkit-user-select: none; user-select: none; touch-action: manipulation; overflow: visible; } .board-wrap { padding-bottom: 14px; }
+.solver-msg { grid-area: msg; min-height: 26px; text-align: center; }
+.tray { grid-area: tray; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; align-content: center; } .tray.tray-16 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.pc { position: relative; aspect-ratio: 1.3; padding: 8px 6px; border-radius: 18px; cursor: grab; touch-action: none; -webkit-user-select: none; user-select: none; } .pc svg { width: 100%; height: 100%; filter: drop-shadow(0 6px 4px rgba(3, 60, 84, .45)); transition: transform .15s; }
+.pc.sel { background: rgba(255, 255, 255, .34); } .pc.sel svg { transform: scale(1.12); } .pc.used { opacity: .28; } .pc.lifted svg { opacity: 0; }
+.pc-lbl { position: absolute; left: 9px; top: 4px; font-size: 14px; line-height: 1.2; }
+.flying { position: fixed; z-index: 90; left: 0; top: 0; pointer-events: none; overflow: visible; filter: drop-shadow(0 16px 9px rgba(3, 60, 84, .45)); }
 
-.solver-app { background: #FFFFFF; border: 1.5px solid var(--line); box-shadow: 0 16px 40px rgba(59,32,16,.11); border-radius: 26px; padding: 20px; }
-.solver-toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
-.seg { display: inline-flex; background: #FFF3DE; border: 1px solid var(--line); border-radius: 999px; padding: 3px; gap: 3px; }
-.seg button { border: 0; background: transparent; color: var(--ink-soft); font: 700 13.5px/1 "Fredoka", system-ui, sans-serif; padding: 8px 14px; border-radius: 999px; cursor: pointer; transition: background .12s, color .12s; }
-.seg button.active { background: var(--ink); color: #FFF8EB; }
+/* Four keys; the rest is plain text below them. */
+.bar { grid-area: bar; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0 14px; margin-top: 6px; }
+.b { padding: 12px 4px; border: 0; background: none; font: 600 17px/1.15 Fredoka, system-ui, sans-serif; text-decoration: underline; text-underline-offset: 5px; cursor: pointer; }
+#rot, #flip, #hint, #planeBtn, .b.key { min-height: 48px; padding: 10px 20px; border-radius: 16px; background: #7ec13a; color: #17320a; font-size: 18px; box-shadow: 0 4px 0 #4d8a1c; text-decoration: none; margin-bottom: 9px; }
+.b.go { min-height: 48px; margin-bottom: 9px; padding: 10px 26px; border-radius: 16px; background: var(--sun); font-size: 18px; box-shadow: 0 4px 0 #c7871a; text-decoration: none; }
+#rot:active, #flip:active, #hint:active, #planeBtn:active, .b.key:active, .b.go:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(59, 32, 16, .5); }
+.break { flex-basis: 100%; height: 0; } select.b { max-width: 100%; padding: 11px 12px; border-radius: 13px; background: var(--cream); color: var(--ink); text-decoration: none; }
+.solver-toolbar { grid-area: more; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 22px; } .seg { display: flex; gap: 18px; } .seg button { padding: 12px 0; border: 0; background: none; font-size: 17px; cursor: pointer; } .seg button.active { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.solver-hint-txt { grid-area: tip; max-width: 44em; margin: 0 auto; text-align: center; font-size: 16px; line-height: 1.45; text-wrap: pretty; }
 
-.board-wrap { position: relative; width: 100%; }
-.board-svg { width: 100%; height: auto; display: block; touch-action: manipulation; user-select: none; max-height: 440px; }
+/* Pyramid: the five floors side by side, the whole thing turning next to them */
+.solver-app:has(.pyr-split) { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'more' 'board' 'msg' 'tray' 'bar' 'tip'; } .solver-app:has(.pyr-split) .tray { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.pyr-split { grid-area: board; display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: center; }
+.pyr-layers { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 14px 16px; } #pyrGrid { grid-area: board; grid-column: 1 / -1; }
+.pyr-layer-box svg { width: auto; border-radius: 12px; box-shadow: 0 6px 0 #4f8d1d, 0 12px 10px rgba(3, 60, 84, .35); } .pyr-layer-title { display: flex; justify-content: space-between; gap: 10px; margin-bottom: 5px; font-size: 15px; } .pyr-layer-title span + span { display: none; }
+#pyr3d { width: 100%; height: 360px; cursor: grab; touch-action: none; } .pyr-3d-ctrl { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 24px; font-size: 16px; } .pyr-3d-ctrl label { display: flex; align-items: center; gap: 10px; min-height: 44px; } .pyr-3d-ctrl input { width: 120px !important; height: 30px; accent-color: var(--sun); }
 
-.tray { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-top: 14px; }
-.tray.tray-16 { grid-template-columns: repeat(8, 1fr); }
-@media (max-width: 760px) { .tray, .tray.tray-16 { grid-template-columns: repeat(4, 1fr); } }
-.pc { background: #2D1F3E; border: 2px solid rgba(59,32,16,.18); border-radius: 14px; padding: 6px; cursor: pointer; aspect-ratio: 1.55; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; transition: transform .1s, border-color .12s, background .12s; }
-.pc:hover:not(.used) { border-color: var(--gold); transform: translateY(-1px); background: #3A2750; }
-.pc svg { width: 100%; height: 100%; }
-.pc .pc-lbl { position: absolute; left: 7px; top: 4px; font-size: 11px; font-weight: 700; color: #FFE8B3; opacity: .9; pointer-events: none; }
-.pc.sel { border-color: var(--gold); background: #462D61; box-shadow: 0 0 0 3px rgba(248,209,78,.35); }
-.pc.used { opacity: .42; }
-.pc.used::after { content: "✓"; position: absolute; right: 6px; top: 3px; font-size: 12px; font-weight: 900; color: #86EFAC; }
-.pc.partial { border-color: var(--gold); background: #4B3166; }
+/* A puzzle you can play: pieces.js draws case and pieces in one picture */
+.solver-app.puzzle { display: flex; flex-direction: column; max-width: 780px; margin: 0 auto; } .puzzle .solver-msg { order: -1; } .puzzle .board-wrap { padding: 0; } .puzzle .board-wrap > svg { max-height: 62vh; }
+.piece { cursor: grab; outline: none; transition: transform .22s cubic-bezier(.3, 1.4, .5, 1); } .piece.up { transition: none; cursor: grabbing; } .piece .shade { fill: rgba(3, 60, 84, .32); transition: transform .15s; } .piece.sel:not(.in) .ring { stroke: rgba(255, 255, 255, .55); } .piece:focus-visible .ring { stroke: #ffd23c; } .piece .ring { fill: transparent; stroke: transparent; stroke-width: 5; } .puzzle:has(#puzNext:not([hidden])) .b.key { display: none; } .piece.in .shade, .piece.in .ring, .piece.up .ring { display: none; }
+.won .bead { animation: hop .5s calc(var(--i) * 45ms) ease-out; } @keyframes hop { 40% { transform: translateY(-20px); } }
 
-.bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
-.bar-sep { width: 1px; height: 24px; background: var(--line); margin: 0 2px; }
-button.b, select.b, a.b { display: inline-flex; align-items: center; gap: 6px; font: 700 14.5px/1 "Fredoka", system-ui, sans-serif; border: 1px solid rgba(59,32,16,.15); border-radius: 999px; padding: 10px 16px; cursor: pointer; background: #FFF3DE; color: var(--ink); text-decoration: none; transition: background .12s, transform .08s; }
-button.b:hover, a.b:hover { background: #FFE6C2; }
-button.b:active, a.b:active { transform: translateY(1px); }
-button.b.go, a.b.go { background: var(--coral); color: #FFF8EB; border: 0; box-shadow: 0 3px 0 var(--coral-lo); padding: 11px 20px; }
-button.b.go:hover, a.b.go:hover { background: var(--coral-hi); }
-button.b.hint-btn, a.b.hint-btn { background: var(--gold); color: var(--ink); border: 0; box-shadow: 0 3px 0 #C79E1E; }
-button.b.hint-btn:hover, a.b.hint-btn:hover { background: #FFE06B; }
-button.b.green, a.b.green { background: var(--green); color: #FFF8EB; border: 0; box-shadow: 0 3px 0 var(--green-lo); }
-button.b.green:hover, a.b.green:hover { filter: brightness(1.06); }
+.after h2 { margin: 1.4em 0 .4em; font-size: 28px; line-height: 1.2; } .after h3 { margin: 1.1em 0 .2em; font-size: 20px; line-height: 1.3; } .info-box p, .info-box li { margin: 0; font: 400 17px/1.6 var(--read); color: var(--ink-soft); } .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; }
 
-#msg, .solver-msg { min-height: 28px; margin-top: 12px; font-weight: 700; color: var(--ink); font-size: 15.5px; }
-#msg.ok, .solver-msg.ok { display: inline-block; background: #E8F8EB; color: #1B6321; border: 1.5px solid #8CD597; border-radius: 12px; padding: 8px 14px; }
-#msg.err, .solver-msg.err { display: inline-block; background: #FEF2F2; color: #991B1B; border: 1.5px solid #FCA5A5; border-radius: 12px; padding: 8px 14px; }
-.post-solve-cta { display: none; margin-top: 14px; padding: 14px 16px; border-radius: 16px; background: linear-gradient(135deg, #FFFDF5 0%, #FFF1D0 100%); border: 2px solid var(--gold); align-items: center; gap: 14px; flex-wrap: wrap; text-align: left; }
-.post-solve-cta.show { display: flex; }
-.post-solve-cta img.qr { width: 56px; height: 56px; border-radius: 8px; background: #fff; padding: 3px; border: 1px solid var(--line); }
-@media (max-width: 780px) { .post-solve-cta img.qr { display: none; } }
-.solver-hint-txt { font-size: 14px; color: var(--ink-soft); margin-top: 8px; font-family: system-ui, -apple-system, sans-serif; }
-
-/* 3D Pyramid split layout */
-.pyr-split { display: grid; grid-template-columns: 1.08fr .92fr; gap: 18px; align-items: start; }
-@media (max-width: 900px) { .pyr-split { grid-template-columns: 1fr; } }
-.pyr-layers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-@media (max-width: 560px) { .pyr-layers { grid-template-columns: repeat(2, 1fr); } }
-.pyr-layer-box { background: #FFF8EB; border: 1.5px solid var(--line); border-radius: 16px; padding: 10px; text-align: center; }
-.pyr-layer-box.active-l { border-color: var(--coral); box-shadow: 0 0 0 2px rgba(223,78,34,.15); }
-.pyr-layer-title { font-size: 13px; font-weight: 700; color: var(--ink); margin-bottom: 6px; display: flex; justify-content: space-between; }
-.pyr-3d-card { background: linear-gradient(160deg, #251938 0%, #170F26 100%); border-radius: 20px; padding: 12px; color: #FFF8EB; border: 2px solid rgba(248,209,78,.45); }
-#pyr3d { width: 100%; height: 340px; border-radius: 14px; overflow: hidden; cursor: grab; touch-action: none; }
-#pyr3d:active { cursor: grabbing; }
-.pyr-3d-ctrl { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: rgba(255,255,255,.08); font-size: 13px; color: #FFE8B3; }
-.pyr-3d-ctrl input[type=range] { accent-color: var(--gold); cursor: pointer; }
-
-/* CTA & Info Sections under solver */
-.cta { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; background: #FFFFFF; border: 2px solid var(--gold); box-shadow: 0 12px 30px rgba(59,32,16,.1); border-radius: 22px; padding: 18px 20px; margin-top: 24px; color: var(--ink); }
-.cta img.ico { width: 72px; height: 72px; border-radius: 16px; }
-.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; text-align: left; }
-@media (max-width: 700px) { .cols { grid-template-columns: 1fr; } }
-.info-box { margin-top: 28px; background: #FFFFFF; border: 1px solid var(--line); border-radius: 22px; padding: 24px; text-align: left; }
-.info-box h2 { font-size: 25px; margin: 0 0 12px; color: var(--ink); }
-.info-box h3 { font-size: 18px; margin: 16px 0 4px; color: var(--coral); }
-.info-box p, .info-box li { font-family: system-ui, -apple-system, sans-serif; color: var(--ink-soft); line-height: 1.6; }
-.info-box a { color: var(--coral); font-weight: 600; }
-
-/* ==========================================================================
-   MOBILE-SPECIAL SOLVER WORKSPACE (Thumb Controls, Swipe Tabs, Max Board)
-   ========================================================================== */
-@media (max-width: 780px) {
-  .solver-main { padding: 8px 10px 28px; }
-  .solver-hero { padding: 2px 4px 6px; }
-  .solver-hero .hero-pill, .solver-hero .lead, .solver-hint-txt, .cta, .info-box { display: none !important; }
-  .solver-hero h1 { font-size: 20px; margin: 2px 0 6px; }
-
-  /* Single-row horizontal swipeable solver tabs rail */
-  .solver-tabs {
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    overflow-x: auto;
-    gap: 7px;
-    padding: 2px 2px 8px;
-    margin: 0 0 10px;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-    scroll-snap-type: x proximity;
-  }
-  .solver-tabs::-webkit-scrollbar { display: none; }
-  .solver-tab { flex: 0 0 auto; white-space: nowrap; scroll-snap-align: center; padding: 8px 13px; font-size: 13px; }
-
-  /* Edge-to-edge cozy solver card maximizing SVG board size */
-  .solver-app { padding: 12px 10px; border-radius: 20px; }
-  .solver-toolbar { gap: 8px; margin-bottom: 10px; }
-  .seg { width: 100%; justify-content: center; }
-  .seg button { flex: 1; padding: 9px 10px; font-size: 13px; min-height: 38px; }
-  .solver-toolbar > div:last-child { width: 100%; justify-content: space-between; }
-  .solver-toolbar select.b { flex: 1; min-width: 0; font-size: 13px; padding: 9px 12px; }
-
-  /* Crisp tactile piece tray */
-  .tray { gap: 6px; margin-top: 10px; }
-  .pc { border-radius: 12px; padding: 5px; min-height: 52px; }
-  .pc:active { transform: scale(.93); }
-  .pc .pc-lbl { font-size: 10px; left: 5px; top: 3px; }
-
-  /* Thumb-Engineered 2-Column Control Grid with prominent full-width Solve */
-  .bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-  .bar .bar-sep { display: none; }
-  .bar button.b, .bar select.b, .bar a.b { justify-content: center; width: 100%; min-height: 44px; padding: 10px 8px; font-size: 13.5px; text-align: center; }
-  .bar button.b.go, .bar a.b.go { grid-column: 1 / -1; min-height: 48px; font-size: 16px; box-shadow: 0 4px 0 var(--coral-lo); }
-  .bar button.b.go:active { transform: translateY(2px); }
-
-  /* 3D Pyramid mobile ergonomics */
-  .pyr-split { gap: 12px; }
-  .pyr-layers { gap: 7px; }
-  .pyr-layer-box { padding: 7px; border-radius: 13px; }
-  .pyr-3d-card { padding: 10px; border-radius: 18px; }
-  #pyr3d { height: 280px; }
-  .pyr-3d-ctrl { flex-direction: column; align-items: stretch; gap: 10px; }
-  .pyr-3d-ctrl label { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; }
-  .pyr-3d-ctrl input[type=range] { flex: 1; height: 28px; }
-
-  .solver-hint-txt { font-size: 12.5px; line-height: 1.45; }
-  .cta { padding: 14px; border-radius: 18px; gap: 12px; }
-  .cta img.ico { width: 54px; height: 54px; border-radius: 13px; }
-  .info-box { padding: 16px; border-radius: 18px; margin-top: 18px; }
-  .info-box h2 { font-size: 21px; }
+@media (max-width: 820px) {
+  .solver-main { padding: 0 12px 6px; } .lake .solver-hero h1 { font-size: 22px; margin: 0 0 2px; } .solver-hero .lead { display: none; } .solver-tabs { margin: 0 -12px 6px; padding: 0 12px; justify-content: flex-start; } .solver-tab { font-size: 16px; }
+  .solver-app { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'board' 'msg' 'tray' 'bar' 'more' 'tip'; gap: 9px; } .board-svg { max-height: none; }
+  .tray { grid-template-columns: repeat(6, minmax(0, 1fr)); } .tray.tray-16 { grid-template-columns: repeat(6, minmax(0, 1fr)); } .solver-app:has(.pyr-split) .tray { grid-template-columns: repeat(6, minmax(0, 1fr)); } .pc { aspect-ratio: 1.05; padding: 10px 1px 1px; border-radius: 13px; } .pc-lbl { left: 4px; top: 0; font-size: 12.5px; }
+  .bar { gap: 0 10px; } .puzzle .board-wrap > svg { max-height: none; } #rot, #flip, #hint, .bar .b.go { flex: 1 1 0; padding: 10px 4px; } .bar .b.key { flex: 1 1 40%; padding: 10px 8px; }
+  .pyr-split { grid-template-columns: minmax(0, 1fr); gap: 8px; } .pyr-layers { gap: 12px 14px; } #pyr3d { height: 270px; } .cols { grid-template-columns: 1fr; }
 }
+@media (max-height: 520px) and (orientation: landscape) { .board-svg { max-height: 66vh; } .solver-app { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-areas: 'board tray' 'msg tray' 'bar bar' 'more more' 'tip tip'; } .tray { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

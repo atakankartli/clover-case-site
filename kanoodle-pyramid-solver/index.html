@@ -49,31 +49,30 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="../noodle-pop/site-theme.css?v=7">
-<link rel="stylesheet" href="../noodle-pop/np-daily-embed.css">
-<link rel="stylesheet" href="../solvers/solver-ui.css">
+<link rel="stylesheet" href="../noodle-pop/site-theme.css?v=8">
+<link rel="stylesheet" href="../noodle-pop/np-daily-embed.css?v=2">
+<link rel="stylesheet" href="../solvers/solver-ui.css?v=2">
 <script src="../analytics.js" defer></script>
 </head>
 <body>
 
+<div class="lake">
 <header class="topbar">
   <div class="topbar-in">
     <a class="topbar-brand" href="../"><img src="../noodle-pop/img/noodle-pop-logo.webp" alt="Noodle Pop" width="110" height="65"></a>
-    <nav class="topbar-nav">
-      <a href="#play" data-np-open data-base="../noodle-pop/">Play Free</a>
-      <a href="../kanoodle-solver/">2D Solver</a>
-      <a class="hide-sm active" href="../kanoodle-pyramid-solver/">3D Pyramid</a>
-      <a class="hide-sm" href="../puzzles/">Puzzles</a>
+    <nav class="topbar-nav" aria-label="Main">
+      <a href="../kanoodle-solver/">Solver</a>
+      <a class="hide-sm active" href="../kanoodle-pyramid-solver/">Pyramid</a>
+      <a href="../puzzles/">Puzzles</a>
       <a class="hide-sm" href="../kanoodle-pieces/">Pieces</a>
-      <a class="hide-sm" href="../blog/">Guides</a>
-      <a class="topbar-cta" href="https://apps.apple.com/app/id6840720813">Get the App</a>
+      <a href="../blog/">Guides</a>
+      <a class="topbar-cta" href="https://apps.apple.com/app/id6840720813">Get the app</a>
     </nav>
   </div>
 </header>
 
 <main class="solver-main">
   <div class="solver-hero">
-    <div class="hero-pill">5-LAYER CANNONBALL PYRAMID · 55 SPHERES · INTERACTIVE 3D</div>
     <h1>Kanoodle 3D Pyramid Solver</h1>
     <p class="lead">Enter starting balls across Layers 1–5 (flat or tilted 45° diagonally), then <b>Solve</b> in milliseconds and spin the 3D pyramid or step bottom-up piece by piece.</p>
   </div>
@@ -90,13 +89,13 @@
   <div class="solver-app">
     <div class="solver-toolbar">
       <div class="seg" role="group" aria-label="Input mode">
-        <button type="button" id="modePaint" class="active">Paint Bead (Easy)</button>
-        <button type="button" id="modePlace">Place Piece</button>
+        <button type="button" id="modePaint" class="active">Paint beads</button>
+        <button type="button" id="modePlace">Place pieces</button>
       </div>
       <div class="seg" id="planeSeg" role="group" aria-label="3D placement plane">
         <button type="button" data-plane="0" class="active" title="Flat horizontal layer">Flat</button>
-        <button type="button" data-plane="1" title="Tilted 45° along X=Y diagonal">Diagonal ↗</button>
-        <button type="button" data-plane="2" title="Tilted 45° along X=-Y diagonal">Diag ↖</button>
+        <button type="button" data-plane="1" title="Tilted 45° along X=Y diagonal">Diagonal</button>
+        <button type="button" data-plane="2" title="Tilted 45° along X=-Y diagonal">Diagonal 2</button>
       </div>
     </div>
 
@@ -116,47 +115,32 @@
     <div class="tray" id="tray"></div>
 
     <div class="bar">
-      <button class="b" id="rot" type="button" title="Rotate (R)">⟳ Rotate</button>
-      <button class="b" id="flip" type="button" title="Flip (F)">⇋ Flip</button>
-      <button class="b" id="planeBtn" type="button" title="Cycle Plane (T)">⬔ Plane (T)</button>
-      <button class="b hint-btn" id="hint" type="button">💡 Bottom-Up Hint</button>
-      <button class="b go" id="solve" type="button">▶ Solve 3D Pyramid</button>
-      <button class="b" id="nextsol" type="button">↻ Next Solution</button>
-      <button class="b" id="check" type="button">✓ Check</button>
-      <button class="b" id="clearsol" type="button">Clear Solution</button>
-      <button class="b" id="reset" type="button">Empty Pyramid</button>
+      <button class="b" id="rot" type="button" title="Rotate (R)">Rotate</button>
+      <button class="b" id="flip" type="button" title="Flip (F)">Flip</button>
+      <button class="b" id="planeBtn" type="button" title="Cycle Plane (T)">Tilt</button>
+      <button class="b hint-btn" id="hint" type="button">Hint</button>
+      <button class="b go" id="solve" type="button">Solve</button><span class="break"></span>
+      <button class="b" id="nextsol" type="button">Next solution</button>
+      <button class="b" id="check" type="button">Check</button>
+      <button class="b" id="clearsol" type="button">Clear solution</button>
+      <button class="b" id="reset" type="button">Empty pyramid</button>
       <select class="b" id="diff" aria-label="Pyramid puzzle difficulty">
         <option value="5">Easy (5 given)</option>
         <option value="3" selected>Medium (3 given)</option>
         <option value="2">Hard (2 given)</option>
         <option value="1">Expert (1 given)</option>
       </select>
-      <button class="b green" id="newp" type="button">New 3D Puzzle</button>
+      <button class="b green" id="newp" type="button">New puzzle</button>
     </div>
     <div id="msg" class="solver-msg" role="status"></div>
-    <div class="post-solve-cta" id="postSolveCta">
-      <img src="../noodle-pop/img/icon.png" alt="Noodle Pop" width="52" height="52" style="border-radius:13px;flex-shrink:0">
-      <div style="flex:1;min-width:200px">
-        <strong style="font-size:16px;color:var(--ink)">Solved! Ready for 290+ Offline 3D Levels on iPhone?</strong><br>
-        <span style="font-size:13.5px;color:var(--ink-soft);font-family:system-ui,-apple-system,sans-serif">Play Classic, Heart, Hexagon, Triangle &amp; Tippy Boat in <b>Noodle Pop</b> — 100% ad-free.</span>
-      </div>
-      <a class="btn-play" style="padding:10px 18px;font-size:15px" href="https://apps.apple.com/app/id6840720813">Get Free on iOS →</a>
-      <img class="qr" src="../noodle-pop/img/app-store-qr.svg" alt="Scan to download Noodle Pop on iPhone" width="56" height="56">
-    </div>
-    <div class="solver-hint-txt">Tip: In <b>Paint Bead</b> mode, pick a piece color from the tray and tap holes across Layers 1–5 (works seamlessly for diagonal 3D pieces!). Drag the 3D view to rotate, or use <b>Explode layers</b> + <b>Build step</b> to stack your real set.</div>
+    <div class="solver-hint-txt">Tip: In <b>Paint beads</b> mode, pick a piece color from the tray and tap holes across Layers 1–5 (works seamlessly for diagonal 3D pieces!). Drag the 3D view to rotate, or use <b>Explode layers</b> + <b>Build step</b> to stack your real set.</div>
   </div>
+</main>
+</div>
 
-  <div class="cta">
-    <img class="ico" src="../noodle-pop/img/icon.png" alt="Noodle Pop app icon" width="72" height="72">
-    <div style="flex:1;min-width:220px">
-      <b>Love 3D Bead Puzzles? Try Noodle Pop Free &amp; 100% Ad-Free on iPhone</b><br>
-      290+ glossy 3D levels across 4 shapes (Classic, Heart, Hexagon &amp; Triangle), Tippy Boat physics balance levels, Daily Puzzle with Game Center leaderboard, and zero forced ads.<br>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px">
-        <a href="https://apps.apple.com/app/id6840720813" aria-label="Download Noodle Pop on the App Store"><img src="../noodle-pop/img/app-store-badge.svg" alt="Download on the App Store" width="160" height="50" style="width:160px;height:auto;border-radius:0"></a>
-        <button class="btn-play" style="padding:11px 22px;font-size:16px" type="button" data-np-open data-base="../noodle-pop/">Play Level 1 &#9654;</button>
-      </div>
-    </div>
-  </div>
+<div class="solver-main after">
+
+  <div class="cta"><a class="app" href="https://apps.apple.com/app/id6840720813"><img src="../home/art/icon.webp" alt="" width="52" height="52"><span><small>Free on iPhone</small><b>Get Noodle Pop</b></span></a><button class="key" type="button" data-np-open data-base="../noodle-pop/">Play a level here</button><img class="qr" src="../noodle-pop/img/app-store-qr.svg" alt="Scan with your phone to get Noodle Pop" width="104" height="104" loading="lazy"></div>
 
   <section class="info-box">
     <h2>How the 3D Kanoodle Pyramid Works</h2>
@@ -185,10 +169,10 @@
       <p>Kanoodle is a registered trademark of Educational Insights. Noodle Pop and kanoodlegame.app are independent and not affiliated with Educational Insights.</p>
     </footer>
   </div>
-</main>
+</div>
 
 <script src="../noodle-pop/play/three.min.js"></script>
-<script src="../solvers/solver-core.js"></script>
+<script src="../solvers/solver-core.js?v=2"></script>
 <script>
 (() => {
 const C = window.KanoodleCore;
@@ -385,13 +369,13 @@ function renderLayers() {
     const S = 34, W = dim * S;
     const s = C.el('svg', { viewBox: `0 0 ${W} ${W}`, style: `width:100%;max-width:${Math.max(58, dim * 34)}px;height:auto;display:block;margin:0 auto;touch-action:manipulation` });
     s.append(defs.cloneNode(true));
-    s.append(C.el('rect', { x: 0, y: 0, width: W, height: W, rx: 10, fill: '#244A22' }));
+    s.append(C.el('rect', { x: 0, y: 0, width: W, height: W, rx: 10, fill: '#86cf3c' }));
 
     for (let j = 0; j < dim; j++) {
       for (let i = 0; i < dim; i++) {
         const idx = POS_MAP[`${2 * i + z},${2 * j + z},${z}`];
         const cx = (i + 0.5) * S, cy = (j + 0.5) * S;
-        s.append(C.el('circle', { cx, cy, r: S * 0.36, fill: '#173416', stroke: '#0F240E', 'stroke-width': 1.5 }));
+        s.append(C.el('circle', { cx, cy, r: S * 0.36, fill: '#4c931a', stroke: '#6fb32c', 'stroke-width': 1.5 }));
         const owner = board[idx];
         if (owner >= 0) {
           s.append(C.el('circle', { cx, cy, r: S * 0.42, fill: `url(#kg${owner})`, opacity: painted[owner] ? 0.92 : 1 }));
@@ -429,11 +413,7 @@ function renderTray() {
     lbl.textContent = pCount && !isPlaced ? `${p.id} (${pCount}/${p.cells.length})` : p.id;
     d.append(lbl);
     const cells = (i === sel && cur && inputMode === 'place') ? cur : ORI[i][0];
-    const w = Math.max(...cells.map(c => c[0])) + 1, h = Math.max(...cells.map(c => c[1])) + 1;
-    const s = C.el('svg', { viewBox: `-6 -6 ${4 * 24 + 12} ${4 * 24 + 12}` });
-    s.append(defs.cloneNode(true));
-    C.drawPieceInto(s, POOL, i, cells, 24, (4 - w) * 12, (4 - h) * 12, 1);
-    d.append(s);
+    d.append(C.pieceIcon(POOL, i, cells));
     d.onclick = () => {
       if (busy) return;
       if (isPlaced) { unplace(i); sel = i; cur = ORI[i][0]; renderAll(); return; }
@@ -543,8 +523,8 @@ if (window.THREE) {
   renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
   renderer.setSize(stage3d.clientWidth, stage3d.clientHeight);
   stage3d.appendChild(renderer.domElement);
-  scene.add(new THREE.AmbientLight(0xffffff, 0.72));
-  const dl1 = new THREE.DirectionalLight(0xfff5e0, 0.9); dl1.position.set(5, 9, 6); scene.add(dl1);
+  scene.add(new THREE.AmbientLight(0xffffff, 1.05));
+  const dl1 = new THREE.DirectionalLight(0xfff5e0, 1.25); dl1.position.set(5, 9, 6); scene.add(dl1);
   const dl2 = new THREE.DirectionalLight(0x90b8ff, 0.35); dl2.position.set(-6, -3, -5); scene.add(dl2);
   rootGrp = new THREE.Group();
   scene.add(rootGrp);
@@ -582,7 +562,7 @@ if (window.THREE) {
 const sphereGeo = window.THREE ? new THREE.SphereGeometry(0.45, 24, 18) : null;
 const ghostGeo = window.THREE ? new THREE.SphereGeometry(0.32, 14, 10) : null;
 const cylGeo = window.THREE ? new THREE.CylinderGeometry(0.17, 0.17, 1, 12) : null;
-const ghostMat = window.THREE ? new THREE.MeshStandardMaterial({ color: 0x3b2a58, transparent: true, opacity: 0.25, roughness: 0.7 }) : null;
+const ghostMat = window.THREE ? new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.3, roughness: 0.7 }) : null;
 const pieceMats = window.THREE ? POOL.map(p => new THREE.MeshStandardMaterial({ color: p.color, roughness: 0.22, metalness: 0.06 })) : [];
 
 function orderedPiecesBottomUp() {
@@ -793,6 +773,6 @@ document.getElementById('newp').onclick = async () => {
 renderAll();
 })();
 </script>
-<script src="../noodle-pop/play-modal.js" defer></script>
+<script src="../noodle-pop/play-modal.js?v=2" defer></script>
 </body>
 </html>

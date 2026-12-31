@@ -202,5 +202,49 @@ window.KanoodleCore = (() => {
     });
   }
 
-  return { PIECES, EXTRA, ALL_PIECES, norm, rot, flp, orients, el, shade, makeDefs, drawPieceInto, matchPainted2D, run2DSolver };
+  /** The green case: its shadow, its side, its top, its holes. hole(x, y) says where there is one. */
+  function drawCase(g, W, H, S, top, hole, whole) {
+    const layers = [['rgba(3,60,84,.28)', 15], ['#4f8d1d', 7], ['#86cf3c', 0]];
+    for (const [fill, dy] of layers) {
+      if (whole) { g.append(el('rect', { y: dy, width: W * S, height: H * S + 2 * top, rx: S * .42, fill: dy ? fill : '#a2e057' })); if (!dy) g.append(el('rect', { x: 6, y: 6, width: W * S - 12, height: H * S + 2 * top - 12, rx: S * .33, fill })); continue; }
+      const b = el('g', { fill, transform: `translate(0 ${dy})` }), r = S * .53; g.append(b);
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (hole(x, y)) {
+        const cx = (x + .5) * S, cy = (y + .5) * S + top, right = x + 1 < W && hole(x + 1, y), down = y + 1 < H && hole(x, y + 1);
+        b.append(el('circle', { cx, cy, r })); if (right) b.append(el('rect', { x: cx, y: cy - r, width: S, height: 2 * r })); if (down) b.append(el('rect', { x: cx - r, y: cy, width: 2 * r, height: S }));
+      }
+    }
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (hole(x, y)) g.append(el('circle', { cx: (x + .5) * S, cy: (y + .5) * S + top, r: S * .36, fill: '#4c931a', stroke: '#6fb32c', 'stroke-width': 1.5 }));
+  }
+  function pieceIcon(pool, i, cells) {
+    const w = Math.max(...cells.map(c => c[0])) + 1, h = Math.max(...cells.map(c => c[1])) + 1, W = Math.max(4, w), H = Math.max(3, h);
+    const s = el('svg', { viewBox: `0 0 ${W * 24} ${H * 24}` }); s.append(makeDefs(pool)); drawPieceInto(s, pool, i, cells, 24, (W - w) * 12, (H - h) * 12, 1); return s;
+  }
+
+  /** Drag a piece out of the tray onto the board. api: S and top in the board's own units, take(i) gives the cells or nothing, over(x, y) shows where it lands, drop(ok). */
+  function dragTray(tray, svg, api) {
+    let d = null;
+    tray.addEventListener('pointerdown', e => { const pc = e.target.closest('.pc'); if (pc && !e.button) d = { pc, i: [...tray.children].indexOf(pc), id: e.pointerId, x: e.clientX, y: e.clientY, up: e.pointerType === 'touch' ? 58 : 0 }; });
+    addEventListener('pointermove', e => {
+      if (!d || e.pointerId !== d.id) return;
+      const m = svg.getScreenCTM(), s = api.S * m.a;
+      if (!d.fly) {
+        if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 7) return;
+        d.cells = api.take(d.i); if (!d.cells) { d = null; return; }
+        d.w = Math.max(...d.cells.map(c => c[0])) + 1; d.h = Math.max(...d.cells.map(c => c[1])) + 1;
+        d.fly = el('svg', { class: 'flying', width: d.w * s, height: d.h * s }); d.fly.append(makeDefs(api.pool)); drawPieceInto(d.fly, api.pool, d.i, d.cells, s, 0, 0, 1); document.body.append(d.fly); tray.querySelectorAll('.sel').forEach(n => n.classList.remove('sel')); d.pc.classList.add('lifted');
+      }
+      const cx = e.clientX, cy = e.clientY - d.up;
+      d.fly.style.transform = `translate(${cx - d.w * s / 2}px,${cy - d.h * s / 2}px)`;
+      const x = Math.round((cx - m.e) / s - d.w / 2), y = Math.round((cy - m.f - api.top * m.a) / s - d.h / 2), [ax, ay] = d.cells[0];
+      if (x !== d.cx || y !== d.cy) { d.cx = x; d.cy = y; const near = x > -d.w && y > -d.h && x < api.W() && y < api.H(); api.over(near ? [x + ax, y + ay] : null); }
+    });
+    const end = e => {
+      if (!d || e.pointerId !== d.id) return; const { fly, pc } = d; d = null; if (!fly) return;
+      fly.remove(); pc.classList.remove('lifted'); addEventListener('click', stop, true); setTimeout(() => removeEventListener('click', stop, true)); api.drop(e.type === 'pointerup');
+    };
+    const stop = e => { e.stopPropagation(); e.preventDefault(); };
+    addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  }
+
+  return { dragTray, drawCase, pieceIcon, PIECES, EXTRA, ALL_PIECES, norm, rot, flp, orients, el, shade, makeDefs, drawPieceInto, matchPainted2D, run2DSolver };
 })();

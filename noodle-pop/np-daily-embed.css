@@ -10,20 +10,18 @@
 
 /* Fullscreen modal overlay */
 .np-modal { position: fixed; inset: 0; z-index: 9999; display: none; align-items: center; justify-content: center;
-  background: rgba(12, 8, 18, .88); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
+  background: rgba(3, 60, 84, .8); backdrop-filter: blur(5px); -webkit-backdrop-filter: blur(5px); }
 .np-modal.open { display: flex; animation: npModalIn .2s ease; }
 @keyframes npModalIn { from { opacity: 0; } to { opacity: 1; } }
 
 .np-modal-stage { position: relative; height: 100vh; height: 100dvh; width: min(100vw, calc(100dvh * 752 / 1344));
-  background: #231538; box-shadow: 0 0 80px rgba(0,0,0,.85); overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  background: #25adc6; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .np-modal-stage iframe { width: 100%; height: 100%; border: 0; display: block; }
 
 .np-modal-splash { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 28px; width: 100%; height: 100%;
-  background: radial-gradient(80% 60% at 50% 42%, #3C2263 0%, #201233 70%, #160B24 100%); }
+  background: #25adc6 url(../home/art/water.webp) 0 0 / 480px; }
 .np-modal-splash img { width: min(78%, 310px); height: auto; filter: drop-shadow(0 18px 28px rgba(0,0,0,.55)); }
-.np-modal-play { border: 0; cursor: pointer; background: linear-gradient(180deg, #FF7B47, #E04B1B); color: #FFF8F0;
-  padding: 16px 46px; border-radius: 999px; font: 900 24px/1 system-ui, -apple-system, sans-serif; letter-spacing: .04em;
-  box-shadow: 0 6px 0 #9E2E0B, 0 14px 28px rgba(0,0,0,.5); transition: transform .1s ease; }
+.np-modal-play { border: 0; cursor: pointer; background: #ffd23c; color: #3b2010; padding: 17px 52px; border-radius: 21px; font: 600 28px/1 Fredoka, system-ui, sans-serif; box-shadow: 0 6px 0 #c7871a; transition: transform .1s ease; }
 .np-modal-play:hover { transform: scale(1.04); }
 .np-modal-play:active { transform: translateY(3px); }
 
@@ -41,5 +39,5 @@
 @media (max-width: 640px) {
   .np-modal-stage { width: 100vw; height: 100dvh; }
   .np-modal-badge { display: none; }
-  .np-modal-mob-ios { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; color: #FFE8B3; text-decoration: none; font: 700 14px/1 "Fredoka", system-ui, sans-serif; background: rgba(255,255,255,.12); border: 1.5px solid rgba(248,209,78,.5); padding: 11px 18px; border-radius: 999px; }
+  .np-modal-mob-ios { display: block; padding: 12px; color: #3b2010; font: 600 18px/1.3 Fredoka, system-ui, sans-serif; text-underline-offset: 5px; }
 }

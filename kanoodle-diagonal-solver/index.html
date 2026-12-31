@@ -40,30 +40,29 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="../noodle-pop/site-theme.css?v=7">
-<link rel="stylesheet" href="../noodle-pop/np-daily-embed.css">
-<link rel="stylesheet" href="../solvers/solver-ui.css">
+<link rel="stylesheet" href="../noodle-pop/site-theme.css?v=8">
+<link rel="stylesheet" href="../noodle-pop/np-daily-embed.css?v=2">
+<link rel="stylesheet" href="../solvers/solver-ui.css?v=2">
 <script src="../analytics.js" defer></script>
 </head>
 <body>
+<div class="lake">
 <header class="topbar">
   <div class="topbar-in">
     <a class="topbar-brand" href="../"><img src="../noodle-pop/img/noodle-pop-logo.webp" alt="Noodle Pop" width="110" height="65"></a>
-    <nav class="topbar-nav">
-      <a href="#play" data-np-open data-base="../noodle-pop/">Play Free</a>
-      <a class="active" href="../kanoodle-solver/">2D Solver</a>
-      <a class="hide-sm" href="../kanoodle-pyramid-solver/">3D Pyramid</a>
-      <a class="hide-sm" href="../puzzles/">Puzzles</a>
+    <nav class="topbar-nav" aria-label="Main">
+      <a class="active" href="../kanoodle-solver/">Solver</a>
+      <a class="hide-sm" href="../kanoodle-pyramid-solver/">Pyramid</a>
+      <a href="../puzzles/">Puzzles</a>
       <a class="hide-sm" href="../kanoodle-pieces/">Pieces</a>
-      <a class="hide-sm" href="../blog/">Guides</a>
-      <a class="topbar-cta" href="https://apps.apple.com/app/id6840720813">Get the App</a>
+      <a href="../blog/">Guides</a>
+      <a class="topbar-cta" href="https://apps.apple.com/app/id6840720813">Get the app</a>
     </nav>
   </div>
 </header>
 
 <main class="solver-main">
   <div class="solver-hero">
-    <div class="hero-pill">45° DIAGONAL GRID · IQ PUZZLER PRO &amp; EXTREME</div>
     <h1>Kanoodle 45° Diagonal &amp; Diamond Solver</h1>
     <p class="lead">Built for the staggered diagonal 55-ball tray (IQ Puzzler Pro lid &amp; Kanoodle Extreme diagonal challenges) plus a 41-ball Diamond Jewel board.</p>
   </div>
@@ -80,11 +79,11 @@
   <div class="solver-app">
     <div class="solver-toolbar">
       <div class="seg" role="group" aria-label="Input mode">
-        <button type="button" id="modePlace" class="active">Place Piece</button>
-        <button type="button" id="modePaint">Paint Bead</button>
+        <button type="button" id="modePlace" class="active">Place pieces</button>
+        <button type="button" id="modePaint">Paint beads</button>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-        <label style="font-size:14px;font-weight:700;color:var(--ink-soft)">Board:
+        <label style="">Board:
           <select class="b" id="shapeSel" aria-label="Select diagonal board">
             <option value="diag55">Diagonal 55-Ball Tray (IQ Puzzler Pro / Extreme)</option>
             <option value="diamond41">Diamond Jewel (41 holes)</option>
@@ -100,45 +99,30 @@
     <div class="tray tray-16" id="tray"></div>
 
     <div class="bar">
-      <button class="b" id="rot" type="button" title="Rotate (R)">⟳ Rotate</button>
-      <button class="b" id="flip" type="button" title="Flip (F)">⇋ Flip</button>
-      <button class="b hint-btn" id="hint" type="button">💡 1-Piece Hint</button>
-      <button class="b go" id="solve" type="button">▶ Solve</button>
-      <button class="b" id="nextsol" type="button">↻ Next Solution</button>
-      <button class="b" id="clearsol" type="button">Clear Solution</button>
-      <button class="b" id="reset" type="button">Empty Board</button>
+      <button class="b" id="rot" type="button" title="Rotate (R)">Rotate</button>
+      <button class="b" id="flip" type="button" title="Flip (F)">Flip</button>
+      <button class="b hint-btn" id="hint" type="button">Hint</button>
+      <button class="b go" id="solve" type="button">Solve</button><span class="break"></span>
+      <button class="b" id="nextsol" type="button">Next solution</button>
+      <button class="b" id="clearsol" type="button">Clear solution</button>
+      <button class="b" id="reset" type="button">Empty board</button>
       <select class="b" id="diff" aria-label="Starting pieces">
         <option value="5">Easy (5 given)</option>
         <option value="3" selected>Medium (3 given)</option>
         <option value="2">Hard (2 given)</option>
         <option value="1">Expert (1 given)</option>
       </select>
-      <button class="b green" id="newp" type="button">New Puzzle</button>
+      <button class="b green" id="newp" type="button">New puzzle</button>
     </div>
     <div id="msg" class="solver-msg" role="status"></div>
-    <div class="post-solve-cta" id="postSolveCta">
-      <img src="../noodle-pop/img/icon.png" alt="Noodle Pop" width="52" height="52" style="border-radius:13px;flex-shrink:0">
-      <div style="flex:1;min-width:200px">
-        <strong style="font-size:16px;color:var(--ink)">Solved! Ready for 290+ Offline 3D Levels on iPhone?</strong><br>
-        <span style="font-size:13.5px;color:var(--ink-soft);font-family:system-ui,-apple-system,sans-serif">Play Classic, Heart, Hexagon, Triangle &amp; Tippy Boat in <b>Noodle Pop</b> — 100% ad-free.</span>
-      </div>
-      <a class="btn-play" style="padding:10px 18px;font-size:15px" href="https://apps.apple.com/app/id6840720813">Get Free on iOS →</a>
-      <img class="qr" src="../noodle-pop/img/app-store-qr.svg" alt="Scan to download Noodle Pop on iPhone" width="56" height="56">
-    </div>
-    <div class="solver-hint-txt">Tip: Tilt your physical diagonal tray 45° to line up the grid rows, or use <b>Paint Bead</b> mode to copy each starting bead directly.</div>
+    <div class="solver-hint-txt">Drag a piece onto the case, or choose it and touch a hole. Touch a chosen piece again to turn it. On a keyboard, R turns and F flips. Paint beads copies a booklet card one bead at a time.</div>
   </div>
+</main>
+</div>
 
-  <div class="cta">
-    <img class="ico" src="../noodle-pop/img/icon.png" alt="Noodle Pop" width="72" height="72">
-    <div style="flex:1;min-width:220px">
-      <b>Want 290+ 3D Levels &amp; 4 Board Shapes on iPhone — Zero Ads?</b><br>
-      Download <b>Noodle Pop</b> free on the App Store for Classic, Heart, Hexagon &amp; Triangle 3D puzzles, Tippy Boat, Daily Puzzle &amp; offline play.<br>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px">
-        <a href="https://apps.apple.com/app/id6840720813"><img src="../noodle-pop/img/app-store-badge.svg" alt="Download on the App Store" width="160" height="50" style="width:160px;height:auto"></a>
-        <button class="btn-play" style="padding:11px 22px;font-size:16px" type="button" data-np-open data-base="../noodle-pop/">Play Level 1 &#9654;</button>
-      </div>
-    </div>
-  </div>
+<div class="solver-main after">
+
+  <div class="cta"><a class="app" href="https://apps.apple.com/app/id6840720813"><img src="../home/art/icon.webp" alt="" width="52" height="52"><span><small>Free on iPhone</small><b>Get Noodle Pop</b></span></a><button class="key" type="button" data-np-open data-base="../noodle-pop/">Play a level here</button><img class="qr" src="../noodle-pop/img/app-store-qr.svg" alt="Scan with your phone to get Noodle Pop" width="104" height="104" loading="lazy"></div>
 
   <div class="bottom-wrap" style="padding-top:28px">
     <div class="pill-links">
@@ -152,10 +136,10 @@
       <p>Kanoodle is a trademark of Educational Insights. IQ Puzzler Pro is a trademark of SmartGames. Noodle Pop and kanoodlegame.app are independent.</p>
     </footer>
   </div>
-</main>
+</div>
 
-<script src="../solvers/solver-core.js"></script>
-<script src="../solvers/shaped-solver.js"></script>
+<script src="../solvers/solver-core.js?v=2"></script>
+<script src="../solvers/shaped-solver.js?v=2"></script>
 <script>
 window.initShapedSolver({
   defaultShape: 'diag55',
@@ -192,6 +176,6 @@ window.initShapedSolver({
   }
 });
 </script>
-<script src="../noodle-pop/play-modal.js" defer></script>
+<script src="../noodle-pop/play-modal.js?v=2" defer></script>
 </body>
 </html>

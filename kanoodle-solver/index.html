@@ -60,33 +60,32 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="../noodle-pop/site-theme.css?v=7">
-<link rel="stylesheet" href="../noodle-pop/np-daily-embed.css">
-<link rel="stylesheet" href="../solvers/solver-ui.css">
+<link rel="stylesheet" href="../noodle-pop/site-theme.css?v=8">
+<link rel="stylesheet" href="../noodle-pop/np-daily-embed.css?v=2">
+<link rel="stylesheet" href="../solvers/solver-ui.css?v=2">
 <script src="../analytics.js" defer></script>
 </head>
 <body>
 
+<div class="lake">
 <header class="topbar">
   <div class="topbar-in">
     <a class="topbar-brand" href="../"><img src="../noodle-pop/img/noodle-pop-logo.webp" alt="Noodle Pop" width="110" height="65"></a>
-    <nav class="topbar-nav">
-      <a href="#play" data-np-open data-base="../noodle-pop/">Play Free</a>
-      <a class="active" href="../kanoodle-solver/">2D Solver</a>
-      <a class="hide-sm" href="../kanoodle-pyramid-solver/">3D Pyramid</a>
-      <a class="hide-sm" href="../puzzles/">Puzzles</a>
+    <nav class="topbar-nav" aria-label="Main">
+      <a class="active" href="../kanoodle-solver/">Solver</a>
+      <a class="hide-sm" href="../kanoodle-pyramid-solver/">Pyramid</a>
+      <a href="../puzzles/">Puzzles</a>
       <a class="hide-sm" href="../kanoodle-pieces/">Pieces</a>
-      <a class="hide-sm" href="../blog/">Guides</a>
-      <a class="topbar-cta" href="https://apps.apple.com/app/id6840720813">Get the App</a>
+      <a href="../blog/">Guides</a>
+      <a class="topbar-cta" href="https://apps.apple.com/app/id6840720813">Get the app</a>
     </nav>
   </div>
 </header>
 
 <main class="solver-main">
   <div class="solver-hero">
-    <div class="hero-pill">FREE ONLINE KANOODLE SOLVERS · NO DOWNLOAD</div>
     <h1>Kanoodle 2D Solver &amp; Online Board</h1>
-    <p class="lead">Stuck on a 2D 11×5 booklet challenge? Place or paint your starting pieces, then <b>Solve</b> in milliseconds, grab a spoiler-free <b>1-Piece Hint</b>, or deal a <b>New Puzzle</b>.</p>
+    <p class="lead">Stuck on a 2D 11×5 booklet challenge? Place or paint your starting pieces, then <b>Solve</b> in milliseconds, grab a spoiler-free <b>Hint</b>, or deal a <b>New puzzle</b>.</p>
   </div>
 
   <nav class="solver-tabs" aria-label="Kanoodle solver types">
@@ -101,8 +100,8 @@
   <div class="solver-app">
     <div class="solver-toolbar">
       <div class="seg" role="group" aria-label="Input mode">
-        <button type="button" id="modePlace" class="active">Place Piece</button>
-        <button type="button" id="modePaint">Paint Bead</button>
+        <button type="button" id="modePlace" class="active">Place pieces</button>
+        <button type="button" id="modePaint">Paint beads</button>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
         <select class="b" id="preset" aria-label="Sample booklet presets">
@@ -112,7 +111,7 @@
           <option value="hard1">Sample Hard #1 (2 given)</option>
           <option value="exp1">Sample Expert #1 (1 given)</option>
         </select>
-        <button class="b" id="share" type="button" title="Copy board link">🔗 Share</button>
+        <button class="b" id="share" type="button" title="Copy board link">Copy link</button>
       </div>
     </div>
 
@@ -123,61 +122,46 @@
     <div class="tray" id="tray"></div>
 
     <div class="bar">
-      <button class="b" id="rot" type="button" title="Rotate (R)">⟳ Rotate</button>
-      <button class="b" id="flip" type="button" title="Flip (F)">⇋ Flip</button>
-      <button class="b hint-btn" id="hint" type="button">💡 1-Piece Hint</button>
-      <button class="b go" id="solve" type="button">▶ Solve</button>
-      <button class="b" id="nextsol" type="button">↻ Next Solution</button>
-      <button class="b" id="check" type="button">✓ Check</button>
-      <button class="b" id="clearsol" type="button">Clear Solution</button>
-      <button class="b" id="reset" type="button">Empty Board</button>
+      <button class="b" id="rot" type="button" title="Rotate (R)">Rotate</button>
+      <button class="b" id="flip" type="button" title="Flip (F)">Flip</button>
+      <button class="b hint-btn" id="hint" type="button">Hint</button>
+      <button class="b go" id="solve" type="button">Solve</button><span class="break"></span>
+      <button class="b" id="nextsol" type="button">Next solution</button>
+      <button class="b" id="check" type="button">Check</button>
+      <button class="b" id="clearsol" type="button">Clear solution</button>
+      <button class="b" id="reset" type="button">Empty board</button>
       <select class="b" id="diff" aria-label="Puzzle difficulty">
         <option value="7">Easy (7 given)</option>
         <option value="5" selected>Medium (5 given)</option>
         <option value="3">Hard (3 given)</option>
         <option value="1">Expert (1 given)</option>
       </select>
-      <button class="b green" id="newp" type="button">New Puzzle</button>
+      <button class="b green" id="newp" type="button">New puzzle</button>
     </div>
     <div id="msg" class="solver-msg" role="status"></div>
-    <div class="post-solve-cta" id="postSolveCta">
-      <img src="../noodle-pop/img/icon.png" alt="Noodle Pop" width="52" height="52" style="border-radius:13px;flex-shrink:0">
-      <div style="flex:1;min-width:200px">
-        <strong style="font-size:16px;color:var(--ink)">Solved! Ready for 290+ Offline 3D Levels on iPhone?</strong><br>
-        <span style="font-size:13.5px;color:var(--ink-soft);font-family:system-ui,-apple-system,sans-serif">Play Classic, Heart, Hexagon, Triangle &amp; Tippy Boat in <b>Noodle Pop</b> — 100% ad-free.</span>
-      </div>
-      <a class="btn-play" style="padding:10px 18px;font-size:15px" href="https://apps.apple.com/app/id6840720813">Get Free on iOS →</a>
-      <img class="qr" src="../noodle-pop/img/app-store-qr.svg" alt="Scan to download Noodle Pop on iPhone" width="56" height="56">
-    </div>
-    <div class="solver-hint-txt" id="hintTxt">Place Piece mode: pick a piece, press R (Rotate) or F (Flip), and tap the board. Paint Bead mode: pick a piece color and tap individual holes directly!</div>
+    <div class="solver-hint-txt" id="hintTxt">Drag a piece onto the case, or choose it and touch a hole. Touch a chosen piece again to turn it. On a keyboard, R turns and F flips. Paint beads copies a booklet card one bead at a time.</div>
   </div>
+</main>
+</div>
 
-  <div class="cta">
-    <img class="ico" src="../noodle-pop/img/icon.png" alt="Noodle Pop app icon" width="72" height="72">
-    <div style="flex:1;min-width:220px">
-      <b>Want 290+ 3D Levels &amp; 4 Board Shapes on iPhone — 100% Ad-Free?</b><br>
-      <b>Noodle Pop</b> includes Classic, Heart, Hexagon &amp; Triangle 3D boards, Tippy Boat balance challenges, a daily Kanoodle puzzle with Game Center leaderboard, Zen Mode, and zero forced ads — works offline.<br>
-      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px">
-        <a href="https://apps.apple.com/app/id6840720813" aria-label="Download Noodle Pop on the App Store"><img src="../noodle-pop/img/app-store-badge.svg" alt="Download on the App Store" width="160" height="50" style="width:160px;height:auto;border-radius:0"></a>
-        <button class="btn-play" style="padding:11px 22px;font-size:16px" type="button" data-np-open data-base="../noodle-pop/">Play Level 1 &#9654;</button>
-      </div>
-    </div>
-  </div>
+<div class="solver-main after">
+
+  <div class="cta"><a class="app" href="https://apps.apple.com/app/id6840720813"><img src="../home/art/icon.webp" alt="" width="52" height="52"><span><small>Free on iPhone</small><b>Get Noodle Pop</b></span></a><button class="key" type="button" data-np-open data-base="../noodle-pop/">Play a level here</button><img class="qr" src="../noodle-pop/img/app-store-qr.svg" alt="Scan with your phone to get Noodle Pop" width="104" height="104" loading="lazy"></div>
 
   <section class="info-box">
     <h2>How to Use the 2D Kanoodle Solver</h2>
     <div class="cols">
       <div>
         <h3>1. Place or Paint Starting Pieces</h3>
-        <p>Match your puzzle card either by placing whole pieces (click a piece, press <b>R</b> to rotate or <b>F</b> to flip, then tap the board) or switching to <b>Paint Bead</b> mode and tapping each hole directly.</p>
+        <p>Match your puzzle card either by placing whole pieces (click a piece, press <b>R</b> to rotate or <b>F</b> to flip, then tap the board) or switching to <b>Paint beads</b> mode and tapping each hole directly.</p>
         <h3>2. Solve, Hint, or Check Solvability</h3>
-        <p>Press <b>Solve</b> to fill the entire 55-hole tray in milliseconds, <b>1-Piece Hint</b> to place just one helpful piece without spoiling the rest, <b>Next Solution</b> to find an alternative arrangement, or <b>Check</b> to count how many solutions exist.</p>
+        <p>Press <b>Solve</b> to fill the entire 55-hole tray in milliseconds, <b>Hint</b> to place just one helpful piece without spoiling the rest, <b>Next solution</b> to find an alternative arrangement, or <b>Check</b> to count how many solutions exist.</p>
       </div>
       <div>
         <h3>3. Solve Other Kanoodle Shapes Too</h3>
         <p>Working on a 3D Pyramid card, Triangle puzzle, Hexagon, or Heart board? Switch to our <a href="../kanoodle-pyramid-solver/">3D Pyramid Solver</a>, <a href="../kanoodle-triangle-solver/">Triangle &amp; Extreme Solver</a>, or <a href="../kanoodle-hexagon-solver/">Hexagon &amp; Heart Solver</a> above.</p>
         <h3>4. Play Fresh Puzzles Online</h3>
-        <p>Choose Easy, Medium, Hard, or Expert and tap <b>New Puzzle</b> to generate a guaranteed-solvable board right in your browser.</p>
+        <p>Choose Easy, Medium, Hard, or Expert and tap <b>New puzzle</b> to generate a guaranteed-solvable board right in your browser.</p>
       </div>
     </div>
 
@@ -185,7 +169,7 @@
     <h3>Does this work for 3D pyramid Kanoodle challenges?</h3>
     <p>This page solves flat 2D 11×5 boards. For 5-layer 3D pyramids (55 balls), use our interactive <a href="../kanoodle-pyramid-solver/">3D Kanoodle Pyramid Solver</a> with live 3D rotation and layer-by-layer build steps.</p>
     <h3>Why does it say "No solution from this start"?</h3>
-    <p>Double-check your booklet card: usually one piece is mirrored (flipped), rotated 90°, or shifted by one hole. Switch to <b>Paint Bead</b> to verify each ball color hole-by-hole.</p>
+    <p>Double-check your booklet card: usually one piece is mirrored (flipped), rotated 90°, or shifted by one hole. Switch to <b>Paint beads</b> to verify each ball color hole-by-hole.</p>
     <h3>Is there a Kanoodle app for iPhone without ads?</h3>
     <p>Yes — <a href="https://apps.apple.com/app/id6840720813"><strong>Noodle Pop</strong></a> is completely free and 100% ad-free on iPhone (290+ 3D levels across 4 shapes, Tippy Boat, Daily Puzzle, offline play). Read our <a href="../blog/kanoodle-games-app-store.html">App Store Kanoodle comparison</a>.</p>
   </section>
@@ -204,9 +188,9 @@
       <p>Kanoodle is a registered trademark of Educational Insights. Noodle Pop and kanoodlegame.app are independent and not affiliated with Educational Insights.</p>
     </footer>
   </div>
-</main>
+</div>
 
-<script src="../solvers/solver-core.js"></script>
+<script src="../solvers/solver-core.js?v=2"></script>
 <script>
 (() => {
 const C = window.KanoodleCore;
@@ -240,11 +224,7 @@ function say(t) {
 function render() {
   svg.innerHTML = '';
   svg.append(defs.cloneNode(true));
-  svg.append(C.el('rect', { x: 0, y: 0, width: W * S, height: H * S + 20, rx: 26, fill: '#2E5A2B' }));
-  svg.append(C.el('rect', { x: 8, y: 8, width: W * S - 16, height: H * S + 4, rx: 20, fill: '#244A22' }));
-  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
-    svg.append(C.el('circle', { cx: (x + 0.5) * S, cy: (y + 0.5) * S + 10, r: S * 0.36, fill: '#173416', stroke: '#0F240E', 'stroke-width': 2 }));
-  }
+  C.drawCase(svg, W, H, S, 10, () => true, true);
   const layer = C.el('g', { transform: 'translate(0,10)' });
   svg.append(layer);
 
@@ -288,11 +268,7 @@ function renderTray() {
     d.append(lbl);
 
     const cells = (i === sel && cur && inputMode === 'place') ? cur : ORI[i][0];
-    const w = Math.max(...cells.map(c => c[0])) + 1, h = Math.max(...cells.map(c => c[1])) + 1;
-    const s = C.el('svg', { viewBox: `-6 -6 ${4 * 24 + 12} ${4 * 24 + 12}` });
-    s.append(defs.cloneNode(true));
-    C.drawPieceInto(s, POOL, i, cells, 24, (4 - w) * 12, (4 - h) * 12, 1);
-    d.append(s);
+    d.append(C.pieceIcon(POOL, i, cells));
     d.onclick = () => {
       if (busy) return;
       if (isPlaced) { unplace(i); sel = i; cur = ORI[i][0]; renderTray(); render(); return; }
@@ -396,13 +372,24 @@ svg.addEventListener('click', e => {
   }
   if (sel < 0 || placed[sel]) { say('Pick an unused piece from the tray first.'); return; }
   hover = [x, y];
+  drop();
+});
+
+function drop() {
   const cells = ghostCells();
-  if (!fits(cells)) { say("Doesn't fit there — try Rotate (R) or Flip (F)."); render(); return; }
+  if (!fits(cells)) { say("Doesn't fit there. Rotate it or flip it."); render(); return; }
   place(sel, cells, true);
   const nxt = POOL.findIndex((_, idx) => !placed[idx]);
   sel = nxt >= 0 ? nxt : -1;
   cur = sel >= 0 ? ORI[sel][0] : null;
   say(''); renderTray(); render(); checkFull();
+}
+
+C.dragTray(tray, svg, {
+  S, top: 10, pool: POOL, W: () => W, H: () => H,
+  take(i) { if (busy || placed[i]) return null; if (inputMode === 'paint') document.getElementById('modePlace').click(); if (sel !== i) { sel = i; cur = ORI[i][0]; } return cur; },
+  over(h) { hover = h; render(); },
+  drop(ok) { if (ok && hover) drop(); else { hover = null; renderTray(); render(); } },
 });
 
 document.getElementById('modePlace').onclick = () => {
@@ -578,6 +565,6 @@ try {
 renderTray(); render();
 })();
 </script>
-<script src="../noodle-pop/play-modal.js" defer></script>
+<script src="../noodle-pop/play-modal.js?v=2" defer></script>
 </body>
 </html>
