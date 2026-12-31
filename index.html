@@ -112,9 +112,9 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="noodle-pop/site-theme.css?v=7">
+<link rel="stylesheet" href="noodle-pop/site-theme.css?v=8">
 <link rel="stylesheet" href="noodle-pop/np-daily-embed.css?v=2">
-<script src="analytics.js?v=2" defer></script>
+<script src="analytics.js?v=3" defer></script>
 </head>
 <body>
 
@@ -133,6 +133,29 @@
   </div>
 </header>
 
+<section class="mob-stage" aria-label="Noodle Pop visual showcase">
+  <div class="mob-reel-bars" aria-hidden="true">
+    <span class="active"><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span>
+  </div>
+  <div class="mob-reel" id="mobReel">
+    <div class="mob-slide"><img src="noodle-pop/img/v115-01.webp" alt="Squishy 3D Kanoodle bead puzzles" width="540" height="1170"></div>
+    <div class="mob-slide"><img src="noodle-pop/img/v115-02.webp" alt="Tippy Boat balance minigame" width="540" height="1170" loading="lazy"></div>
+    <div class="mob-slide"><img src="noodle-pop/img/v115-03.webp" alt="Heart, Hexagon, Triangle, and Classic boards" width="540" height="1170" loading="lazy"></div>
+    <div class="mob-slide"><img src="noodle-pop/img/v115-04.webp" alt="3D River Saga Map" width="540" height="1170" loading="lazy"></div>
+    <div class="mob-slide"><img src="noodle-pop/img/v115-05.webp" alt="Lakeside Treehouse Veranda" width="540" height="1170" loading="lazy"></div>
+    <div class="mob-slide"><img src="noodle-pop/img/v115-06.webp" alt="Designer Cases and glossy 3D beads" width="540" height="1170" loading="lazy"></div>
+  </div>
+  <div class="mob-stage-hud">
+    <img class="mob-stage-logo" src="noodle-pop/img/noodle-pop-logo.webp" alt="Noodle Pop" width="210" height="124">
+    <div class="mob-stage-ctas">
+      <button class="mob-play-hero" type="button" data-np-open data-base="noodle-pop/">Play</button>
+      <a class="mob-store-hero" href="https://apps.apple.com/app/id6840720813" aria-label="Download Noodle Pop on the App Store">
+        <img src="noodle-pop/img/app-store-badge.svg" alt="Download on the App Store" width="152" height="48">
+      </a>
+    </div>
+  </div>
+</section>
+
 <section class="hero-wrap">
   <img class="fl l1" src="noodle-pop/img/noodle-pop-cat-holding-case.webp" alt="" aria-hidden="true">
   <img class="fl l2" src="noodle-pop/img/ball-magenta.webp" alt="" aria-hidden="true">
@@ -140,10 +163,6 @@
   <img class="fl r2" src="noodle-pop/img/ball-sky.webp" alt="" aria-hidden="true">
   <div class="hero-in">
     <img class="hero-logo" src="noodle-pop/img/noodle-pop-logo.webp" alt="Noodle Pop logo" width="280" height="166">
-    <div class="mob-mochi-row">
-      <img src="noodle-pop/img/noodle-pop-cat-holding-case.webp" alt="" width="32" height="32">
-      <span>Mochi approved · 100% Ad-Free &amp; Offline</span>
-    </div>
     <div class="hero-pill">290+ 3D LEVELS · 4 BOARD SHAPES · TIPPY BOAT · ZERO ADS</div>
     <h1>Kanoodle Online Solvers &amp; Noodle Pop — Free Ad-Free 3D Game</h1>
     <p class="hero-sub">Snap glossy 3D beads into Classic, Heart, Hexagon &amp; Triangle boards on iPhone — 100% ad-free &amp; offline — or solve any booklet card in seconds right here.</p>
@@ -166,15 +185,6 @@
   </div>
 </section>
 
-<nav class="mob-quick-rail" aria-label="Quick mobile shortcuts">
-  <a href="kanoodle-solver/">🧩 2D Solver</a>
-  <a href="kanoodle-pyramid-solver/">🔺 3D Pyramid</a>
-  <a href="#daily">📅 Today's Daily</a>
-  <button type="button" data-np-open data-base="noodle-pop/">🎮 3D Demo</button>
-  <a href="puzzles/">📖 40 Puzzles</a>
-  <a href="kanoodle-diagonal-solver/">💎 45° Diagonal</a>
-</nav>
-
 <section class="strip-sec" aria-label="Noodle Pop gameplay gallery">
   <div class="strip strip-v115">
     <a class="tile tile-v115" href="https://apps.apple.com/app/id6840720813"><img src="noodle-pop/img/v115-01.webp" alt="Squishy 3D Kanoodle bead puzzles in Noodle Pop" width="540" height="1170" loading="lazy"></a>
@@ -191,7 +201,7 @@
   <h2>6 Free Online Kanoodle Solvers</h2>
   <p class="sec-sub">Stuck on a physical booklet card or IQ Puzzler Pro challenge? Place or paint your starting pieces to get an instant solution, a 1-piece hint, or a fresh random puzzle.</p>
   <div class="solver-cards">
-    <a class="solver-card" href="kanoodle-solver/">
+    <a class="solver-card" data-short="Classic" href="kanoodle-solver/">
       <div class="solver-card-ico" aria-hidden="true">
         <svg width="28" height="28" viewBox="0 0 28 28"><rect x="2" y="7" width="24" height="14" rx="4" fill="#2E5A2B"/><circle cx="7" cy="11" r="2.2" fill="#F8D14E"/><circle cx="14" cy="11" r="2.2" fill="#38BDF8"/><circle cx="21" cy="11" r="2.2" fill="#DF4E22"/><circle cx="7" cy="17" r="2.2" fill="#16A34A"/><circle cx="14" cy="17" r="2.2" fill="#D946EF"/><circle cx="21" cy="17" r="2.2" fill="#FB923C"/></svg>
       </div>
@@ -200,7 +210,7 @@
       <p>Place or Paint Bead mode, 1-piece hints, solution counter, alternate solutions &amp; shareable board links.</p>
       <span class="solver-go">Open 2D Solver →</span>
     </a>
-    <a class="solver-card" href="kanoodle-pyramid-solver/">
+    <a class="solver-card" data-short="Pyramid" href="kanoodle-pyramid-solver/">
       <div class="solver-card-ico" aria-hidden="true">
         <svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="6" r="2.6" fill="#F8D14E"/><circle cx="11" cy="12" r="2.6" fill="#38BDF8"/><circle cx="17" cy="12" r="2.6" fill="#DF4E22"/><circle cx="8" cy="18" r="2.6" fill="#16A34A"/><circle cx="14" cy="18" r="2.6" fill="#D946EF"/><circle cx="20" cy="18" r="2.6" fill="#FB923C"/><circle cx="5" cy="24" r="2.3" fill="#2F56D6"/><circle cx="11" cy="24" r="2.3" fill="#A3E635"/><circle cx="17" cy="24" r="2.3" fill="#F9A8D4"/><circle cx="23" cy="24" r="2.3" fill="#E11D2E"/></svg>
       </div>
@@ -209,7 +219,7 @@
       <p>Solves flat &amp; 45° diagonal layers in milliseconds with rotatable Three.js 3D view, explode &amp; bottom-up steps.</p>
       <span class="solver-go">Open 3D Pyramid Solver →</span>
     </a>
-    <a class="solver-card" href="kanoodle-triangle-solver/">
+    <a class="solver-card" data-short="Triangle" href="kanoodle-triangle-solver/">
       <div class="solver-card-ico" aria-hidden="true">
         <svg width="28" height="28" viewBox="0 0 28 28"><polygon points="14,3 26,24 2,24" fill="#2E5A2B" opacity=".18"/><circle cx="14" cy="7" r="2.4" fill="#DF4E22"/><circle cx="10.5" cy="14" r="2.4" fill="#F8D14E"/><circle cx="17.5" cy="14" r="2.4" fill="#38BDF8"/><circle cx="7" cy="21" r="2.4" fill="#16A34A"/><circle cx="14" cy="21" r="2.4" fill="#A78BFA"/><circle cx="21" cy="21" r="2.4" fill="#FB923C"/></svg>
       </div>
@@ -218,7 +228,7 @@
       <p>Solve 35-ball Triangle Prism, 51-ball Large Triangle, and 16-piece pentomino Extreme boards online.</p>
       <span class="solver-go">Open Triangle Solver →</span>
     </a>
-    <a class="solver-card" href="kanoodle-hexagon-solver/">
+    <a class="solver-card" data-short="Hexagon" href="kanoodle-hexagon-solver/">
       <div class="solver-card-ico" aria-hidden="true">
         <svg width="28" height="28" viewBox="0 0 28 28"><polygon points="14,2 25,8 25,20 14,26 3,20 3,8" fill="#2E5A2B" opacity=".18"/><circle cx="14" cy="7" r="2.3" fill="#D946EF"/><circle cx="9" cy="11" r="2.3" fill="#38BDF8"/><circle cx="19" cy="11" r="2.3" fill="#F8D14E"/><circle cx="14" cy="14" r="2.3" fill="#DF4E22"/><circle cx="9" cy="18" r="2.3" fill="#16A34A"/><circle cx="19" cy="18" r="2.3" fill="#FB923C"/><circle cx="14" cy="21" r="2.3" fill="#A78BFA"/></svg>
       </div>
@@ -227,7 +237,7 @@
       <p>Pack Hexagon Jewel (43), Large Hexagon (53), and Sweetheart Heart (40) boards with 16 pentominoes.</p>
       <span class="solver-go">Open Hexagon &amp; Heart Solver →</span>
     </a>
-    <a class="solver-card" href="kanoodle-diagonal-solver/">
+    <a class="solver-card" data-short="Diagonal" href="kanoodle-diagonal-solver/">
       <div class="solver-card-ico" aria-hidden="true">
         <svg width="28" height="28" viewBox="0 0 28 28"><polygon points="14,2 26,14 14,26 2,14" fill="#2E5A2B" opacity=".2"/><circle cx="14" cy="7" r="2.3" fill="#F8D14E"/><circle cx="9" cy="12" r="2.3" fill="#38BDF8"/><circle cx="19" cy="12" r="2.3" fill="#DF4E22"/><circle cx="14" cy="17" r="2.3" fill="#16A34A"/><circle cx="14" cy="22" r="2.3" fill="#D946EF"/></svg>
       </div>
@@ -236,7 +246,7 @@
       <p>Built for the staggered 45° diagonal tray (IQ Puzzler Pro lid &amp; Extreme) plus 41-ball Diamond Jewel.</p>
       <span class="solver-go">Open Diagonal Solver →</span>
     </a>
-    <a class="solver-card" href="kanoodle-jr-solver/">
+    <a class="solver-card" data-short="Junior" href="kanoodle-jr-solver/">
       <div class="solver-card-ico" aria-hidden="true">
         <svg width="28" height="28" viewBox="0 0 28 28"><rect x="4" y="6" width="20" height="16" rx="5" fill="#2E5A2B" opacity=".2"/><circle cx="10" cy="11" r="2.8" fill="#FB923C"/><circle cx="18" cy="11" r="2.8" fill="#A3E635"/><circle cx="10" cy="17" r="2.8" fill="#38BDF8"/><circle cx="18" cy="17" r="2.8" fill="#F9A8D4"/></svg>
       </div>
