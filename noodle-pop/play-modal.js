@@ -27,9 +27,11 @@
       <div class="np-modal-splash">
         <img src="${base}img/noodle-pop-logo.webp" alt="Noodle Pop" width="310" height="184">
         <button class="np-modal-play" type="button">PLAY &#9654;</button>
+        <a class="np-modal-mob-ios" href="${APP_URL}" target="_blank" rel="noopener">Get 290+ Levels Free on iPhone →</a>
       </div>
     `;
     stage.querySelector('.np-modal-play').onclick = () => {
+      try { if (navigator.vibrate) navigator.vibrate(14); } catch (_) {}
       stage.innerHTML = `<iframe src="${GAME_URL}" title="Noodle Pop Level 1" allow="autoplay"></iframe>`;
     };
   }

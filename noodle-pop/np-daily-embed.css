@@ -27,13 +27,19 @@
 .np-modal-play:hover { transform: scale(1.04); }
 .np-modal-play:active { transform: translateY(3px); }
 
-.np-modal-close { position: fixed; top: 18px; right: 20px; z-index: 10001; width: 44px; height: 44px; border-radius: 50%;
-  border: 2px solid rgba(255,255,255,.78); background: rgba(15, 10, 24, .75); color: #fff; font: 700 22px/1 system-ui, sans-serif;
-  cursor: pointer; display: grid; place-items: center; transition: transform .12s, background .12s; }
+.np-modal-close { position: fixed; top: max(16px, env(safe-area-inset-top, 16px)); right: max(16px, env(safe-area-inset-right, 16px)); z-index: 10001; width: 44px; height: 44px; border-radius: 50%;
+  border: 2px solid rgba(255,255,255,.78); background: rgba(15, 10, 24, .78); color: #fff; font: 700 22px/1 system-ui, sans-serif;
+  cursor: pointer; display: grid; place-items: center; transition: transform .12s, background .12s; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 .np-modal-close:hover { background: rgba(255,255,255,.16); transform: scale(1.06); }
+.np-modal-close:active { transform: scale(.92); }
 
 .np-modal-badge { position: fixed; right: 18px; bottom: 18px; z-index: 10001; display: block;
   filter: drop-shadow(0 8px 20px rgba(0,0,0,.6)); transition: transform .12s; }
 .np-modal-badge:hover { transform: translateY(-2px); }
 .np-modal-badge img { height: 46px; width: auto; display: block; }
-@media (max-width: 640px) { .np-modal-badge { display: none; } }
+.np-modal-mob-ios { display: none; }
+@media (max-width: 640px) {
+  .np-modal-stage { width: 100vw; height: 100dvh; }
+  .np-modal-badge { display: none; }
+  .np-modal-mob-ios { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; color: #FFE8B3; text-decoration: none; font: 700 14px/1 "Fredoka", system-ui, sans-serif; background: rgba(255,255,255,.12); border: 1.5px solid rgba(248,209,78,.5); padding: 11px 18px; border-radius: 999px; }
+}

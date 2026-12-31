@@ -75,3 +75,66 @@ button.b.green:hover, a.b.green:hover { filter: brightness(1.06); }
 .info-box h3 { font-size: 18px; margin: 16px 0 4px; color: var(--coral); }
 .info-box p, .info-box li { font-family: system-ui, -apple-system, sans-serif; color: var(--ink-soft); line-height: 1.6; }
 .info-box a { color: var(--coral); font-weight: 600; }
+
+/* ==========================================================================
+   MOBILE-SPECIAL SOLVER WORKSPACE (Thumb Controls, Swipe Tabs, Max Board)
+   ========================================================================== */
+@media (max-width: 780px) {
+  .solver-main { padding: 10px 10px 36px; }
+  .solver-hero { padding: 4px 4px 10px; }
+  .solver-hero .hero-pill { margin-bottom: 6px; font-size: 10.5px; padding: 4px 10px; }
+  .solver-hero h1 { font-size: clamp(22px, 6.2vw, 28px); margin: 4px 0 6px; }
+  .solver-hero .lead { font-size: 13.5px; line-height: 1.4; margin-bottom: 8px; }
+
+  /* Single-row horizontal swipeable solver tabs rail */
+  .solver-tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    gap: 7px;
+    padding: 2px 2px 8px;
+    margin: 0 0 10px;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+  }
+  .solver-tabs::-webkit-scrollbar { display: none; }
+  .solver-tab { flex: 0 0 auto; white-space: nowrap; scroll-snap-align: center; padding: 8px 13px; font-size: 13px; }
+
+  /* Edge-to-edge cozy solver card maximizing SVG board size */
+  .solver-app { padding: 12px 10px; border-radius: 20px; }
+  .solver-toolbar { gap: 8px; margin-bottom: 10px; }
+  .seg { width: 100%; justify-content: center; }
+  .seg button { flex: 1; padding: 9px 10px; font-size: 13px; min-height: 38px; }
+  .solver-toolbar > div:last-child { width: 100%; justify-content: space-between; }
+  .solver-toolbar select.b { flex: 1; min-width: 0; font-size: 13px; padding: 9px 12px; }
+
+  /* Crisp tactile piece tray */
+  .tray { gap: 6px; margin-top: 10px; }
+  .pc { border-radius: 12px; padding: 5px; min-height: 52px; }
+  .pc:active { transform: scale(.93); }
+  .pc .pc-lbl { font-size: 10px; left: 5px; top: 3px; }
+
+  /* Thumb-Engineered 2-Column Control Grid with prominent full-width Solve */
+  .bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .bar .bar-sep { display: none; }
+  .bar button.b, .bar select.b, .bar a.b { justify-content: center; width: 100%; min-height: 44px; padding: 10px 8px; font-size: 13.5px; text-align: center; }
+  .bar button.b.go, .bar a.b.go { grid-column: 1 / -1; min-height: 48px; font-size: 16px; box-shadow: 0 4px 0 var(--coral-lo); }
+  .bar button.b.go:active { transform: translateY(2px); }
+
+  /* 3D Pyramid mobile ergonomics */
+  .pyr-split { gap: 12px; }
+  .pyr-layers { gap: 7px; }
+  .pyr-layer-box { padding: 7px; border-radius: 13px; }
+  .pyr-3d-card { padding: 10px; border-radius: 18px; }
+  #pyr3d { height: 280px; }
+  .pyr-3d-ctrl { flex-direction: column; align-items: stretch; gap: 10px; }
+  .pyr-3d-ctrl label { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; }
+  .pyr-3d-ctrl input[type=range] { flex: 1; height: 28px; }
+
+  .solver-hint-txt { font-size: 12.5px; line-height: 1.45; }
+  .cta { padding: 14px; border-radius: 18px; gap: 12px; }
+  .cta img.ico { width: 54px; height: 54px; border-radius: 13px; }
+  .info-box { padding: 16px; border-radius: 18px; margin-top: 18px; }
+  .info-box h2 { font-size: 21px; }
+}
