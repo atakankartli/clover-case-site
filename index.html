@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#FFF8EB">
+<meta name="theme-color" content="#c78b54">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>Kanoodle Game Online &amp; Noodle Pop — Free Ad-Free App + 2D &amp; 3D Pyramid Solvers</title>
@@ -77,18 +77,10 @@
    "mainEntity": [
     {
      "@type": "Question",
-     "name": "What is the best Kanoodle iPhone game in 2026?",
-     "acceptedAnswer": {
-      "@type": "Answer",
-      "text": "Noodle Pop (https://apps.apple.com/app/id6840720813) is the top free Kanoodle iPhone game: 290+ glossy 3D levels across 4 shapes (Classic, Heart, Hexagon, Triangle), Tippy Boat balance mode, Daily Puzzle, 100% offline play, and zero forced ads."
-     }
-    },
-    {
-     "@type": "Question",
      "name": "Is there an official Kanoodle app on the App Store?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "No — Educational Insights makes the physical tabletop Kanoodle sets and does not publish an official iOS app. Noodle Pop is an independent 3D bead-packing game built specifically for iPhone and iPad with zero ad interruptions."
+      "text": "No. Educational Insights makes the physical Kanoodle sets and does not publish an official iOS app. Noodle Pop is an independent bead puzzle game for iPhone and iPad."
      }
     },
     {
@@ -96,7 +88,7 @@
      "name": "Which free Kanoodle solvers are on kanoodlegame.app?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "We host 6 free ad-free solvers: 2D Classic (11×5), 3D Pyramid (5×5×5 Three.js), 45° Diagonal / IQ Puzzler Pro, Triangle & 16-Piece Extreme, Hexagon & Heart, and Kanoodle Jr."
+      "text": "Six, all free: the classic 11×5 board, the 3D pyramid, the 45° diagonal board, the triangle and 16-piece boards, the hexagon and heart boards, and Kanoodle Jr."
      }
     },
     {
@@ -104,7 +96,7 @@
      "name": "Can I play Kanoodle online free without downloading?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Yes! Tap Play Free in the top bar for a 3D demo, play Today's Daily Web Puzzle above, or browse 40+ interactive puzzles with 1-piece hints right in your browser."
+      "text": "Yes. Today’s puzzle is on this page, the first level of Noodle Pop runs in the browser, and there are 40 more puzzles with hints and solutions."
      }
     }
    ]
@@ -112,294 +104,96 @@
  ]
 }
 </script>
-<link rel="stylesheet" href="noodle-pop/site-theme.css?v=8">
-<link rel="stylesheet" href="noodle-pop/np-daily-embed.css?v=2">
-<script src="analytics.js?v=3" defer></script>
+<link rel="preload" as="image" href="home/tall.webp" media="(max-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="image" href="home/wide.webp" media="(min-aspect-ratio: 1/1)" fetchpriority="high">
+<link rel="preload" as="font" type="font/woff2" href="home/art/fredoka.woff2" crossorigin>
+<link rel="stylesheet" href="home/style.css?v=1">
+<script src="analytics.js?v=4" defer></script>
 </head>
-<body>
-
-<header class="topbar">
-  <div class="topbar-in">
-    <a class="topbar-brand" href="./"><img src="noodle-pop/img/noodle-pop-logo.webp" alt="Noodle Pop" width="110" height="65"></a>
-    <nav class="topbar-nav">
-      <a href="#play" data-np-open data-base="noodle-pop/">Play Free</a>
-      <a href="kanoodle-solver/">2D Solver</a>
-      <a class="hide-sm" href="kanoodle-pyramid-solver/">3D Pyramid</a>
-      <a class="hide-sm" href="puzzles/">Puzzles</a>
-      <a class="hide-sm" href="kanoodle-pieces/">Pieces</a>
-      <a class="hide-sm" href="blog/">Guides</a>
-      <a class="topbar-cta" href="https://apps.apple.com/app/id6840720813">Get the App</a>
-    </nav>
-  </div>
-</header>
-
-<section class="mob-stage" aria-label="Noodle Pop visual showcase">
-  <div class="mob-reel-bars" aria-hidden="true">
-    <span class="active"><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span>
-  </div>
-  <div class="mob-reel" id="mobReel">
-    <div class="mob-slide"><img src="noodle-pop/img/v115-01.webp" alt="Squishy 3D Kanoodle bead puzzles" width="540" height="1170"></div>
-    <div class="mob-slide"><img src="noodle-pop/img/v115-02.webp" alt="Tippy Boat balance minigame" width="540" height="1170" loading="lazy"></div>
-    <div class="mob-slide"><img src="noodle-pop/img/v115-03.webp" alt="Heart, Hexagon, Triangle, and Classic boards" width="540" height="1170" loading="lazy"></div>
-    <div class="mob-slide"><img src="noodle-pop/img/v115-04.webp" alt="3D River Saga Map" width="540" height="1170" loading="lazy"></div>
-    <div class="mob-slide"><img src="noodle-pop/img/v115-05.webp" alt="Lakeside Treehouse Veranda" width="540" height="1170" loading="lazy"></div>
-    <div class="mob-slide"><img src="noodle-pop/img/v115-06.webp" alt="Designer Cases and glossy 3D beads" width="540" height="1170" loading="lazy"></div>
-  </div>
-  <div class="mob-stage-hud">
-    <img class="mob-stage-logo" src="noodle-pop/img/noodle-pop-logo.webp" alt="Noodle Pop" width="210" height="124">
-    <div class="mob-stage-ctas">
-      <button class="mob-play-hero" type="button" data-np-open data-base="noodle-pop/">Play</button>
-      <a class="mob-store-hero" href="https://apps.apple.com/app/id6840720813" aria-label="Download Noodle Pop on the App Store">
-        <img src="noodle-pop/img/app-store-badge.svg" alt="Download on the App Store" width="152" height="48">
-      </a>
-    </div>
+<body data-plain>
+<main>
+<section id="stage" aria-label="Noodle Pop">
+  <div id="view" role="button" tabindex="0" aria-label="A green case with three bead pieces left. Press Enter to put the next piece in."></div>
+  <h1><img src="home/art/logo.webp" alt="Noodle Pop" width="760" height="453"></h1>
+  <button id="loud" type="button">Sound on</button>
+  <p id="say">Drag it in</p>
+  <div id="keys">
+    <a class="app" href="https://apps.apple.com/app/id6840720813"><img src="home/art/icon.webp" alt="" width="66" height="66"><span><small>Download on the</small><b>App Store</b></span></a>
+    <img class="qr" src="noodle-pop/img/app-store-qr.svg" alt="QR code: Noodle Pop in the App Store" width="96" height="96" loading="lazy">
+    <p class="small"><button id="skip" type="button">Skip</button><button id="again" type="button">Play again</button><a href="#more">Solvers and puzzles</a></p>
   </div>
 </section>
 
-<section class="hero-wrap">
-  <img class="fl l1" src="noodle-pop/img/noodle-pop-cat-holding-case.webp" alt="" aria-hidden="true">
-  <img class="fl l2" src="noodle-pop/img/ball-magenta.webp" alt="" aria-hidden="true">
-  <img class="fl r1" src="noodle-pop/img/noodle-pop-cat-waving.webp" alt="" aria-hidden="true">
-  <img class="fl r2" src="noodle-pop/img/ball-sky.webp" alt="" aria-hidden="true">
-  <div class="hero-in">
-    <img class="hero-logo" src="noodle-pop/img/noodle-pop-logo.webp" alt="Noodle Pop logo" width="280" height="166">
-    <div class="hero-pill">290+ 3D LEVELS · 4 BOARD SHAPES · TIPPY BOAT · ZERO ADS</div>
-    <h1>Kanoodle Online Solvers &amp; Noodle Pop — Free Ad-Free 3D Game</h1>
-    <p class="hero-sub">Snap glossy 3D beads into Classic, Heart, Hexagon &amp; Triangle boards on iPhone — 100% ad-free &amp; offline — or solve any booklet card in seconds right here.</p>
-    <div class="hero-actions">
-      <a class="btn-store" href="https://apps.apple.com/app/id6840720813" aria-label="Download Noodle Pop on the App Store">
-        <img src="noodle-pop/img/app-store-badge.svg" alt="Download on the App Store" width="216" height="68">
-      </a>
-      <button class="btn-play" type="button" data-np-open data-base="noodle-pop/">Play 3D Demo &#9654;</button>
-      <a class="hero-qr" href="https://apps.apple.com/app/id6840720813" aria-label="Scan QR code to download Noodle Pop on iPhone">
-        <img src="noodle-pop/img/app-store-qr.svg" alt="App Store QR Code" width="52" height="52">
-        <div><span>Scan on iPhone</span><small>Free · Zero Ads</small></div>
-      </a>
-    </div>
-    <div class="trust-strip">
-      <span>★ 100% Ad-Free</span>
-      <span>290+ 3D Levels &amp; 4 Shapes</span>
-      <span>Tippy Boat &amp; Daily Board</span>
-      <span>100% Offline · Rated 4+</span>
-    </div>
-  </div>
-</section>
-
-<section class="strip-sec" aria-label="Noodle Pop gameplay gallery">
-  <div class="strip strip-v115">
-    <a class="tile tile-v115" href="https://apps.apple.com/app/id6840720813"><img src="noodle-pop/img/v115-01.webp" alt="Squishy 3D Kanoodle bead puzzles in Noodle Pop" width="540" height="1170" loading="lazy"></a>
-    <a class="tile tile-v115" href="https://apps.apple.com/app/id6840720813"><img src="noodle-pop/img/v115-02.webp" alt="Rock the Tippy Boat balance minigame in Noodle Pop" width="540" height="1170" loading="lazy"></a>
-    <a class="tile tile-v115" href="https://apps.apple.com/app/id6840720813"><img src="noodle-pop/img/v115-03.webp" alt="Heart, Hexagon, Triangle, and Classic Kanoodle boards" width="540" height="1170" loading="lazy"></a>
-    <a class="tile tile-v115" href="https://apps.apple.com/app/id6840720813"><img src="noodle-pop/img/v115-04.webp" alt="3D River Saga Map with 290+ handcrafted puzzles" width="540" height="1170" loading="lazy"></a>
-    <a class="tile tile-v115" href="https://apps.apple.com/app/id6840720813"><img src="noodle-pop/img/v115-05.webp" alt="Animated Lakeside Treehouse Veranda home screen" width="540" height="1170" loading="lazy"></a>
-    <a class="tile tile-v115" href="https://apps.apple.com/app/id6840720813"><img src="noodle-pop/img/v115-06.webp" alt="Dreamy Designer Cases and glossy 3D bead sets" width="540" height="1170" loading="lazy"></a>
-  </div>
-</section>
-
-<section class="sec" id="solvers">
-  <span class="sec-eyebrow">FREE IN-BROWSER TOOLS · NO SIGN-UP</span>
-  <h2>6 Free Online Kanoodle Solvers</h2>
-  <p class="sec-sub">Stuck on a physical booklet card or IQ Puzzler Pro challenge? Place or paint your starting pieces to get an instant solution, a 1-piece hint, or a fresh random puzzle.</p>
-  <div class="solver-cards">
-    <a class="solver-card" data-short="Classic" href="kanoodle-solver/">
-      <div class="solver-card-ico" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 28 28"><rect x="2" y="7" width="24" height="14" rx="4" fill="#2E5A2B"/><circle cx="7" cy="11" r="2.2" fill="#F8D14E"/><circle cx="14" cy="11" r="2.2" fill="#38BDF8"/><circle cx="21" cy="11" r="2.2" fill="#DF4E22"/><circle cx="7" cy="17" r="2.2" fill="#16A34A"/><circle cx="14" cy="17" r="2.2" fill="#D946EF"/><circle cx="21" cy="17" r="2.2" fill="#FB923C"/></svg>
-      </div>
-      <span class="solver-card-tag">11×5 Tray · 12 Pieces</span>
-      <h3>2D Classic Kanoodle Solver</h3>
-      <p>Place or Paint Bead mode, 1-piece hints, solution counter, alternate solutions &amp; shareable board links.</p>
-      <span class="solver-go">Open 2D Solver →</span>
-    </a>
-    <a class="solver-card" data-short="Pyramid" href="kanoodle-pyramid-solver/">
-      <div class="solver-card-ico" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 28 28"><circle cx="14" cy="6" r="2.6" fill="#F8D14E"/><circle cx="11" cy="12" r="2.6" fill="#38BDF8"/><circle cx="17" cy="12" r="2.6" fill="#DF4E22"/><circle cx="8" cy="18" r="2.6" fill="#16A34A"/><circle cx="14" cy="18" r="2.6" fill="#D946EF"/><circle cx="20" cy="18" r="2.6" fill="#FB923C"/><circle cx="5" cy="24" r="2.3" fill="#2F56D6"/><circle cx="11" cy="24" r="2.3" fill="#A3E635"/><circle cx="17" cy="24" r="2.3" fill="#F9A8D4"/><circle cx="23" cy="24" r="2.3" fill="#E11D2E"/></svg>
-      </div>
-      <span class="solver-card-tag">5×5×5 Cannonball · Interactive 3D</span>
-      <h3>3D Pyramid Kanoodle Solver</h3>
-      <p>Solves flat &amp; 45° diagonal layers in milliseconds with rotatable Three.js 3D view, explode &amp; bottom-up steps.</p>
-      <span class="solver-go">Open 3D Pyramid Solver →</span>
-    </a>
-    <a class="solver-card" data-short="Triangle" href="kanoodle-triangle-solver/">
-      <div class="solver-card-ico" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 28 28"><polygon points="14,3 26,24 2,24" fill="#2E5A2B" opacity=".18"/><circle cx="14" cy="7" r="2.4" fill="#DF4E22"/><circle cx="10.5" cy="14" r="2.4" fill="#F8D14E"/><circle cx="17.5" cy="14" r="2.4" fill="#38BDF8"/><circle cx="7" cy="21" r="2.4" fill="#16A34A"/><circle cx="14" cy="21" r="2.4" fill="#A78BFA"/><circle cx="21" cy="21" r="2.4" fill="#FB923C"/></svg>
-      </div>
-      <span class="solver-card-tag">16-Piece Pool · I5 / T5 / F5 / X5</span>
-      <h3>Triangle &amp; Extreme Solver</h3>
-      <p>Solve 35-ball Triangle Prism, 51-ball Large Triangle, and 16-piece pentomino Extreme boards online.</p>
-      <span class="solver-go">Open Triangle Solver →</span>
-    </a>
-    <a class="solver-card" data-short="Hexagon" href="kanoodle-hexagon-solver/">
-      <div class="solver-card-ico" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 28 28"><polygon points="14,2 25,8 25,20 14,26 3,20 3,8" fill="#2E5A2B" opacity=".18"/><circle cx="14" cy="7" r="2.3" fill="#D946EF"/><circle cx="9" cy="11" r="2.3" fill="#38BDF8"/><circle cx="19" cy="11" r="2.3" fill="#F8D14E"/><circle cx="14" cy="14" r="2.3" fill="#DF4E22"/><circle cx="9" cy="18" r="2.3" fill="#16A34A"/><circle cx="19" cy="18" r="2.3" fill="#FB923C"/><circle cx="14" cy="21" r="2.3" fill="#A78BFA"/></svg>
-      </div>
-      <span class="solver-card-tag">43-Ball Hex · 40-Ball Heart</span>
-      <h3>Hexagon &amp; Heart Solver</h3>
-      <p>Pack Hexagon Jewel (43), Large Hexagon (53), and Sweetheart Heart (40) boards with 16 pentominoes.</p>
-      <span class="solver-go">Open Hexagon &amp; Heart Solver →</span>
-    </a>
-    <a class="solver-card" data-short="Diagonal" href="kanoodle-diagonal-solver/">
-      <div class="solver-card-ico" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 28 28"><polygon points="14,2 26,14 14,26 2,14" fill="#2E5A2B" opacity=".2"/><circle cx="14" cy="7" r="2.3" fill="#F8D14E"/><circle cx="9" cy="12" r="2.3" fill="#38BDF8"/><circle cx="19" cy="12" r="2.3" fill="#DF4E22"/><circle cx="14" cy="17" r="2.3" fill="#16A34A"/><circle cx="14" cy="22" r="2.3" fill="#D946EF"/></svg>
-      </div>
-      <span class="solver-card-tag">55-Ball Staggered · IQ Puzzler Pro</span>
-      <h3>45° Diagonal &amp; Diamond Solver</h3>
-      <p>Built for the staggered 45° diagonal tray (IQ Puzzler Pro lid &amp; Extreme) plus 41-ball Diamond Jewel.</p>
-      <span class="solver-go">Open Diagonal Solver →</span>
-    </a>
-    <a class="solver-card" data-short="Junior" href="kanoodle-jr-solver/">
-      <div class="solver-card-ico" aria-hidden="true">
-        <svg width="28" height="28" viewBox="0 0 28 28"><rect x="4" y="6" width="20" height="16" rx="5" fill="#2E5A2B" opacity=".2"/><circle cx="10" cy="11" r="2.8" fill="#FB923C"/><circle cx="18" cy="11" r="2.8" fill="#A3E635"/><circle cx="10" cy="17" r="2.8" fill="#38BDF8"/><circle cx="18" cy="17" r="2.8" fill="#F9A8D4"/></svg>
-      </div>
-      <span class="solver-card-tag">6×4 &amp; 7×5 · Kid-Friendly</span>
-      <h3>Kanoodle Jr &amp; Beginner Solver</h3>
-      <p>Oversized 24-hole and 35-hole starter boards with gentle 1-piece hints for kids ages 4–8.</p>
-      <span class="solver-go">Open Jr Solver →</span>
-    </a>
-  </div>
-</section>
-
-<section class="sec" id="daily">
-  <div class="daily-card">
-    <span class="sec-eyebrow" style="background:rgba(248,209,78,.2);color:#F8D14E">PLAY IN BROWSER · NEW EVERY DAY</span>
-    <h2>Today's Free Daily Kanoodle Puzzle</h2>
+<div id="more">
+  <section>
+    <h2>Solvers</h2>
+    <p>Stuck on a card? Put in the pieces you have and see the answer.</p>
+    <ul>
+      <li><a href="kanoodle-solver/">Classic</a> the 11×5 board</li>
+      <li><a href="kanoodle-pyramid-solver/">Pyramid</a> in 3D, layer by layer</li>
+      <li><a href="kanoodle-diagonal-solver/">Diagonal</a> the 45° board</li>
+      <li><a href="kanoodle-triangle-solver/">Triangle</a> and the 16-piece boards</li>
+      <li><a href="kanoodle-hexagon-solver/">Hexagon and Heart</a> 43 and 40 beads</li>
+      <li><a href="kanoodle-jr-solver/">Kanoodle Jr</a> for children</li>
+      <li><a href="iq-puzzler-pro-solver/">IQ Puzzler Pro</a> flat, diagonal and pyramid</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Puzzles</h2>
+    <ul>
+      <li><a href="puzzles/">40 puzzles</a> with hints and solutions</li>
+      <li><a href="noodle-pop/play/play.html?d=easy&amp;n=1&amp;demo=1">Level 1 of Noodle Pop</a> in the browser</li>
+      <li><a href="kanoodle-pieces/">The 12 pieces</a> every shape and turn</li>
+      <li><a href="printable-kanoodle-board/">Printable board</a> to cut out</li>
+    </ul>
+    <h2>Guides</h2>
+    <ul>
+      <li><a href="blog/kanoodle-pyramid-solver-guide.html">How to build the pyramid</a></li>
+      <li><a href="blog/best-kanoodle-solver-online.html">Which solver to use</a></li>
+      <li><a href="blog/play-kanoodle-online-free.html">Playing Kanoodle online</a></li>
+      <li><a href="blog/official-kanoodle-app.html">Is there an official app?</a></li>
+      <li><a href="blog/">All guides</a></li>
+    </ul>
+  </section>
+  <section id="daily">
+    <h2>Today’s puzzle</h2>
     <p class="npd-date"></p>
     <div id="np-daily" data-img="noodle-pop/img/">
       <div class="npd-board"></div>
       <div class="npd-tray"></div>
-      <div class="npd-bar">
-        <button type="button" data-act="turn">⟳ Turn (R)</button>
-        <button type="button" data-act="flip">⇋ Flip (F)</button>
-        <button type="button" data-act="reset">Start over</button>
-      </div>
-      <div class="npd-msg" role="status">Drag a piece into the tray or tap it to turn.</div>
+      <div class="npd-bar"><button type="button" data-act="turn">Turn</button><button type="button" data-act="flip">Flip</button><button type="button" data-act="reset">Start over</button></div>
+      <div class="npd-msg" role="status">Drag a piece into the tray. Tap it to turn it.</div>
     </div>
-  </div>
-</section>
-
-<section class="sec">
-  <span class="sec-eyebrow">BUILT FOR IPHONE &amp; IPAD</span>
-  <h2>What's Inside Noodle Pop</h2>
-  <p class="sec-sub">Everything physical Kanoodle players love, rebuilt with glossy 3D beads, cozy lakeside worlds, and zero ads interrupting your flow.</p>
-  <div class="feat-grid">
-    <div class="feat-card">
-      <div class="feat-badge">🧩</div>
-      <h3>290+ Levels, 4 Shapes</h3>
-      <p>200 Classic 11×5 levels (Easy to Expert) plus 90+ sculpted Heart, Hexagon Jewel, and Triangle Prism boards.</p>
-    </div>
-    <div class="feat-card">
-      <div class="feat-badge">⛵</div>
-      <h3>Tippy Boat Challenges</h3>
-      <p>Physics balance milestone levels along the 3D River Saga Map — drop heavy brass Anchors to steady the hull.</p>
-    </div>
-    <div class="feat-card">
-      <div class="feat-badge">🚫</div>
-      <h3>100% Ad-Free Forever</h3>
-      <p>Zero banners, zero forced videos between levels, no ad SDK, and no tracking. Plays 100% offline anywhere.</p>
-    </div>
-    <div class="feat-card">
-      <div class="feat-badge">🏡</div>
-      <h3>Lakeside Treehouse</h3>
-      <p>Unwind on an animated veranda with Mochi the tabby cat, Designer Cases, and dreamy glossy bead sets.</p>
-    </div>
-    <div class="feat-card">
-      <div class="feat-badge">🏆</div>
-      <h3>Daily Board &amp; Streaks</h3>
-      <p>One shared Daily Kanoodle Puzzle every day worldwide with Game Center leaderboards and 7-day streak chests.</p>
-    </div>
-    <div class="feat-card">
-      <div class="feat-badge">🧘</div>
-      <h3>One-Thumb &amp; Zen Mode</h3>
-      <p>Snappy Turn &amp; Flip controls designed for one-handed iPhone play, plus optional untimed Zen Mode in Noodle Pop Plus.</p>
-    </div>
-  </div>
-</section>
-
-<section class="sec">
-  <h2>How Noodle Pop Compares</h2>
-  <p class="sec-sub">Most mobile ball-packing clones interrupt every board with 30-second video ads or lock difficulties behind subscriptions.</p>
-  <div class="compare-box">
-    <table class="compare-table">
-      <thead>
-        <tr><th>Feature</th><th>Noodle Pop (iPhone)</th><th>Typical App Store Clones</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Forced video ads &amp; banners</td><td class="win">Zero ads (100% ad-free)</td><td class="bad">Ad after every 1–2 levels + sticky banner</td></tr>
-        <tr><td>Handcrafted 3D puzzles</td><td class="win">290+ levels (Classic, Heart, Hex, Triangle)</td><td class="bad">Basic 2D grid only</td></tr>
-        <tr><td>Unique modes</td><td class="win">Tippy Boat balance + Daily Leaderboard + Zen</td><td class="bad">Single repetitive mode</td></tr>
-        <tr><td>Works offline (flights/subway)</td><td class="win">100% offline, no account</td><td class="bad">Requires network for ad loading</td></tr>
-        <tr><td>Price</td><td class="win">Free to download &amp; play</td><td class="bad">Ad-gated or weekly subscription</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section class="showcase">
-  <h2>Why Noodle Pop Wins — Zero Ads, 290+ Levels</h2>
-  <div class="grid-2">
-    <a class="banner-card" href="https://apps.apple.com/app/id6840720813"><img src="noodle-pop/img/kanoodle-apps-vs.jpg" alt="Why Noodle Pop Wins: 100% Free, Zero Ads, 290+ Levels, Daily Puzzle" width="1344" height="756" loading="lazy"></a>
-    <a class="banner-card" href="https://apps.apple.com/app/id6840720813"><img src="noodle-pop/img/kanoodle-noodle-pop-features.jpg" alt="Noodle Pop Features: 290+ Levels, 4 Shapes, Zero Ads, Daily Puzzle, Offline" width="1344" height="756" loading="lazy"></a>
-  </div>
-</section>
-
-<div class="bottom-wrap">
-  <div class="pill-links">
-    <a href="kanoodle-solver/">2D Classic Solver</a>
-    <a href="kanoodle-pyramid-solver/">3D Pyramid Solver</a>
-    <a href="kanoodle-triangle-solver/">Triangle &amp; Extreme Solver</a>
-    <a href="kanoodle-diagonal-solver/">45° Diagonal Solver</a>
-    <a href="kanoodle-hexagon-solver/">Hexagon &amp; Heart Solver</a>
-    <a href="kanoodle-jr-solver/">Kanoodle Jr Solver</a>
-    <a href="puzzles/">40+ Puzzles &amp; Solutions</a>
-    <a href="kanoodle-pieces/">All 12 Pieces Chart</a>
-    <a href="printable-kanoodle-board/">Printable Board PDF</a>
-    <a href="iq-puzzler-pro-solver/">IQ Puzzler Pro Solver</a>
-    <a href="blog/kanoodle-app-ios-app-store.html">Kanoodle App iOS App Store</a>
-    <a href="blog/kanoodle-games-app-store.html">Best Kanoodle App (2026)</a>
-    <a href="blog/official-kanoodle-app.html">Official Kanoodle App?</a>
-    <a href="blog/play-kanoodle-online-free.html">Play Kanoodle Online Free</a>
-    <a href="blog/kanoodle-tiktok-game.html">TikTok Kanoodle Challenge</a>
-    <a href="blog/kanoodle-extreme-app.html">Kanoodle Extreme App</a>
-    <a href="blog/kanoodle-jr-kids-app.html">Kanoodle for Kids (4+)</a>
-    <a href="blog/best-kanoodle-solver-online.html">Best Kanoodle Solvers</a>
-    <a href="blog/kanoodle-pyramid-solver-guide.html">3D Pyramid Guide</a>
-    <a href="blog/kanoodle-dupes-free-alternatives-2026.html">Free Kanoodle Dupes</a>
-    <a href="noodle-pop/es/">Español</a>
-    <a href="noodle-pop/zh-hant/">繁體中文</a>
-    <a href="noodle-pop/zh-hans/">简体中文</a>
-    <a href="noodle-pop/ja/">日本語</a>
-    <a href="noodle-pop/ko/">한국어</a>
-  </div>
-
-  <section class="hub-sec" aria-labelledby="faq-h">
-  <h2 id="faq-h">Kanoodle Online, Solvers &amp; iPhone App FAQ</h2>
-  <p class="hub-sub">Clear, direct answers for players &amp; search.</p>
-  <div class="faq-grid">
-    <div class="faq-item">
-      <h3>What is the best Kanoodle iPhone game in 2026?</h3>
-      <p><strong>Noodle Pop</strong> (<a href="https://apps.apple.com/app/id6840720813">App Store</a>) is the top free Kanoodle iPhone game: 290+ glossy 3D levels across 4 shapes (Classic, Heart, Hexagon, Triangle), Tippy Boat balance mode, Daily Puzzle, 100% offline play, and zero forced ads. See our <a href="blog/noodle-pop-vs-rivals-2026.html">2026 rival comparison</a>.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Is there an official Kanoodle app on the App Store?</h3>
-      <p>No — Educational Insights makes the physical tabletop Kanoodle sets and does not publish an official iOS app. Noodle Pop is an independent 3D bead-packing game built specifically for iPhone and iPad with zero ad interruptions.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Which free Kanoodle solvers are on kanoodlegame.app?</h3>
-      <p>We host <strong>6 free ad-free solvers</strong>: <a href="kanoodle-solver/">2D Classic (11×5)</a>, <a href="kanoodle-pyramid-solver/">3D Pyramid (5×5×5 Three.js)</a>, <a href="kanoodle-diagonal-solver/">45° Diagonal / IQ Puzzler Pro</a>, <a href="kanoodle-triangle-solver/">Triangle &amp; 16-Piece Extreme</a>, <a href="kanoodle-hexagon-solver/">Hexagon &amp; Heart</a>, and <a href="kanoodle-jr-solver/">Kanoodle Jr</a>.</p>
-    </div>
-    <div class="faq-item">
-      <h3>Can I play Kanoodle online free without downloading?</h3>
-      <p>Yes! Tap <strong>Play Free</strong> in the top bar for a 3D demo, play <a href="#daily">Today's Daily Web Puzzle</a> above, or browse <a href="puzzles/">40+ interactive puzzles with 1-piece hints</a> right in your browser.</p>
-    </div>
-  </div>
-</section>
-
-  <footer class="site-foot">
-    <p><a href="noodle-pop/">Noodle Pop App</a> · <a href="blog/">Guides</a> · <a href="noodle-pop/support.html">Support</a> · <a href="noodle-pop/privacy.html">Privacy</a> · <a href="https://apps.apple.com/app/id6840720813">App Store</a></p>
-    <p>Kanoodle is a registered trademark of Educational Insights. Noodle Pop and kanoodlegame.app are independent and not affiliated with Educational Insights.</p>
-  </footer>
+  </section>
+  <section id="questions">
+    <h2>Questions</h2>
+    <h3>Is there an official Kanoodle app on the App Store?</h3>
+    <p>No. Educational Insights makes the physical Kanoodle sets and does not publish an official iOS app. Noodle Pop is an independent bead puzzle game for iPhone and iPad.</p>
+    <h3>Which free Kanoodle solvers are on kanoodlegame.app?</h3>
+    <p>Six, all free: the classic 11×5 board, the 3D pyramid, the 45° diagonal board, the triangle and 16-piece boards, the hexagon and heart boards, and Kanoodle Jr.</p>
+    <h3>Can I play Kanoodle online free without downloading?</h3>
+    <p>Yes. Today’s puzzle is on this page, the first level of Noodle Pop runs in the browser, and there are 40 more puzzles with hints and solutions.</p>
+  </section>
 </div>
-
-<script src="noodle-pop/np-play.js" defer></script>
-<script src="noodle-pop/play-modal.js" defer></script>
+</main>
+<footer>
+  <p><a href="noodle-pop/">Noodle Pop</a><a href="noodle-pop/support.html">Support</a><a href="noodle-pop/privacy.html">Privacy</a><a href="mechazilla/">Mechazilla</a></p>
+  <p><a href="noodle-pop/es/" lang="es">Español</a><a href="noodle-pop/ja/" lang="ja">日本語</a><a href="noodle-pop/ko/" lang="ko">한국어</a><a href="noodle-pop/zh-hans/" lang="zh-Hans">简体中文</a><a href="noodle-pop/zh-hant/" lang="zh-Hant">繁體中文</a></p>
+  <p class="law">Kanoodle is a registered trademark of Educational Insights. Noodle Pop and kanoodlegame.app are independent and not affiliated with Educational Insights.</p>
+</footer>
+<script type="module">
+const root = document.documentElement, stage = document.getElementById('stage'), early = {};
+const still = () => root.classList.add('still');
+// A press counts before the 3D is there.
+const down = (e) => { if (e.target.id === 'skip') early.skip = true; else if (!e.target.closest('a, button')) Object.assign(early, { x: e.clientX, y: e.clientY, id: e.pointerId, touch: e.pointerType !== 'mouse', down: true, nx: undefined }); };
+const move = (e) => { if (e.pointerId === early.id) { early.nx = e.clientX; early.ny = e.clientY; } }, up = (e) => { if (e.pointerId === early.id) early.down = false; };
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) still();
+else {
+  stage.addEventListener('pointerdown', down); addEventListener('pointermove', move); addEventListener('pointerup', up); addEventListener('pointercancel', up);
+  import('./home/lake.js?v=1').then((m) => m.start(() => { stage.removeEventListener('pointerdown', down); removeEventListener('pointermove', move); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); return early; })).catch((e) => { console.error(e); still(); });
+}
+// Today's puzzle is fetched when somebody comes near it.
+new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); const s = document.createElement('script'); s.src = 'noodle-pop/np-play.js?v=2'; document.body.append(s); }, { rootMargin: '600px' }).observe(document.getElementById('daily'));
+</script>
 </body>
 </html>

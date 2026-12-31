@@ -147,7 +147,7 @@
   // Mobile-Special Visual Experience: Full-Bleed Reel, Dark-Glass Dock & Visual Sheet
   function mountMobileUI() {
     const p = location.pathname;
-    if (/\/(times-tables|mechazilla|preview)\//.test(p)) return;
+    if (/\/(times-tables|mechazilla|preview)\//.test(p) || document.body.hasAttribute('data-plain')) return;
     const scriptEl = document.querySelector('script[src*="analytics.js"]');
     const rootUrl = scriptEl ? new URL('./', scriptEl.src).href : '/';
     const iconUrl = new URL('noodle-pop/img/icon.png', rootUrl).href;

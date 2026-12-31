@@ -25,7 +25,7 @@
   const streakEl = document.createElement('div');
   streakEl.className = 'npd-streak';
   streakEl.style.display = streak > 0 ? 'inline-flex' : 'none';
-  streakEl.textContent = `🔥 ${streak}-day streak`;
+  streakEl.textContent = `${streak} days in a row`;
   board.parentNode.insertBefore(streakEl, board);
 
   // Share row (revealed on solve)
@@ -34,7 +34,7 @@
   const shareBtn = document.createElement('button');
   shareBtn.type = 'button';
   shareBtn.className = 'npd-share-btn';
-  shareBtn.textContent = '📤 Share Result';
+  shareBtn.textContent = 'Share';
   shareRow.appendChild(shareBtn);
   msg.parentNode.insertBefore(shareRow, msg.nextSibling);
 
@@ -147,17 +147,17 @@
         localStorage.setItem('npd-solved', dayKey);
       } catch (_) {}
       if (streak > 0) {
-        streakEl.textContent = `🔥 ${streak}-day streak`;
+        streakEl.textContent = `${streak} days in a row`;
         streakEl.style.display = 'inline-flex';
       }
-      lastShareText = `Noodle Pop Daily 🧩 (${niceDate})\nPopped in ${s}s!${streak > 1 ? ` 🔥 ${streak}-day streak` : ''}\n${boardGrid}\nhttps://kanoodlegame.app/#daily`;
+      lastShareText = `Noodle Pop Daily (${niceDate})\nPopped in ${s}s!${streak > 1 ? ` ${streak} days in a row.` : ''}\n${boardGrid}\nhttps://kanoodlegame.app/#daily`;
       shareRow.classList.add('show');
-      msg.textContent = `Popped in ${s}s! Tomorrow brings a new board — or play 290+ 3D levels offline in the ad-free iPhone app.`;
+      msg.textContent = `Popped in ${s}s! There is a new board tomorrow.`;
       buzz([18, 40, 28]);
       burstConfetti();
       root.dispatchEvent(new CustomEvent('npd:solved', { detail: { seconds: s, day: dayKey, grid: boardGrid, streak } }));
     } else {
-      msg.textContent = 'Drag a piece onto the board — or tap a piece to turn it.';
+      msg.textContent = 'Drag a piece onto the board. Tap it to turn it.';
     }
   };
 
@@ -170,7 +170,7 @@
     try {
       await navigator.clipboard.writeText(lastShareText);
       const old = shareBtn.textContent;
-      shareBtn.textContent = '✓ Copied to Clipboard!';
+      shareBtn.textContent = 'Copied';
       setTimeout(() => { shareBtn.textContent = old; }, 2000);
     } catch (_) {}
   });
