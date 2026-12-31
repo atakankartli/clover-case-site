@@ -1119,9 +1119,9 @@ const FX = (() => {
     for (let i = 0; i < n; i++) {
       const side = i % 2 === 0 ? -1 : 1;
       const a = side < 0 ? rnd(-2.45, -1.95) : rnd(-1.19, -0.69);
-      const sp = rnd(195, 295) * S;
+      const sp = rnd(70, 110) * S;
       out.push({
-        x: x + side * rnd(16, 26) * S, y: y - 18 * S,
+        x: x + side * rnd(52, 70) * S, y: y + 4 * S,
         vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, g: 460 * S, drag: 0.975,
         rot: rnd(0, 6), vr: side * rnd(5, 8.5), age: 0, life: rnd(0.46, 0.64), delay: i * 0.028,
         r: rnd(8.5, 11) * S, add: false, back: false, im, seed: rnd(0, 6.28),

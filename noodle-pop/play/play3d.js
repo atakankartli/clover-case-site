@@ -30,7 +30,7 @@ const ART_W = 752, ART_H = 1344, CUT_A = 159, CUT_B = 1129;
 const CUSTOM_CASE = SHAPE === 'triangle' || SHAPE === 'hexagon';
 const SHAPED_11X5 = SHAPE === 'tri5' || SHAPE === 'hex5' || SHAPE === 'heart5';
 const TRI5_FIT = SHAPE === 'tri5';
-const GX0 = CUSTOM_CASE ? 116.0 : TRI5_FIT ? 103.5 : 78.5;
+const GX_ART = CUSTOM_CASE ? 116.0 : TRI5_FIT ? 103.5 : 78.5;
 const GY0 = CUSTOM_CASE ? 692.0 : TRI5_FIT ? 722.0 : 707.5;
 const DX = CUSTOM_CASE ? 52.0 : TRI5_FIT ? 54.5 : 59.0;
 const DY = CUSTOM_CASE ? 52.0 : TRI5_FIT ? 55.5 : 59.7;
@@ -54,6 +54,9 @@ const EXTRA_MATCAP = {
   O: { hi: '#FED7AA', mid: '#92400E', deep: '#451A03', hex: '#B45309' }, // Warm Cocoa Bronze (F5)
   P: { hi: '#FECDD3', mid: '#9F1239', deep: '#4C0519', hex: '#BE123C' }, // Deep Berry Wine (X5)
 };
+// WIDE (computers): the open lid lies beside the board instead of above it. BX = how far right the board is, SW = stage width,
+// TGAP = like GAP, for the lid. On phones BX = 0, SW = ART_W, TGAP = GAP and nothing changes.
+let WIDE = false, BX = 0, SW = ART_W, TGAP = 0, GX0 = GX_ART;
 let H = ART_H, GAP = 0, K = 1;                                        // stage height, extra rows above the case, scale
 
 // ---------------- three: ortho camera in art pixels (x right, y = -artY) ----------------
@@ -199,40 +202,53 @@ const LID_H = 463, TOP_H = 176, ACT_H = 128, ACT_PAD = 24;
 let lastSabS = 0, winPhase = 0;
 function winMidCaseTop() { return Math.round((H - 463) * (H < 1460 ? 0.38 : 0.41)); }
 function winSettledTop() {
+  if (WIDE) return Math.round((H - 463) / 2 - 20);
   if (H < 1460) return Math.max(28, Math.round(H * 0.036));
   return Math.max(58, Math.min(132, Math.round((H - 1220) * 0.30)));
+}
+const EMB = () => WIDE ? -98 : 448;   // the "level complete" laurel: under the closed case, or beside it
+function placeLid(t = lidT) {   // wide: the open lid lies left of the board and travels over it as it shuts
+  const k = 1 - Math.min(1, t) ** 2 * (3 - 2 * Math.min(1, t)), v = WIDE ? `${-BX * k}px ${(LID_H - 24) * k}px` : '';
+  $('lidWrap').style.translate = v; $('caseFx').firstElementChild.style.translate = v;
 }
 function layoutStage() {
   // --sat / --sab: iPhone notch/Dynamic Island + Home Indicator safe areas (native.js)
   const SAT = safeTop(), SAB = typeof safeBottom === 'function' ? safeBottom() : 0;
   const W = innerWidth, Hpx = innerHeight - SAT;
-  K = Math.min(W / ART_W, Hpx / ART_H);
+  WIDE = W / Hpx > 1.2; SW = WIDE ? 1572 : ART_W; BX = SW - ART_W; GX0 = GX_ART + BX;
+  document.body.classList.toggle('wide', WIDE);
+  K = Math.min((WIDE ? W * 0.95 : W) / SW, Hpx / (WIDE ? 850 : ART_H));
   H = Math.round(Hpx / K);
   const sabS = Math.round((SAB * 0.65) / K);
   lastSabS = sabS;
   const st = $('stage');
-  st.style.height = H + 'px';
-  st.style.transform = `translate(${(W - ART_W * K) / 2}px, ${SAT}px) scale(${K})`;
+  st.style.height = H + 'px'; st.style.width = SW + 'px'; st.style.setProperty('--hx', BX / 2 + 'px'); st.style.setProperty('--bx', BX + 'px');
+  st.style.transform = `translate(${(W - SW * K) / 2}px, ${SAT}px) scale(${K})`;
   st.style.setProperty('--sabS', sabS + 'px');
   if ($('playTopScrim')) $('playTopScrim').style.height = (SAT > 0 ? SAT + 16 : 0) + 'px';
   const isShort = H < 1460;
   document.body.classList.toggle('shortDeck', isShort);
   const deckH = isShort ? ACT_H : 282;
   const actTop = H - ACT_PAD - deckH - sabS;
-  const caseTop = Math.round(TOP_H + Math.max(0, (actTop - 22 - TOP_H - (CUT_B - CUT_A)) / 2));
-  GAP = caseTop - CUT_A; CASE_TOP = caseTop;
+  const caseTop = WIDE ? Math.round(TOP_H - 6 + Math.max(0, (actTop - TOP_H - 478) / 2)) - LID_H : Math.round(TOP_H + Math.max(0, (actTop - 22 - TOP_H - (CUT_B - CUT_A)) / 2));
+  GAP = caseTop - CUT_A; CASE_TOP = caseTop; TGAP = WIDE ? GAP + LID_H - 24 : GAP;
+  for (const id of ['lidShade', 'caseBase', 'lidWrap', 'caseFx']) $(id).style.left = BX + 'px';
+  $('rays').style.left = BX - 104 + 'px'; if ($('feverGlow')) $('feverGlow').style.marginLeft = BX + 'px';
+  // light and sparks may reach past the stage, all over the window
+  const fb = $('fxBack').style; fb.left = -(W - SW * K) / 2 / K + 'px'; fb.top = -SAT / K + 'px'; fb.width = W / K + 'px'; fb.height = innerHeight / K + 'px';
+  placeLid();
   $('lidShade').style.top = (caseTop + LID_H) + 'px'; $('rays').style.top = (caseTop + LID_H + 232 - 750) + 'px'; $('tip').style.top = (actTop - 64) + 'px';
   $('lidWrap').style.top = caseTop + 'px'; $('caseBase').style.top = (caseTop + LID_H) + 'px'; $('caseFx').style.top = caseTop + 'px'; $('pager').style.top = (caseTop + 350) + 'px';
   if ($('feverGlow')) $('feverGlow').style.top = (caseTop + LID_H - 6) + 'px';
   $('actions').style.top = actTop + 'px';
   if ($('deskCat')) $('deskCat').style.top = (actTop - 134) + 'px';
   const lab = $('labelWrap'); if (lab) { lab.style.display = 'flex'; lab.style.top = ''; }
-  canvas.style.height = H + 'px';
+  canvas.style.height = H + 'px'; canvas.style.width = SW + 'px';
   // Crisp iOS Retina sharpness capped at 1.5x DPR for buttery 60fps drag & cool iPhone thermals
   renderer.setPixelRatio(Math.min(LOW_END ? 1.25 : 1.5, K * Math.min(LOW_END ? 1.25 : 1.5, devicePixelRatio || 1.5)));
   sceneDirty = true;
-  renderer.setSize(ART_W, H, false);
-  camera.bottom = -H; camera.updateProjectionMatrix();
+  renderer.setSize(SW, H, false);
+  camera.right = SW; camera.bottom = -H; camera.updateProjectionMatrix();
   refreshStageRect();
   for (const m of holes) m.position.set(GX0 + m.userData.x * DX, -(GY0 + GAP + m.userData.y * DY) - 1, 0.2);
   for (const b of blockers) b.position.set(GX0 + b.userData.x * DX, -(GY0 + GAP + b.userData.y * DY), RB * 0.6);
@@ -242,7 +258,7 @@ function layoutStage() {
 let lidT = 0, CASE_TOP = 0, STAMP_DY = 0;
 const LID_EDGE = 0.055;   // the lid's thickness as a share of its height (about 25 art px)
 function setLid(t) {
-  lidT = t; const f = $('flap'), a = Math.min(1, t) * Math.PI, c = Math.cos(a), s = Math.sin(a);
+  lidT = t; placeLid(t); const f = $('flap'), a = Math.min(1, t) * Math.PI, c = Math.cos(a), s = Math.sin(a);
   // flat flip over the hinge (see play.html): height follows the angle. The width stays put: the lid used to widen by
   // up to 6% while it stood up, which slid its hinge knuckles off the base's hinge sockets (a doubled hinge when closing)
   // the lid has a thickness: near upright it would squash to a hairline and vanish for a frame (hinges included), so it
@@ -338,7 +354,7 @@ function floatPop(stageX, stageY, text) {
   const el = document.createElement('div');
   el.className = 'popFloat';
   el.textContent = text;
-  el.style.left = Math.round(Math.max(160, Math.min(ART_W - 160, stageX))) + 'px';
+  el.style.left = Math.round(Math.max(160, Math.min(SW - 160, stageX))) + 'px';
   el.style.top = Math.round(stageY) + 'px';
   $('fx').appendChild(el);
   setTimeout(() => el.remove(), 980);
@@ -763,7 +779,7 @@ function layoutTray() {
   const yArt = SHAPE === 'tri5' ? yMinA + Math.min(18, Math.max(0, (yMaxA - yMinA - TT) * 0.22))
     : SHAPE === 'heart5' ? yMinA + Math.max(0, (yMaxA - yMinA - TT) * 0.52)
     : (yMinA + yMaxA) / 2 - TT / 2;
-  let y = sy(yArt);
+  let y = yArt + TGAP;
   for (const r of rows) {
     let x = ART_W / 2 - r.w / 2;
     for (const it of r.items) { slots[it.id] = [x + it.w / 2 + it.cx, y + r.h / 2 + it.cy]; pageOf[it.id] = 0; x += it.w + pk.gx; }
@@ -944,7 +960,7 @@ function showGhost(id, cells, ox, oy, ok) {
     scene.add(m); ghosts.push(m);
   }
 }
-const overLid = y => y < sy(TRAY.y1 + 14);
+const overLid = (y, x) => WIDE ? x < BX + 20 && y > TRAY.y0 - 60 + TGAP && y < TRAY.y1 + 60 + TGAP : y < sy(TRAY.y1 + 14);
 const tip = on => $('tip').classList.toggle('on', on);
 
 canvas.addEventListener('pointerdown', e => {
@@ -960,7 +976,7 @@ canvas.addEventListener('pointerdown', e => {
     else {
       if (pp) return;
       e.preventDefault(); canvas.setPointerCapture(e.pointerId);
-      pp = { pointerId: e.pointerId, x: e.clientX, y: e.clientY, t0: performance.now(), inLid: overLid(py) && !(hit && hit.id === drag.id), holdFired: false, timer: 0 };
+      pp = { pointerId: e.pointerId, x: e.clientX, y: e.clientY, t0: performance.now(), inLid: overLid(py, px) && !(hit && hit.id === drag.id), holdFired: false, timer: 0 };
       if (!pp.inLid) parkPress(pp);
       return;
     }
@@ -1057,7 +1073,7 @@ async function endDrag(cx, cy) {
     await seat(d.g, d.cells, t.ox, t.oy, 190);
     triggerSocketMechanics(d.id, d.cells, t.ox, t.oy);
     busy = false; settleTray(); updateHud(); checkWin();
-  } else if (overLid(u.y)) returnHome();
+  } else if (overLid(u.y, u.x)) returnHome();
   else {
     const iced = hasActiveIce(d.cells, t.ox, t.oy);
     if (iced) { SFX.deny(); catSay('oops', '❄️ Shatter nearby!'); }
@@ -1069,7 +1085,7 @@ async function endDrag(cx, cy) {
 function park() {
   const d = drag, u = d.g.userData;
   d.parked = true; d.pointerId = null; d.rel = null;
-  const x1 = Math.max(70, Math.min(ART_W - 70, u.x)), y1 = Math.min(u.y, parseFloat($('actions').style.top) - 70), x0 = u.x, y0 = u.y;
+  const x1 = Math.max(70, Math.min(SW - 70, u.x)), y1 = Math.min(u.y, parseFloat($('actions').style.top) - 70), x0 = u.x, y0 = u.y;
   tween(260, k => { u.x = x0 + (x1 - x0) * k; u.y = y0 + (y1 - y0) * k; u.lift = 26 - Math.sin(k * Math.PI) * 10; u.s = 1.06; }, ease.out);
   SFX.tap(); tip(true); updateHud();
 }
@@ -1295,7 +1311,7 @@ function stagePtOf(el) {
   const st = $('stage');
   if (!el || !st) return { x: 376, y: 1200 };
   const sr = st.getBoundingClientRect(), er = el.getBoundingClientRect();
-  const sc = sr.width / 752 || 1;
+  const sc = sr.width / SW || 1;
   return { x: (er.left + er.width / 2 - sr.left) / sc, y: (er.top + er.height / 2 - sr.top) / sc };
 }
 
@@ -1623,7 +1639,7 @@ function glint(x, y, o = {}) {
   fx.push({ el, x, y, vx: (Math.random() - 0.5) * 70, vy: -(50 + Math.random() * 130), life: 0, max: o.max || 1.6 + Math.random() * 1.4, ph: Math.random() * 6 });
 }
 function glintsAround(n, pad = 30) {   // drifting up from the edges of the case
-  const x0 = 30, x1 = ART_W - 30, y0 = CASE_TOP + LID_H - pad, y1 = CASE_TOP + LID_H + 500;
+  const x0 = BX + 30, x1 = BX + ART_W - 30, y0 = CASE_TOP + LID_H - pad, y1 = CASE_TOP + LID_H + 500;
   for (let i = 0; i < n; i++) { const side = Math.random(); if (side < 0.5) glint(x0 + Math.random() * (x1 - x0), Math.random() < 0.5 ? y0 : y1); else glint(Math.random() < 0.5 ? x0 : x1, y0 + Math.random() * (y1 - y0)); }
 }
 function runFx(dt) {
@@ -1854,7 +1870,7 @@ function result(title, stars, sub, next, coins = 0, big = false, streakCount = 0
     if ($('winSpotlight')) $('winSpotlight').style.setProperty('--spotY', '42%');
     if ($('winFlash')) $('winFlash').style.setProperty('--spotY', '42%');
     if ($('winEmblem')) {
-      $('winEmblem').style.top = (topTarget + 448) + 'px';
+      $('winEmblem').style.top = (topTarget + EMB()) + 'px';
     }
   }
   $('result').classList.add('on'); $('stage').classList.add('ended');
@@ -1888,7 +1904,7 @@ function placeCard() {
   const c = $('result').querySelector('.card'); if (!$('result').classList.contains('on')) return;
   if ($('result').classList.contains('won') || $('result').classList.contains('lost')) {
     const em = $('winEmblem');
-    const emTop = $('result').classList.contains('won') && em ? (parseFloat(em.style.top) || (H * 0.36)) : (winSettledTop() + 448);
+    const emTop = $('result').classList.contains('won') && em ? (parseFloat(em.style.top) || (H * 0.36)) : (winSettledTop() + EMB());
     const top = Math.round(emTop + 250);
     const bottom = H - 26 - lastSabS;
     const room = Math.max(220, bottom - top);
@@ -1985,6 +2001,7 @@ function glideClosedCaseTo(visualTop) {
   $('lidWrap').style.top = lidTop + 'px';
   $('caseBase').style.top = visualTop + 'px';
   $('rays').style.top = (visualTop + 232 - 750) + 'px';
+  if (WIDE) { $('lidWrap').style.left = $('caseBase').style.left = '20px'; $('rays').style.left = '-84px'; $('rays').style.top = (visualTop + 232 - 480) + 'px'; }   // beside the results
 }
 // Clear lingering gameplay coin/keyhole glints & booster splashes from #fx/#stage so nothing stale floats over the closed case!
 function clearGameplayFx() {
@@ -1997,7 +2014,7 @@ function clearGameplayFx() {
 }
 function showWinEmblem(line1, line2, stars = 3, caseVisualTop = CASE_TOP + LID_H) {
   const el = $('winEmblem'); if (!el) return;
-  el.style.top = (caseVisualTop + 448) + 'px';
+  el.style.top = (caseVisualTop + EMB()) + 'px';
   const l1 = $('winEmL1'), l2 = $('winEmL2');
   const txt1 = String(line1 || '').trim();
   const txt2 = String(line2 || '').trim();
@@ -2389,11 +2406,11 @@ addEventListener('resize', () => {
   if (winPhase === 1) {
     const mid = winMidCaseTop();
     glideClosedCaseTo(mid);
-    if ($('winEmblem') && $('winEmblem').classList.contains('show')) $('winEmblem').style.top = (mid + 448) + 'px';
+    if ($('winEmblem') && $('winEmblem').classList.contains('show')) $('winEmblem').style.top = (mid + EMB()) + 'px';
   } else if (winPhase === 2) {
     const topTarget = winSettledTop();
     glideClosedCaseTo(topTarget);
-    if ($('winEmblem')) $('winEmblem').style.top = (topTarget + 448) + 'px';
+    if ($('winEmblem')) $('winEmblem').style.top = (topTarget + EMB()) + 'px';
   }
   const dy = CASE_TOP - ct0;   // stamps on the lid move with the case
   if (dy) for (const el of $('stamps').children) el.style.top = (parseFloat(el.style.top) + dy) + 'px';
